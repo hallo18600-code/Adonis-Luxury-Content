@@ -35,4 +35,4 @@ Winter-Formate mit Intro (Winter Fits Rot, Bateman, Wolf of Wall Street, James B
 
 Die Luxus-Hintergründe (`bg/lux_*`) und `assets/end_london.jpg` sind 9:16-4K (2160×3840) mit echter, weicher Objektiv-Unschärfe (Bokeh, in linearem Licht) plus feinem Korn – kein KI-Upscaling mehr (das hat die Bilder „verschmiert“). Skript: Original → auf 3840 px Höhe, mittig 2160 px breit, Disk-Blur Radius 14 px, Korn. Neue Hintergründe genauso anlegen.
 
-Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot, Leo, Starboy, How I would dress, Autumn/Winter Fits For You, Niche): erste Folie = Intro, danach durchgehend **ein** Luxus-Hintergrund für alle Outfit-Folien (Helligkeit passend zu den Outfits), Abschluss mit London.
+Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16-4K –, Leo, Starboy, How I would dress, Autumn/Winter Fits For You, Niche): erste Folie = Intro, danach durchgehend **ein** Luxus-Hintergrund für alle Outfit-Folien (Helligkeit passend zu den Outfits), Abschluss mit London.
