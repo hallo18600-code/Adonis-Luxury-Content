@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-06 a';
+const BUILD = '2026-12-06 b';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -368,9 +368,9 @@ const SERIES = {
 /* 4 Content-Arten statt vieler einzelner Formate */
 const GROUPS = {
   simple: { label: 'Outfits · schlichter Hintergrund', ex: 'Winter, Old Money, Date … mit Text', ids: ['winter', 'omwinter', 'fall', 'date', 'xmas', 'nye', 'parents', 'uni', 'oldmoney', 'pure', 'shewants'] },
-  lux: { label: 'Luxus-Hintergrund', ex: 'Villen, Autos, Winternacht, Santa', ids: ['luxus', 'winternacht', 'santa'] },
+  lux: { label: 'Luxus-Hintergrund', ex: 'Villen, Autos, Winternacht', ids: ['luxus', 'winternacht'] },
   famous: { label: 'Bekannte Personen', ex: 'Wolf, Bond, Bateman, Leo … als Intro', ids: ['wolf', 'bond', 'bateman', 'winterred', 'leo', 'starboy', 'howdress', 'autumnyou', 'niche', 'winteryou'] },
-  meme: { label: 'Memes', ex: 'Best Style, Emo, Franca, Grisch …', ids: ['beststyle', 'emo', 'grisch', 'handshake', 'franca', 'streetgrisch'] },
+  meme: { label: 'Memes', ex: 'Best Style, Emo, Franca, Grisch, Santa …', ids: ['beststyle', 'emo', 'grisch', 'handshake', 'franca', 'streetgrisch', 'santa'] },
 };
 /* Grundgerüst jedes Outfits: Jacke + Pulli + Hose + Schuhe + Parfum.
    Mütze/Schal/Handschuhe (h) nur selten, Parfum (s) immer, Zwei-Schichten-Looks bevorzugt. */
