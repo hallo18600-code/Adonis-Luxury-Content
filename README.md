@@ -37,8 +37,4 @@ Die Luxus-Hintergründe (`bg/lux_*`) und `assets/end_london.jpg` sind 9:16-4K (2
 
 Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16-4K –, Leo, Starboy, How I would dress, Autumn/Winter Fits For You, Niche): erste Folie = Intro, danach durchgehend **ein** Luxus-Hintergrund für alle Outfit-Folien (Helligkeit passend zu den Outfits), Abschluss mit London.
 
-## Santa-Sack (Weihnachten)
-
-Format „Santa-Sack“ (Gruppe Memes): erste Folie = Weihnachtsmann mit leerem Sack (`assets/intro_santa.jpg`, 9:16-4K), der Text „how I expect santa to pull up to my house:“ wird live gesetzt (DE/EN). Der Sack wird bei jedem Entwurf neu mit 8 Teilen aus dem Shop gefüllt (Jacke, 2× Strick, Schuhe, Parfum, Uhr, Uhr/Handschuhe, Mütze/Schal) – Plätze in `SACK_SLOTS`. Danach Outfits auf Winternacht-Hintergründen, Abschluss London.
-
 Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm_snow1–7`, 9:16-4K).
