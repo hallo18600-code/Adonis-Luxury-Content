@@ -42,8 +42,8 @@ Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm
 
 ## Lifestyle, Shop und Basics
 
-- **Lifestyle** (`v_city`, `v_dump`, `v_mood`, `v_versus`): echte Fotos aus `life/` (Quellen: `life/QUELLEN.md`). Städte und Autos stehen in `V_CITY`, alle Fotos in `LIFE`.
-- **Shop** (`v_drop`, `v_guess`, `v_line`): echte Teile aus dem Shop mit Preis und Größe. Sie stehen in `teile.json` mit `shop: {handle, price, size}`, Bilder in `shop/`. Verkaufte Teile dort löschen oder im Studio unter „Teile“ ausschalten, Preise bei Änderungen anpassen (Stand 17.12.2026).
+- **Lifestyle** (`v_guy`, `v_starter`, `v_duo`, `v_versus`): weißer Hintergrund, oben ein Auto, darunter ein passendes Fit mit einem echten Shop-Teil. Texte: `V_GUY`, `V_MOOD`, `V_DUO`, `V_VERSUS`, Anordnung: `VSLOT`. Autos, MacBook, Kopfhörer in `props/`.
+- **Shop** (`v_guess`, `v_line`): echte Teile aus dem Shop mit Preis und Größe. Sie stehen in `teile.json` mit `shop: {handle, price, size}`, Bilder in `shop/`. Verkaufte Teile dort löschen oder im Studio unter „Teile“ ausschalten, Preise bei Änderungen anpassen (Stand 17.12.2026).
 - **Basics** (`v_grid`, `v_pick`, `v_three`, `v_week`, `v_rate`): ruhige Fit-Boards.
 - Jeder Post endet mit der Shop-Folie, die Adresse steht auch auf den hellen Folien und der Link-Hinweis im Text.
 
