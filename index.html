@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-06 d';
+const BUILD = '2026-12-17 a';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -505,12 +505,28 @@ function planPost(series, n, lang) {
 /* ---------- Abschluss-Folie (Shop now · Link in Bio) ----------
    Foto-Karten: cave (dunkel), dubai (Abend), stmoritz (hell). Clean-Karten: Farbe vom Boden davor + Logo. */
 const hexLum = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) / 255; };
-// Echte Handy-Screenshots vom Shop (assets/shop_*.jpg). Neue Produkt-Screenshots einfach als shop_grid2.jpg, shop_grid3.jpg … ablegen und hier eintragen.
-const SHOP_GRIDS = ['shop_grid1'];
+// Echte Handy-Screenshots vom Shop (assets/shop_*.jpg). Neue Produkt-Screenshots einfach als shop_grid7.jpg … (1170 px breit, oben 140 px weiß für die Statusleiste) ablegen und hier eintragen.
+// 1 Neu eingetroffen · 2 Polos · 3 Hoodies · 4 Pufferjacken · 5 Sweater (Ralph Lauren) · 6 Sweater (Lacoste + RL)
+const SHOP_GRIDS = ['shop_grid1', 'shop_grid2', 'shop_grid3', 'shop_grid4', 'shop_grid5', 'shop_grid6'];
+// zeigen fast dieselben Teile → nie direkt hintereinander
+const GRID_TWINS = [['shop_grid5', 'shop_grid6']];
+const gridClash = (a, b) => a === b || GRID_TWINS.some(t => t.includes(a) && t.includes(b));
+// Wie ein Kartenstapel: erst kommt jeder Screenshot genau 1× dran, dann wird neu gemischt. Stand bleibt gespeichert (recent wird in planPost gesichert).
+function nextGrid() {
+  let deck = (Array.isArray(recent.grids) ? recent.grids : []).filter(g => SHOP_GRIDS.includes(g));
+  if (!deck.length) {
+    for (let k = 0; k < 200; k++) {
+      deck = SHOP_GRIDS.slice();
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      if (deck.every((g, i) => !gridClash(g, i ? deck[i - 1] : recent.grid))) break;
+    }
+  }
+  const g = deck.shift(); recent.grids = deck; recent.grid = g; return g;
+}
 function pickEnd(cfg, bg, bgs, outfits = []) {
   // Abschluss immer die Handy-Folie: „Link In Bio!“ + 2 iPhones mit echten Shop-Screenshots.
   // Luxus-Posts → London im Winter, alle anderen → derselbe Hintergrund wie die Outfit-Folien davor.
-  return { phones: cfg.lux ? 'london' : 'same', grid: pick(SHOP_GRIDS), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` };
+  return { phones: cfg.lux ? 'london' : 'same', grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` };
 }
 
 /* ---------- Bilder laden ---------- */
@@ -577,7 +593,7 @@ const bgImgs = new Map();
 const bgSrc = key => { const hd = W > 1200 ? '' : '_hd'; if (key.startsWith('lux:')) return `bg/lux_${key.slice(4)}${hd}.jpg`; const b = BGS[key]; return b && b.img ? `bg/${b.img}${hd}.jpg` : null; };
 const assetSrc = name => `assets/${name}${W > 1200 ? '' : '_hd'}.jpg`;
 function loadAsset(src) {
-  if (!bgImgs.has(src)) { const p = loadImg(src).catch(() => null); bgImgs.set(src, p); if (bgImgs.size > 10) bgImgs.delete(bgImgs.keys().next().value); }
+  if (!bgImgs.has(src)) { const p = loadImg(src).catch(() => new Promise(r => setTimeout(r, 400)).then(() => loadImg(src))).catch(() => { bgImgs.delete(src); return null; }); bgImgs.set(src, p); if (bgImgs.size > 10) bgImgs.delete(bgImgs.keys().next().value); }
   return bgImgs.get(src);
 }
 let lockupImg = null;
@@ -820,7 +836,7 @@ async function drawSlides(slides) {
   for (const sl of slides) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
     const bgI = sl.layout === 'intro' ? await loadAsset(assetSrc('intro_' + sl.img)) : sl.layout === 'end' ? (sl.end.phones ? (sl.end.phones === 'london' ? await loadAsset(assetSrc('end_london')) : await loadBg(sl.bg)) : sl.end.photo ? await loadAsset(assetSrc('end_' + sl.end.photo)) : await loadBg(sl.bg)) : await loadBg(sl.bg);
-    if (sl.layout === 'end' && sl.end.phones) { const [home, grid] = await Promise.all([loadAsset('assets/shop_home.jpg'), loadAsset(`assets/${sl.end.grid}.jpg`)]); sl._hero = { home, grid }; if (document.fonts) await Promise.all(['400 80px "DM Serif Display"', '500 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {}))); }
+    if (sl.layout === 'end' && sl.end.phones) { const [home, grid] = await Promise.all([loadAsset('assets/shop_home.jpg'), loadAsset(`assets/${sl.end.grid}.jpg`).then(g => g || loadAsset('assets/shop_grid1.jpg'))]); if (!home || !grid) failed++; sl._hero = { home, grid }; if (document.fonts) await Promise.all(['400 80px "DM Serif Display"', '500 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {}))); }
     render(ctx, sl, arts, bgI);
     let blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .97));
     if (!blob) { const d = atob(canvas.toDataURL('image/jpeg', .96).split(',')[1]), u8 = new Uint8Array(d.length); for (let k = 0; k < d.length; k++) u8[k] = d.charCodeAt(k); blob = new Blob([u8], { type: 'image/jpeg' }); }
