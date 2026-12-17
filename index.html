@@ -138,7 +138,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
         <div class="pair"><button id="btnCopy" type="button">Text kopieren</button><button id="btnNext" type="button">Nächster ›</button></div>
         <p class="status" id="saveStatus"></p>
       </div>
-      <p class="legal-short">⚠️ Posten nur als Werbung für Adonis Luxury. Eine Shop-Folie am Ende nicht rausschneiden. <a href="#dTerms" id="lnkTerms">Bedingungen</a></p>
+      <p class="legal-short">⚠️ Posten nur als Werbung für Adonis Luxury. Die Shop-Folie am Ende nicht rausschneiden. <a href="#dTerms" id="lnkTerms">Bedingungen</a></p>
       <p class="desc" id="desc"></p>
       <div id="ovList" style="display:grid;gap:14px"></div>
       <p>Falls nichts passiert: jedes Bild <b>lange gedrückt halten</b> → <b>„Zu Fotos hinzufügen“</b>.</p>
@@ -171,7 +171,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
       <p><b>Die Slides aus diesem Studio dürfen nur zur Werbung für Adonis Luxury gepostet werden.</b></p>
       <p>Wer Slides von hier postet, erklärt sich mit diesen Bedingungen einverstanden:</p>
       <ul>
-        <li>Jeder Post muss erkennbar für Adonis Luxury werben, bei Posts mit Shop-Folie mit dieser Folie am Ende und dem Hinweis auf den Link in der Bio.</li>
+        <li>Jeder Post muss erkennbar für Adonis Luxury werben, mit der Shop-Folie am Ende und dem Hinweis auf den Link in der Bio.</li>
         <li>Die Shop-now-Folie und das Adonis-Logo dürfen nicht herausgeschnitten, überdeckt, verändert oder gelöscht werden – auch nicht nachträglich.</li>
         <li>Der Post muss als Werbung gekennzeichnet sein (z.&nbsp;B. „Werbung“ oder TikToks Werbe-Kennzeichnung), wenn er nicht vom eigenen Adonis-Account kommt.</li>
         <li>Eine Nutzung für andere Shops, Marken oder Produkte und ein Weitergeben der Slides an Dritte ist nicht erlaubt.</li>
@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-17 d';
+const BUILD = '2026-12-17 e';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -202,7 +202,7 @@ const seedRnd = str => { let h = 2166136261; for (const c of String(str)) h = Ma
   return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 
 /* ---------- Teile ---------- */
-const CATS = { outer_w: 'Winterjacke', outer_l: 'Leichte Jacke', vest: 'Weste', hoodie: 'Hoodie', sweat: 'Sweatshirt', knit: 'Pulli / Strick', polo: 'Polo', shirt: 'Hemd', pants: 'Hose', shoes: 'Schuhe', hat: 'Mütze', scarf: 'Schal', gloves: 'Handschuhe', watch: 'Uhr', scent: 'Parfum' };
+const CATS = { outer_w: 'Winterjacke', outer_l: 'Leichte Jacke', vest: 'Weste', hoodie: 'Hoodie', sweat: 'Sweatshirt', knit: 'Pulli / Strick', polo: 'Polo', tee: 'T-Shirt', shirt: 'Hemd', pants: 'Hose', shoes: 'Schuhe', hat: 'Mütze', scarf: 'Schal', gloves: 'Handschuhe', watch: 'Uhr', scent: 'Parfum' };
 const COLORS = { navy: 'Navy', black: 'Schwarz', charcoal: 'Anthrazit', grey: 'Grau', lightgrey: 'Hellgrau', white: 'Weiß', cream: 'Creme', lightblue: 'Hellblau', denim: 'Jeans-Blau', blue: 'Blau (Uhr)', green: 'Grün (Uhr)', gold: 'Gold (Duft)' };
 let parts = [], ownParts = [];
 let off = new Set(load('ad-off2', []));
@@ -363,8 +363,9 @@ const SERIES = {
 };
 /* 4 Content-Arten statt vieler einzelner Formate */
 const GROUPS = {
-  viral: { label: 'Viral-Formate', ex: 'Starterpack, Sonnenlicht, Vergleich …', ids: ['v_starter', 'v_sun', 'v_versus', 'v_line', 'v_rate'] },
-  basic: { label: 'Basics', ex: 'Essentials, 1 Teil 3 Looks, Welches?', ids: ['v_grid', 'v_pick', 'v_three', 'v_week'] },
+  viral: { label: 'Lifestyle', ex: 'some guy in munich, Dump, Moodboard', ids: ['v_city', 'v_dump', 'v_mood', 'v_versus'] },
+  shop: { label: 'Shop', ex: 'echte Teile mit Preis', ids: ['v_drop', 'v_guess', 'v_line'] },
+  basic: { label: 'Basics', ex: 'Essentials, 1 Teil 3 Looks, Bewertet', ids: ['v_grid', 'v_pick', 'v_three', 'v_week', 'v_rate'] },
   simple: { label: 'Outfits · schlichter Hintergrund', ex: 'Winter, Old Money, Date … mit Text', ids: ['winter', 'omwinter', 'fall', 'date', 'xmas', 'nye', 'parents', 'uni', 'oldmoney', 'pure', 'shewants'] },
   lux: { label: 'Luxus-Hintergrund', ex: 'Villen, Autos, Winternacht', ids: ['luxus', 'winternacht'] },
   famous: { label: 'Bekannte Personen', ex: 'Wolf, Bond, Bateman, Leo … als Intro', ids: ['wolf', 'bond', 'bateman', 'winterred', 'leo', 'starboy', 'howdress', 'autumnyou', 'niche', 'winteryou'] },
@@ -406,7 +407,7 @@ function buildOutfit(cfg, used, last) {
   for (let tries = 0; tries < 60; tries++) {
     const shape = wpick(cfg.tops);
     if (last && tries < 20 && shape.join() === last.shape.join()) continue;
-    const of = c => pool.filter(p => p.cat === c && quietOK(p) && darkOK(p));
+    const of = c => cfg.pin && cfg.pin.cat === c ? [cfg.pin] : pool.filter(p => p.cat === c && quietOK(p) && darkOK(p));
     const prefer = cfg.prefer ? of(shape[0]).filter(p => cfg.prefer.includes(p.id) && !used.has(p.id)) : [];
     const outer = choose(prefer.length && rnd() < .6 ? prefer : of(shape[0]), used); if (!outer) continue;
     let inner = null;
@@ -446,7 +447,7 @@ function pickSeries() {
   let deck = load(dk, []).filter(id => ids.includes(id));
   if (!deck.length) deck = shuffle(ids.filter(id => !recent.series.includes(id))).concat(shuffle(ids.filter(id => recent.series.includes(id))));
   // „Zufall“: jeder zweite Post ist ein Viral-Format
-  if (!g) { recent.vTurn = !recent.vTurn; if (recent.vTurn) { let vd = load('ad-deck3-vz', []).filter(id => SERIES[id]); if (!vd.length) vd = shuffle([...GROUPS.viral.ids, ...GROUPS.basic.ids]); const v = vd.shift(); save('ad-deck3-vz', vd); return v; } deck = deck.filter(id => !SERIES[id].viral); if (!deck.length) deck = shuffle(ids.filter(id => !SERIES[id].viral)); }
+  if (!g) { recent.vTurn = !recent.vTurn; if (recent.vTurn) { let vd = load('ad-deck3-vz', []).filter(id => SERIES[id]); if (!vd.length) vd = shuffle([...GROUPS.viral.ids, ...GROUPS.viral.ids, ...GROUPS.shop.ids, ...GROUPS.basic.ids]).filter((x, i, l) => x !== l[i - 1]); const v = vd.shift(); save('ad-deck3-vz', vd); return v; } deck = deck.filter(id => !SERIES[id].viral); if (!deck.length) deck = shuffle(ids.filter(id => !SERIES[id].viral)); }
   const id = deck.shift(); save(dk, deck); return id;
 }
 function planPost(series, n, lang) {
@@ -535,150 +536,195 @@ function pickEnd(cfg, bg, bgs, outfits = []) {
 }
 
 /* ---------- Viral-Formate (nach Auswertung echter TikToks, Dez. 2026) ----------
-   Sonnenlicht-Flatlay · Ein Teil + MacBook + ein Satz · Starterpack · Vergleich · Outfits bewertet.
-   Requisiten (Autos, MacBook …) liegen in props/ – Quellen siehe props/QUELLEN.md */
-const PROP = (id, cat, color) => ({ id: 'x_' + id, cat, color, file: `props/${id}.webp`, k2: `props/${id}.webp`, hd: `props/${id}.webp` });
-const PROPS = {
-  navy: { car: ['car_rr_blue', 'car_911_white'], laptop: ['macbook_silver'], headphones: ['headphones_silver'], sun: ['sun_wayfarer', 'sun_club'], wallet: ['wallet_black'], phone: ['phone_silver'], bag: ['bag_tan'], loafers: ['loafers_cognac'], chino: ['chino_cream', 'chino_beige'] },
-  black: { car: ['car_911_black', 'car_defender', 'car_g_green', 'car_sclass_black'], laptop: ['macbook_grey'], headphones: ['headphones_black'], sun: ['sun_wayfarer', 'sun_club'], wallet: ['wallet_black'], phone: ['phone_silver'], bag: ['bag_tan'], loafers: ['loafers_cognac'], chino: ['chino_cream'] },
-  cream: { car: ['car_w123_cream', 'car_sclass_black', 'car_911_white'], laptop: ['macbook_silver', 'macbook_grey'], headphones: ['headphones_silver'], sun: ['sun_round', 'sun_club'], wallet: ['wallet_tan'], phone: ['phone_silver'], bag: ['bag_tan'], loafers: ['loafers_tan', 'loafers_cognac'], chino: ['chino_beige', 'chino_brown', 'chino_navy'] },
+   Lifestyle (echte Fotos in life/) · Shop (echte Teile aus dem Shop in shop/) · Basics (ruhige Fit-Boards).
+   Jeder Post endet mit der Shop-Folie. Quellen der Fotos: life/QUELLEN.md */
+// Foto: [Art, Texthöhe, Bildmitte für Kacheln]
+const LIFE = {
+  mu_street: ['city', .175, .38], mu_roofs: ['city', .19, .55], mu_tower: ['city', .175, .5], sm_village: ['city', .175, .62], sm_sun: ['city', .16, .5], mi_gal: ['city', .73, .45], mi_hall: ['city', .73, .5], mi_night: ['city', .17, .5], zh_river: ['city', .2, .5], zh_rain: ['city', .2, .55], zh_lane: ['street', .2, .62],
+  mu_911: ['car', .3, .64], mu_911b: ['car', .16, .5], mu_ferrari: ['car', .19, .56], mu_e30: ['car', .17, .68], car_dark: ['car', .2, .54], car_light: ['car', .18, .56], car_gas: ['car', .18, .62], car_g: ['car', .22, .68],
+  lap_red: ['job', .2, .5], lap_glow: ['job', .18, .5], lap_fire: ['job', .17, .55], cam_table: ['thing', .18, .55], watch_lap: ['watch', .74, .5], watch_drive: ['watch', .2, .62], watch_wood: ['watch', .17, .46],
+  din_table: ['night', .19, .62], din_glow: ['night', .74, .5], din_wine: ['night', .18, .6], ch_bar: ['home', .2, .62], ch_stairs: ['home', .17, .5], ch_view: ['view', .19, .6], 
+  wheel: ['drive', .74, .5], wheel2: ['drive', .74, .5], rimowa: ['travel', .3, .5], leica: ['thing', .2, .58], coffee_dark: ['thing', .2, .56],
 };
-const PAL = {
-  navy: { top: ['navy', 'lightblue', 'blue'], shoes: ['navy'], watch: ['blue'], scent: ['navy'] },
-  black: { top: ['black', 'charcoal'], shoes: ['black', 'charcoal'], watch: ['black', 'grey'], scent: ['black'] },
-  cream: { top: ['cream', 'white', 'lightgrey', 'grey'], shoes: ['navy'], watch: ['white', 'green', 'grey'], scent: ['gold', 'black'] },
-};
-const TOPCATS = ['knit', 'polo', 'outer_l', 'outer_w', 'vest', 'hoodie', 'shirt'];
+const lifeOf = c => Object.keys(LIFE).filter(k => LIFE[k][0] === c);
 // Stapel: jeder Eintrag kommt genau 1× dran, erst dann wird neu gemischt (bleibt gespeichert)
 function deckPick(key, list) {
   const idx = list.map((_, i) => i), k = 'ad-vd-' + key, st = load(k, {}); let d = (st.d || []).filter(i => idx.includes(i));
   if (!d.length) { d = shuffle(idx); if (d.length > 1 && d[0] === st.last) d.push(d.shift()); }
   const i = d.shift(); save(k, { d, last: i }); return list[i];
 }
-const prop = (pal, cat) => { const id = deckPick(`p-${pal}-${cat}`, PROPS[pal][cat]); return PROP(id, cat, pal); };
+const lifePick = (c, not = []) => { const l = lifeOf(c); let k = deckPick('life-' + c, l); for (let i = 0; i < l.length && not.includes(k); i++) k = deckPick('life-' + c, l); return k; };
 function part(cat, cols, used, o = {}) {
   const c = active().filter(p => (Array.isArray(cat) ? cat : [cat]).includes(p.cat) && (!cols || cols.includes(p.color)) && (o.loud === undefined || !!p.loud === o.loud) && (!o.ids || o.ids.includes(p.id)) && !(o.not || []).includes(p.id));
   const p = choose(c, used); if (p) used.add(p.id); return p;
 }
-const V_STARTER = [
-  { t: L('diesen Winter\nim Dauereinsatz:', 'on repeat\nthis winter:'), tops: ['outer_w', 'knit'] },
-  { t: L('Wochenende, gepackt.', 'weekend, packed.') },
-  { t: L('mein Alltag\nin 9 Dingen', 'my day\nin 9 things') },
-  { t: L('weniger,\naber besser.', 'less,\nbut better.') },
-  { t: L('„Ich bin nicht materialistisch“\nmeine Wunschliste:', '“I’m not materialistic”\nmy wishlist:') },
-  { t: L('was sie einen\n„ganz normalen Typen“ nennt:', 'what she calls\n“just a normal guy”:') },
-  { t: L('„Hab einfach irgendwas angezogen“\nirgendwas:', '“I just threw something on”\nsomething:') },
-  { t: L('„Wir sind nicht reich,\nuns geht’s ganz gut“', '“we’re not rich,\nwe’re comfortable”') },
-  { t: L('der Freund, dessen Papa\n„was mit Immobilien macht“', 'the friend whose dad\n“works in real estate”') },
-  { t: L('ich nach einem\neinzigen guten Monat:', 'me after one\ngood month:') },
-  { t: L('„Klamotten sind mir nicht so wichtig“\nder Typ:', '“I don’t really care about clothes”\nhim:') },
-  { t: L('Papas Kleiderschrank 1994\n> jeder Laden heute', 'dad’s closet in 1994\n> every store today'), pal: 'cream', car: ['car_w123_cream', 'car_sclass_black'] },
-  { t: L('„nur kurz Familie besuchen“\nin St. Moritz', '“just visiting family”\nin St. Moritz'), tops: ['outer_w', 'outer_l', 'vest'] },
-  { t: L('Dinge, die ich vor\nder Miete bezahlen würde:', 'things I’d pay for\nbefore rent:') },
-  { t: L('Winter-Wunschliste,\n0 € auf dem Konto:', 'winter wishlist,\n$0 in the account:'), tops: ['outer_w', 'knit'] },
+/* ---------- Shop-Teile ---------- */
+const shopParts = () => active().filter(p => p.shop);
+const euro = (v, lang) => lang === 'de' ? v.toFixed(2).replace('.', ',') + ' €' : '€' + v.toFixed(2);
+const shopName = (p, lang) => `${p.brand} ${p.shop[lang === 'de' ? 'de' : 'en']}`;
+const shopSize = (p, lang) => p.shop.size ? `${lang === 'de' ? 'Größe' : 'size'} ${p.shop.size}` : '';
+function shopPick(used, not = []) { const l = shopParts().filter(p => !used.has(p.id) && !not.includes(p)); const p = choose(l.length ? l : shopParts(), used); if (p) used.add(p.id); return p; }
+/* ---------- Fit-Board: ein ganzes Outfit, gerade und sauber hingelegt; wenn möglich mit einem Teil aus dem Shop ---------- */
+const FITSRC = ['winter', 'omwinter', 'oldmoney', 'date'];
+const PIN_TOPS = { tee: [[['tee'], 1], [['outer_l', 'tee'], 3], [['vest', 'tee'], 2]], polo: [[['polo'], 2], [['outer_l', 'polo'], 3], [['vest', 'polo'], 1]], sweat: [[['sweat'], 1], [['outer_l', 'sweat'], 2], [['outer_w', 'sweat'], 3], [['vest', 'sweat'], 2]], hoodie: [[['hoodie'], 1], [['vest', 'hoodie'], 3], [['outer_w', 'hoodie'], 3]], knit: [[['knit'], 1], [['outer_l', 'knit'], 3], [['outer_w', 'knit'], 3]], outer_w: [[['outer_w', 'knit'], 2], [['outer_w', 'hoodie'], 2]] };
+function fitBoard(used, o = {}) {
+  // jedes Fit enthält ein echtes Shop-Teil (am längsten nicht gezeigte zuerst, keine zwei lauten Logos)
+  const pins = o.pin ? [o.pin] : (l => l.filter(p => !used.has(p.id)).concat(l.filter(p => used.has(p.id))))(shopParts().filter(p => PIN_TOPS[p.cat]).map(p => [p, useT(p) + rnd() * 3e9]).sort((a, b) => a[1] - b[1]).map(x => x[0]));
+  for (const pin of pins) for (let k = 0; k < (o.pin ? 60 : 8); k++) {
+    const u = new Set(used); u.delete(pin.id); const f = buildOutfit({ ...SERIES[o.src || pick(FITSRC)], bg: null, white: .12, quiet: true, pin, tops: o.tops || (o.two ? PIN_TOPS[pin.cat].filter(t => t[0].length === 2) : PIN_TOPS[pin.cat]) }, u, null); if (!f) continue;
+    const it = f.items; if (!it.watch && !it.scent) continue;
+    const fit = { outer: it.outer, inner: it.inner, pants: it.pants, shoes: it.shoes, watch: it.watch, scent: it.scent }; Object.keys(fit).forEach(c => fit[c] || delete fit[c]);
+    Object.values(fit).forEach(p => used.add(p.id)); return { it: fit, shop: pin };
+  }
+  return null;
+}
+/* ---------- Texte ---------- */
+const V_CITY = [
+  { c: L('München', 'munich'), p: ['mu_street', 'mu_roofs', 'mu_tower'], cars: ['mu_911', 'mu_911b', 'mu_ferrari', 'mu_e30'] },
+  { c: L('St. Moritz', 'st. moritz'), p: ['sm_village', 'sm_sun'], cars: ['car_light', 'car_dark', 'car_gas'], view: ['ch_view', 'ch_bar', 'ch_stairs'] },
+  { c: L('München', 'munich'), p: ['mu_street', 'mu_roofs', 'mu_tower'], cars: ['mu_911', 'mu_911b', 'mu_ferrari', 'mu_e30'] },
+  { c: L('Mailand', 'milan'), p: ['mi_gal', 'mi_hall', 'mi_night'], cars: ['car_dark', 'car_light', 'car_gas'] },
+  { c: L('München', 'munich'), p: ['mu_street', 'mu_roofs', 'mu_tower'], cars: ['mu_911', 'mu_911b', 'mu_ferrari', 'mu_e30'] },
+  { c: L('Zürich', 'zurich'), p: ['zh_river', 'zh_rain'], cars: ['car_g', 'car_gas', 'car_dark'] },
 ];
-// a/b = Zutaten: [Art, Farbwelt, Optionen]
+const V_PROMPT = [L('mach mich reich.\nkeine Fehler.', 'make me rich.\nmake no mistakes.'), L('bau mir ein Startup.\nich bin gleich essen.', 'build me a startup.\ni have dinner at 8.'), L('antworte meinem Chef.\nfreundlich.', 'reply to my boss.\nbe nice.'), L('erklär mir meine Steuer.\nlangsam.', 'explain my taxes.\nslowly.'), L('mach meinen Job.\nich fahr kurz Porsche.', 'do my job.\ni’m out driving.')];
+const V_DUMP = [L('{m} bisher', '{m} so far'), L('{m} in Bildern', '{m} dump'), L('in letzter Zeit:', 'lately:'), L('Winter bisher', 'winter so far'), L('eine Woche, 6 Bilder', 'one week, 6 photos')];
+const MONTHS = { de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], en: ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'] };
+const V_MOOD = [
+  L('sein Winter:', 'his winter:'), L('2027, bitte genau so:', '2027, exactly like this:'), L('das Leben, das er will:', 'the life he wants:'), L('„mir geht’s ganz gut“', '“i’m doing okay”'),
+  L('was sie einen\n„ganz normalen Typen“ nennt:', 'what she calls\n“just a normal guy”:'), L('der Freund, dessen Papa\n„was mit Immobilien macht“', 'the friend whose dad\n“works in real estate”'),
+  L('ich nach einem\neinzigen guten Monat:', 'me after one\ngood month:'), L('„nur kurz Familie besuchen“', '“just visiting family”'), L('Dinge, die ich vor\nder Miete bezahlen würde:', 'things i’d pay for\nbefore rent:'), L('weniger,\naber besser.', 'less,\nbut better.'),
+];
+// je Hälfte 3 Kacheln: 'f:Foto-Art' oder Teil-Art
 const V_VERSUS = [
-  { t: [L('unter der Woche:', 'weekdays:'), L('Wochenende:', 'weekend:')], a: { pal: 'navy', set: 'full' }, b: { pal: 'cream', set: 'plain' } },
-  { t: [L('in der Stadt:', 'in the city:'), L('auf dem Land:', 'in the country:')], a: { pal: 'black', set: 'full', quiet: true }, b: { pal: 'cream', set: 'full', car: ['car_w123_cream', 'car_sclass_black'] } },
-  { t: [L('was ich brauche:', 'what I need:'), L('was ich kaufe:', 'what I buy:')], a: { pal: 'cream', set: 'plain' }, b: { pal: 'navy', set: 'full' } },
-  { t: [L('New Money:', 'new money:'), L('Old Money:', 'old money:')], a: { pal: 'black', set: 'loud', car: ['car_911_black', 'car_defender'] }, b: { pal: 'cream', set: 'full', car: ['car_w123_cream', 'car_sclass_black'] } },
-  { t: [L('ich mit 16:', 'me at 16:'), L('ich mit 25:', 'me at 25:')], a: { pal: 'cream', set: 'street' }, b: { pal: 'black', set: 'full', quiet: true } },
-  { t: [L('Montag:', 'monday:'), L('Freitag, 18 Uhr:', 'friday, 6 pm:')], a: { pal: 'cream', set: 'plain' }, b: { pal: 'black', set: 'full', quiet: true } },
-  { t: [L('Budget:', 'the budget:'), L('Warenkorb:', 'the cart:')], a: { pal: 'cream', set: 'tiny' }, b: { pal: 'navy', set: 'full' } },
+  { t: [L('Montag:', 'monday:'), L('Freitag, 18 Uhr:', 'friday, 6 pm:')], a: ['f:job', 'f:thing', 'sweat'], b: ['f:car', 'f:night', 'outer_w'] },
+  { t: [L('was sie sieht:', 'what she sees:'), L('was er sieht:', 'what he sees:')], a: ['sweat', 'pants', 'shoes'], b: ['f:watch', 'f:drive', 'f:city'] },
+  { t: [L('in der Stadt:', 'in the city:'), L('in den Bergen:', 'in the mountains:')], a: ['f:street', 'f:night', 'outer_l'], b: ['f:view', 'f:home', 'outer_w'] },
+  { t: [L('was ich brauche:', 'what i need:'), L('was ich will:', 'what i want:')], a: ['knit', 'pants', 'f:thing'], b: ['f:car', 'f:watch', 'f:travel'] },
+  { t: [L('9 to 5:', '9 to 5:'), L('5 to 9:', '5 to 9:')], a: ['f:job', 'knit', 'f:thing'], b: ['f:drive', 'f:night', 'scent'] },
 ];
-const QZIP = ['p09', 'p11', 'p17'], CABLE = ['p09', 'p16'];
 const V_LINE = [
-  { t: L('nenn mir ein Teil,\ndas mehr kann.', 'name one piece\nthat does more.') },
-  { t: L('Quarterzip\n> alles', 'quarter zip\n> everything'), ids: QZIP },
-  { t: L('alt oder neu?\ndu siehst es nicht.', 'old or new?\nyou can’t tell.') },
-  { t: L('das oder ein Hoodie?', 'this or a hoodie?'), cats: ['knit', 'polo'] },
-  { t: L('sei ehrlich: 1–10?', 'be honest: 1–10?') },
-  { t: L('kein Trend.\neinfach gut.', 'not a trend.\njust good.') },
-  { t: L('Zopfstrick-Saison.\nkeine Diskussion.', 'cable knit season.\nno discussion.'), ids: CABLE },
-  { t: L('würdest du das\njeden Tag tragen?', 'would you wear\nthis every day?') },
-  { t: L('ein Pulli.\njeder Anlass.', 'one sweater.\nevery occasion.'), cats: ['knit'] },
-  { t: L('Secondhand.\nfrag nicht nach dem Neupreis.', 'second hand.\ndon’t ask for retail.') },
-  { t: L('behalten oder verkaufen?', 'keep or sell?') },
+  L('alt oder neu?\ndu siehst es nicht.', 'old or new?\nyou can’t tell.'), L('das oder ein\nneuer Hoodie von Zara?', 'this or\nanother zara hoodie?'), L('sei ehrlich: 1–10?', 'be honest: 1–10?'), L('kein Trend.\neinfach gut.', 'not a trend.\njust good.'),
+  L('würdest du das\njeden Tag tragen?', 'would you wear\nthis every day?'), L('gibt’s genau einmal.', 'there’s only one.'), L('zu schade\nfür den Schrank.', 'too good\nto sit in a closet.'), L('Vintage.\naber sag’s keinem.', 'vintage.\ndon’t tell anyone.'),
 ];
 const V_RATE = [L('Outfits bewertet.\nstimmst du zu?', 'rating these fits.\nagree or not?'), L('1–10: sei ehrlich', 'rate these 1–10.\nbe honest'), L('meine Bewertung.\ndeine?', 'my scores.\nyours?')];
+const V_DROP = [L('gerade im Shop:', 'in the shop right now:'), L('4 Teile,\njedes nur einmal:', '4 pieces,\nonly one of each:'), L('diese Woche online:', 'online this week:'), L('such dir eins aus:', 'pick one:')];
+const V_GUESS = [L('was kostet das?', 'guess the price.'), L('rate den Preis:', 'how much is this?'), L('über oder unter\n50 €?', 'over or under\n€50?')];
 const V_DESC = {
-  starter: [L('zu genau?', 'too accurate?'), L('schick das dem, der gemeint ist', 'send this to him'), L('was fehlt?', 'what’s missing?'), L('welches Teil zuerst?', 'which one first?')],
-  versus: [L('wer kennt’s?', 'who can relate?'), L('markier ihn', 'tag him'), L('oben oder unten?', 'top or bottom?')],
-  line: [L('Meinung?', 'thoughts?'), L('ehrliche Antworten bitte', 'honest answers only'), L('ja oder nein?', 'yes or no?')],
-  sun: [L('1–6, welches?', 'which one, 1–6?'), L('speichern für später', 'save this for later'), L('welches Fit nimmst du?', 'which fit are you taking?')],
-  rate: [L('deine Bewertung?', 'your score?'), L('wo liege ich falsch?', 'where am I wrong?')],
+  city: [L('wer ist er?', 'who is he?'), L('welche Stadt als nächstes?', 'which city next?'), L('markier ihn', 'tag him')],
+  dump: [L('welches Bild?', 'which one, 1–6?'), L('speichern für später', 'save for later')],
+  mood: [L('zu genau?', 'too accurate?'), L('was fehlt?', 'what’s missing?'), L('schick das dem, der gemeint ist', 'send this to him')],
+  versus: [L('wer kennt’s?', 'who can relate?'), L('oben oder unten?', 'top or bottom?')],
+  line: [L('Meinung?', 'thoughts?'), L('ja oder nein?', 'yes or no?')],
+  rate: [L('deine Bewertung?', 'your score?'), L('wo liege ich falsch?', 'where am i wrong?')],
+  drop: [L('welches nimmst du?', 'which one are you taking?'), L('jedes Teil gibt es nur einmal', 'only one of each')],
+  guess: [L('lagst du richtig?', 'did you get it right?'), L('dein Tipp?', 'your guess?')],
+  grid: [L('speichern für später', 'save for later'), L('was fehlt?', 'what’s missing?'), L('welches Teil zuerst?', 'which piece first?')],
+  pick: [L('1, 2, 3 oder 4?', '1, 2, 3 or 4?'), L('nur eins', 'only one'), L('deine Wahl?', 'your pick?')],
+  three: [L('Look 1, 2 oder 3?', 'look 1, 2 or 3?'), L('speichern für später', 'save for later')],
+  week: [L('welcher Tag gewinnt?', 'which day wins?'), L('speichern für die Woche', 'save this for the week')],
 };
-const VIRAL = {
-  sun: { label: 'Sonnenlicht-Flatlay', ex: 'Holzboden, Fensterlicht', tags: ['#outfitinspo', '#fitinspo', '#menswear'] },
-  line: { label: 'Ein Teil, ein Satz', ex: 'mit MacBook', tags: ['#ralphlauren', '#outfitinspo', '#menswear'] },
-  starter: { label: 'Starterpack', ex: 'Einzelbild-Meme', tags: ['#richlife', '#lifestyle', '#niche'] },
-  versus: { label: 'Vergleich', ex: 'oben / unten', tags: ['#richlife', '#lifestyle', '#niche'] },
-  rate: { label: 'Outfits bewertet', ex: '1–10', tags: ['#ratemyfit', '#outfitcheck', '#menswear'] },
-};
-for (const [k, v] of Object.entries(VIRAL)) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
-const VSLOT = {
-  A: { car: [.5, .292, .93, .155, 0], top: [.27, .47, .52, .2, -.05], watch: [.645, .452, .2, .135, .06], scent: [.865, .452, .18, .125, -.04], laptop: [.285, .645, .46, .125, -.07], shoes: [.745, .615, .4, .145, .06], coffee: [.16, .775, .22, .085, .3], sun: [.475, .775, .3, .065, -.06], wallet: [.775, .77, .21, .085, .12] },
-  B: { top: [.29, .325, .55, .21, -.05], scent: [.69, .315, .17, .125, .05], watch: [.885, .325, .19, .14, -.05], laptop: [.71, .478, .48, .13, .07], headphones: [.215, .51, .31, .125, -.08], car: [.5, .633, .93, .15, 0], shoes: [.24, .772, .38, .125, -.05], phone: [.55, .772, .15, .125, .08], wallet: [.79, .77, .22, .09, -.1] },
-  C: { sun: [.27, .262, .36, .07, -.06], coffee: [.73, .268, .25, .095, -.3], car: [.5, .385, .93, .15, 0], scent: [.125, .55, .17, .125, -.05], top: [.475, .555, .52, .2, .04], watch: [.865, .55, .2, .145, .06], bag: [.275, .73, .48, .125, -.04], champagne: [.6, .728, .14, .155, .1], phone: [.815, .728, .155, .125, -.08] },
-  half5: { car: [.67, .21, .58, .46, 0], top: [.215, .5, .4, .9, -.06], watch: [.5, .75, .17, .5, .06], scent: [.675, .75, .15, .46, -.05], shoes: [.855, .74, .22, .42, .06] },
-  half4: { top: [.25, .5, .46, .9, -.06], headphones: [.66, .28, .26, .5, .08], shoes: [.64, .78, .34, .42, -.06], phone: [.89, .5, .14, .56, .1] },
-  half3: { top: [.28, .5, .48, .92, -.05], pants: [.64, .5, .34, .96, .06], coffee: [.88, .5, .19, .36, .2] },
-  half1: { coffee: [.5, .5, .34, .7, .2] },
-};
-function vItems(pal, cats, used, o = {}) {
-  const it = {}, P = PAL[pal], loud = o.loud;
-  for (const c of cats) {
-    let p = null;
-    if (c === 'top') p = part(o.tops || TOPCATS, P.top, used, { loud }) || part(o.tops || TOPCATS, P.top, used) || part(TOPCATS, P.top, used);
-    else if (c === 'pants') p = part('pants', ['denim'], used);
-    else if (c === 'shoes') p = pal !== 'black' && !o.sneaker && rnd() < .7 ? prop(pal, 'loafers') : part('shoes', P.shoes, used);
-    else if (c === 'watch' || c === 'scent') p = part(c, P[c], used);
-    else if (c === 'car') p = PROP(o.car ? deckPick('car-' + o.car.join(), o.car) : deckPick('car-' + pal, PROPS[pal].car), 'car', pal);
-    else if (c === 'coffee' || c === 'champagne') p = PROP(c, c, 'x');
-    else p = prop(pal, c);
-    if (p) it[c] = p;
-  }
-  return it;
-}
-const HSETS = { full: ['half5', ['car', 'top', 'watch', 'scent', 'shoes']], loud: ['half5', ['car', 'top', 'watch', 'scent', 'shoes']], street: ['half4', ['top', 'headphones', 'shoes', 'phone']], plain: ['half3', ['top', 'pants', 'coffee']], tiny: ['half1', ['coffee']] };
+const V_CTA = [L('alles im Shop, Link in Bio', 'shop: link in bio'), L(`${'adonis-lxry.myshopify.com'} (Link in Bio)`, `${'adonis-lxry.myshopify.com'} (link in bio)`), L('originale Vintage-Teile, Link in Bio', 'original vintage pieces, link in bio'), L('jedes Teil nur einmal, Link in Bio', 'only one of each, link in bio')];
+// „gibt’s hier“ nur bei Formaten, die ausschließlich echte Shop-Teile bewerben – sonst neutral
+const V_SHOPHEAD = [L('gibt’s hier:', 'get it here:'), L('genau dieses Teil:', 'this exact piece:')];
+const V_HEAD = { city: [L('wo er einkauft:', 'where he shops:')], mood: [L('wo er einkauft:', 'where he shops:')], drop: [L('alles hier:', 'all of it here:')], guess: [L('die anderen Preise:', 'the other prices:')], line: V_SHOPHEAD, three: V_SHOPHEAD, any: [L('mehr in dem Stil:', 'more like this:'), L('unser Shop:', 'our shop:')] };
+for (const [k, v] of Object.entries({
+  city: { label: 'some guy in munich', ex: 'Stadt, Fit, Auto, Job', tags: ['#munich', '#lifestyle', '#someguy'] }, dump: { label: 'Photo Dump', ex: 'ruhige Fotos', tags: ['#photodump', '#lifestyle', '#winter'] },
+  mood: { label: 'Moodboard', ex: '9 Kacheln', tags: ['#moodboard', '#lifestyle', '#richlife'] }, versus: { label: 'Vergleich', ex: 'oben / unten', tags: ['#lifestyle', '#relatable', '#richlife'] },
+  line: { label: 'Ein Teil, ein Satz', ex: 'echtes Shop-Teil', tags: ['#ralphlauren', '#vintage', '#menswear'] }, rate: { label: 'Outfits bewertet', ex: '1–10', tags: ['#ratemyfit', '#outfitcheck', '#menswear'] },
+  drop: { label: 'Neu im Shop', ex: 'mit Preis und Größe', tags: ['#vintage', '#ralphlauren', '#thrift'] }, guess: { label: 'Rate den Preis', ex: 'Preis auf Folie 2', tags: ['#vintage', '#ralphlauren', '#guesstheprice'] },
+  grid: { label: 'Essentials (9 Teile)', ex: 'ruhig, zum Speichern', tags: ['#mensessentials', '#capsulewardrobe', '#menswear'] }, pick: { label: 'Welches nimmst du?', ex: '4 zur Wahl', tags: ['#menswear', '#outfitinspo', '#fitinspo'] },
+  three: { label: '1 Teil, 3 Looks', ex: 'Fit-Boards', tags: ['#outfitinspo', '#howtostyle', '#menswear'] }, week: { label: 'Montag bis Freitag', ex: 'Fit-Boards', tags: ['#outfitoftheweek', '#outfitinspo', '#menswear'] },
+})) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
+const V_GRID = [
+  { t: L('Winter-Basics', 'winter basics'), i: [['outer_w', ['black', 'navy', 'charcoal']], ['knit', ['cream', 'grey', 'lightgrey', 'white']], ['hat', null], ['pants', ['denim']], ['shoes', null], ['gloves', null], ['scent', null], ['vest', null], ['watch', null]] },
+  { t: L('alles in Navy', 'all navy'), i: [['knit', ['navy']], ['polo', ['navy']], ['outer_l', ['navy']], ['pants', ['denim']], ['shoes', ['navy']], ['hat', ['navy']], ['sweat', ['navy']], ['watch', ['blue']], ['scent', ['navy']]] },
+  { t: L('alles in Schwarz', 'all black'), i: [['knit', ['black']], ['polo', ['black']], ['outer_w', ['black']], ['pants', ['denim']], ['shoes', ['black']], ['vest', ['black']], ['gloves', ['black']], ['watch', ['black']], ['scent', ['black']]] },
+  { t: L('Grau & Navy', 'grey & navy'), i: [['sweat', ['grey']], ['polo', ['grey']], ['outer_l', ['navy']], ['pants', ['denim']], ['shoes', ['navy', 'charcoal']], ['hat', null], ['knit', ['navy']], ['watch', ['grey', 'blue']], ['scent', ['navy']]] },
+  { t: L('weiß & creme', 'white & cream'), i: [['knit', ['white', 'cream']], ['polo', ['white', 'lightblue']], ['outer_l', ['cream']], ['pants', ['white']], ['shoes', ['navy']], ['hat', ['cream']], ['scarf', ['cream']], ['watch', ['white', 'green']], ['scent', ['gold']]] },
+  { t: L('Sonntag', 'sunday'), i: [['hoodie', ['grey']], ['sweat', ['navy', 'black']], ['vest', ['black']], ['pants', ['denim']], ['shoes', ['navy', 'charcoal']], ['hat', null], ['outer_w', null], ['watch', null], ['scent', null]] },
+  { t: L('9 Teile, die reichen', '9 pieces. that’s it.'), i: [['knit', ['navy', 'grey']], ['shirt', null], ['polo', ['navy', 'grey', 'white']], ['pants', ['denim']], ['pants', ['white']], ['outer_l', ['navy', 'black']], ['shoes', null], ['sweat', null], ['watch', null]] },
+];
+const VLAB = { knit: L('Strick', 'knit'), polo: L('Polo', 'polo'), shirt: L('Hemd', 'shirt'), outer_w: L('Winterjacke', 'puffer'), outer_l: L('Jacke', 'jacket'), vest: L('Weste', 'vest'), hoodie: L('Hoodie', 'hoodie'), sweat: L('Sweater', 'sweatshirt'), pants: L('Hose', 'trousers'), shoes: L('Schuhe', 'shoes'), hat: L('Mütze', 'beanie'), scarf: L('Schal', 'scarf'), gloves: L('Handschuhe', 'gloves'), watch: L('Uhr', 'watch'), scent: L('Duft', 'scent') };
+const V_PICK = [
+  { t: L('welchen Quarterzip?', 'which quarter zip?'), ids: ['p09', 'p11', 'p13', 'p17'] }, { t: L('welcher Strick?', 'which knit?'), cat: ['knit'] }, { t: L('welche Winterjacke?', 'which puffer?'), cat: ['outer_w'] }, { t: L('welche Jacke?', 'which jacket?'), cat: ['outer_l'] },
+  { t: L('welches Polo?', 'which polo?'), cat: ['polo'], shop: 1 }, { t: L('welche Uhr?', 'which watch?'), cat: ['watch'] }, { t: L('welcher Duft?', 'which scent?'), cat: ['scent'] }, { t: L('welche Schuhe?', 'which shoes?'), cat: ['shoes'] },
+  { t: L('welcher Sweater?', 'which sweater?'), cat: ['sweat'], shop: 1 }, { t: L('welcher Hoodie?', 'which hoodie?'), cat: ['hoodie'] }, { t: L('welchen fährst du?', 'which one\nare you driving?'), life: 'car' }, { t: L('wo wärst du gerade?', 'where would\nyou rather be?'), life: 'city' },
+];
+const V_THREE = [L('1 Teil.\n3 Looks.', '1 piece.\n3 fits.'), L('einmal gekauft,\ndreimal anders', 'bought once,\nworn 3 ways'), L('3 Wege,\nes zu tragen', '3 ways\nto wear it')];
+const V_WEEK = { de: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'], en: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] };
+/* ---------- Planung ---------- */
 function planViral(series, n, lang) {
-  const kind = SERIES[series].viral, seed = () => Math.random().toString(36).slice(2), used = new Set(), slides = []; let endBg = null;
-  if (['grid', 'pick', 'three', 'week'].includes(kind)) { const b = planBasic(kind, used, lang); slides.push(...b.slides); endBg = b.endBg; }
-  else if (kind === 'starter') {
-    const c = deckPick('starter', V_STARTER), pal = c.pal || deckPick('spal', ['navy', 'black', 'cream']), tpl = deckPick('stpl', ['A', 'B', 'C']);
-    const it = vItems(pal, Object.keys(VSLOT[tpl]), used, { tops: c.tops || ['knit', 'polo', 'outer_l', 'outer_w', 'vest'], car: c.car, loud: false });
-    if (c.car) { if (it.phone) it.phone = prop(pal, 'wallet'); if (it.laptop) it.laptop = PROP('belt_braid', 'belt', 'x'); if (it.headphones) it.headphones = PROP('tee_sand', 'tee', 'x'); }   // 1994: keine neue Technik
-    slides.push({ layout: 'v_starter', it, tpl, text: T(c.t, lang) });
+  const kind = SERIES[series].viral, used = new Set(), slides = [], T1 = x => T(x, lang), D = (de, en) => lang === 'de' ? de : en;
+  const photo = (k, text, o = {}) => slides.push({ layout: 'v_photo', life: k, text, ...o });
+  const fit = (text, o = {}) => { const f = fitBoard(used, o); if (f) slides.push({ layout: 'v_fit', it: f.it, text, shop: f.shop }); return f; };
+  let endBg = null;
+  if (kind === 'city') {
+    const c = deckPick('city', V_CITY), city = deckPick('cityp-' + c.c.en, c.p), car = deckPick('cityc-' + c.c.en, c.cars);
+    photo(city, D(`irgendein Typ\ngerade in ${T1(c.c)}:`, `some guy in ${T1(c.c)}\nright now:`), { big: 1 });
+    fit(D('sein Fit:', 'his fit:'), { src: 'winter' });
+    photo(car, D('sein Auto:', 'his car:'));
+    photo(lifePick('job'), D('sein Job:', 'his job:'), { chat: T1(deckPick('prompt', V_PROMPT)) });
+    if (c.view) photo(deckPick('cityv', c.view), D('seine Aussicht:', 'his view:')); else { const x = deckPick('cityx', ['watch', 'night', 'watch', 'night']); photo(lifePick(x), x === 'watch' ? D('wie spät es ist:', 'what time it is:') : D('sein Abend:', 'his evening:')); }
+    if (c.view && ['ch_bar', 'ch_stairs'].includes(slides[slides.length - 1].life)) slides[slides.length - 1].text = D('sein Zuhause:', 'his place:');
+  } else if (kind === 'dump') {
+    const m = MONTHS[lang === 'de' ? 'de' : 'en'][new Date().getMonth()], cats = shuffle(['car', 'night', 'watch', 'home', 'drive', 'view', 'travel', 'thing', 'street']).slice(0, 4);
+    photo(lifePick('city'), T1(deckPick('dump', V_DUMP)).replace('{m}', m), { big: 1 }); photo(lifePick(cats[0]), null); fit(null); photo(lifePick(cats[1]), null); photo(lifePick(cats[2]), null); photo(lifePick(cats[3]), null);
+  } else if (kind === 'mood') {
+    const SUMMER = ['s02', 's07', 's12', 's13', 's14', 's15', 's19'], s = shopPick(used, shopParts().filter(p => SUMMER.includes(p.id))), dk = ['navy', 'black', 'charcoal'].includes(s.color), ph = ['car', 'watch', 'night', 'city', pick(['home', 'view', 'travel'])].map(c => ['f', lifePick(c)]);
+    const second = part(dk ? ['outer_l', 'outer_w', 'vest'] : ['outer_w', 'vest'], dk ? ['navy', 'black'] : ['navy', 'black', 'charcoal'], used, { loud: false }), it = { p0: s, p1: second, p2: part('shoes', null, used), p3: part('scent', null, used) };
+    const P = ['p0', 'p1', 'p2', 'p3'].map(c => ['p', c]), order = deckPick('moodo', [[0, 'a', 1, 'b', 2, 'c', 3, 'd', 4], ['a', 0, 'b', 1, 'c', 2, 'd', 3, 4], [0, 'a', 1, 2, 'b', 'c', 'd', 3, 4]]);
+    slides.push({ layout: 'v_tiles', it, text: T1(deckPick('mood', V_MOOD)), tiles: order.map(x => typeof x === 'number' ? ph[x] : P['abcd'.indexOf(x)]) });
   } else if (kind === 'versus') {
-    const c = deckPick('versus', V_VERSUS), half = h => { const [tpl, cats] = HSETS[h.set]; return { tpl, it: vItems(h.pal, cats, used, { car: h.car, sneaker: h.set === 'street' || h.set === 'loud', loud: h.set === 'loud' ? true : h.set === 'full' || h.set === 'plain' ? false : undefined, tops: h.set === 'street' ? ['hoodie', 'sweat'] : h.set === 'plain' ? ['sweat', 'hoodie', 'knit', 'polo'] : ['knit', 'outer_w', 'outer_l', 'polo'] }) }; };
-    slides.push({ layout: 'v_versus', a: half(c.a), b: half(c.b), text: c.t.map(x => T(x, lang)) });
+    const c = deckPick('versus2', V_VERSUS), it = {}; let q = 0, seen = [];
+    const half = l => l.map(x => { if (x.startsWith('f:')) { const k = lifePick(x.slice(2), seen); seen.push(k); return ['f', k]; } const id = 'q' + q++; const s = shopParts().filter(p => p.cat === x && !p.loud && !used.has(p.id)); it[id] = s.length && rnd() < .7 ? choose(s, used) : part(x, x === 'pants' ? ['denim'] : null, used, { loud: false }) || part(x, null, used); used.add(it[id].id); return ['p', id]; });
+    const a = half(c.a), b = half(c.b); slides.push({ layout: 'v_half', it, a, b, text: c.t.map(T1) });
   } else if (kind === 'line') {
-    const c = deckPick('line', V_LINE), seen = recent.vTops || [], skip = ['p61', 'p12', 'p72', 'p15', 'p13', 'p73', ...seen];
-    const top = (c.ids && part(TOPCATS, null, used, { ids: c.ids })) || part(c.cats || ['knit', 'polo', 'hoodie', 'knit'], null, used, { loud: false, not: skip }) || part(TOPCATS, null, used);
-    recent.vTops = [top.id, ...seen.filter(x => x !== top.id)].slice(0, 5);
-    const extra = deckPick('lineX', ['watch', 'sun', 'headphones', 'watch']), pal = ['black', 'charcoal'].includes(top.color) ? 'black' : 'navy';
-    slides.push({ layout: 'v_line', it: { top, laptop: PROP('macbook_silver', 'laptop', 'x'), extra: extra === 'watch' ? part('watch', null, used) : prop(pal, extra), kind: null }, extra, text: T(c.t, lang), bg: 'tile_dark' });
-  } else if (kind === 'sun') {
-    const bg = deckPick('sunbg2', SUNBG), light = deckPick('sunlight', [1, 2, 3]), mem = {}; let lastC = null;
-    for (let i = 0; i < 6; i++) { const top = sunTop(used, lastC, bg, i === 0 ? ['knit'] : ['knit', 'knit', 'polo', 'shirt', 'outer_l', 'vest', 'outer_w', 'tee']); if (!top) break; lastC = top.color; slides.push({ layout: 'v_sun', it: sunLook(top, used, mem, i), light, bg, flip: i % 2 === 1 }); }
-    endBg = bg;
+    const p = shopPick(used, recent.vTops ? shopParts().filter(x => recent.vTops.includes(x.id)) : []); recent.vTops = [p.id, ...(recent.vTops || []).filter(x => x !== p.id)].slice(0, 6);
+    slides.push({ layout: 'v_item', it: { top: p }, text: T1(deckPick('line2', V_LINE)), shop: p });
+    const f = fitBoard(used, { pin: p, two: true }) || fitBoard(used, { pin: p }); if (f) slides.push({ layout: 'v_fit', it: f.it, text: D('so würde ich’s tragen:', 'how i’d wear it:'), shop: p });
+  } else if (kind === 'drop') {
+    const l = []; for (let i = 0; i < 4; i++) { const same = l.length ? shopParts().filter(x => l.some(y => y.cat === x.cat && y.color === x.color)) : []; l.push(shopPick(used, same)); }
+    slides.push({ layout: 'v_shop4', it: Object.fromEntries(l.map((p, i) => ['g' + i, p])), text: T1(deckPick('drop', V_DROP)) });
+    l.forEach(p => slides.push({ layout: 'v_item', it: { top: p }, shop: p, info: 1 }));
+  } else if (kind === 'guess') {
+    for (let i = 0; i < 2; i++) { const p = shopPick(used), t = i ? D('und das?', 'and this one?') : T1(deckPick('guess', V_GUESS)); slides.push({ layout: 'v_item', it: { top: p }, shop: p, text: t, ask: 1 }); slides.push({ layout: 'v_item', it: { top: p }, shop: p, info: 1 }); }
+  } else if (kind === 'grid') {
+    const c = deckPick('grid2', V_GRID), it = {}, labels = [];
+    c.i.forEach(([cat, cols], i) => { const s = shopParts().filter(p => p.cat === cat && !p.loud && (!cols || cols.includes(p.color)) && !used.has(p.id)); it['g' + i] = (s.length && rnd() < .5 && choose(s, used)) || part(cat, cols, used, { loud: false }) || part(cat, cols, used) || part(cat, null, used); used.add(it['g' + i].id); labels.push(T1(VLAB[cat])); });
+    slides.push({ layout: 'v_grid', it, labels, text: T1(c.t) });
+  } else if (kind === 'pick') {
+    const c = deckPick('pick2', V_PICK), it = {}, text = T1(c.t);
+    if (c.life) { const s = []; for (let i = 0; i < 4; i++) s.push(lifePick(c.life, s)); slides.push({ layout: 'v_pick', it, life4: s, text }); }
+    else { for (let i = 0; i < 4; i++) { const seen = Object.values(it).map(p => p.color), l = active().filter(p => (c.ids ? c.ids.includes(p.id) : c.cat.includes(p.cat)) && !used.has(p.id)); const sh = c.shop ? l.filter(p => p.shop) : l, b = sh.length ? sh : l, nw = b.filter(p => !seen.includes(p.color)); const p = choose(nw.length ? nw : b, used); if (p) { used.add(p.id); it['g' + i] = p; } } slides.push({ layout: 'v_pick', it, text }); }
+  } else if (kind === 'three') {
+    // Shop-Teil, das mit drei verschiedenen Jacken-Varianten funktioniert
+    const l = shopParts().filter(p => !p.loud && ['polo', 'sweat', 'knit', 'hoodie'].includes(p.cat)).map(p => [p, useT(p) + rnd() * 3e9]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+    for (const p of l) {
+      const u = new Set(used), fits = [];
+      for (const sh of [[p.cat], ...shuffle([['outer_l', p.cat], ['outer_w', p.cat], ['vest', p.cat]])]) { const f = fits.length < 3 && fitBoard(u, { pin: p, tops: [[sh, 1]] }); if (f) fits.push(f); }
+      if (fits.length < 3) continue;
+      u.forEach(x => used.add(x)); slides.push({ layout: 'v_item', it: { top: p }, text: T1(deckPick('three', V_THREE)), shop: p });
+      fits.forEach((f, i) => slides.push({ layout: 'v_fit', it: f.it, text: String(i + 1), shop: i ? null : p })); break;
+    }
+  } else if (kind === 'week') {
+    for (const d of V_WEEK[lang === 'de' ? 'de' : 'en']) fit(d + ':');
   } else {
     const src = pick(['omwinter', 'oldmoney', 'winter']), m = Math.max(3, Math.min(4, n)); let last = null, title = T(deckPick('rate', V_RATE), lang);
     const bg = pick(['shag_navy', 'soft_stone', 'soft_blue', 'soft_navy', 'flat_slate']), low = Math.floor(rnd() * m);
     for (let i = 0; i < m; i++) {
       const o = buildOutfit(SERIES[src], used, last); if (!o) break; last = o;
-      const s = seed(); slides.push({ layout: 'outfit', idx: i + 1, o, title: null, vtitle: i === 0 ? title : null, bg, seed: s, lang });
-      slides.push({ layout: 'outfit', idx: i + 1, o, title: null, rate: rateTags(o, i === low, lang), bg, seed: s, lang });
+      const s = Math.random().toString(36).slice(2); slides.push({ layout: 'outfit', idx: i + 1, o, title: null, vtitle: i === 0 ? title : null, bg, seed: s });
+      slides.push({ layout: 'outfit', idx: i + 1, o, title: null, rate: rateTags(o, i === low, lang), bg, seed: s });
     }
     endBg = bg;
   }
-  slides.forEach(sl => { sl.lang = lang; sl.seed = sl.seed || seed(); sl.need = [sl.it, sl.a && sl.a.it, sl.b && sl.b.it].filter(Boolean).flatMap(x => Object.values(x)).filter(Boolean); });
-  // Shop-Folie nur bei jedem 3. mehrteiligen Post – Einzelbilder bleiben ohne Werbung
-  if (endBg) { recent.vEnd = ((recent.vEnd || 0) + 1) % 3; if (recent.vEnd === 0) slides.push({ layout: 'end', end: { phones: 'same', grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg, lang }); }
-  const now = Date.now(); used.forEach(id => { if (!String(id).startsWith('x_')) recent.use[id] = now; }); recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3); save('ad-recent2', recent);
+  // Jeder Post endet mit der Shop-Folie (Ziel: Besuche auf der Webseite)
+  slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'mood' && /\b(me|i’d|ich)\b/i.test(slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
+  slides.forEach(sl => { sl.lang = lang; sl.need = Object.values(sl.it || {}).filter(Boolean); sl.photos = [sl.life && `life/${sl.life}.jpg`, ...[...(sl.tiles || []), ...(sl.a || []), ...(sl.b || [])].filter(t => t[0] === 'f').map(t => `life/t/${t[1]}.jpg`), ...(sl.life4 || []).map(k => `life/t/${k}.jpg`)].filter(Boolean); });
+  const now = Date.now(); used.forEach(id => { recent.use[id] = now; }); recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3); save('ad-recent2', recent);
   const tags = ['#fyp', pick(TAGS[2]), pick(TAGS[3]), ...shuffle(SERIES[series].tags).slice(0, 2)];
-  return { slides, desc: `${T(deckPick('d-' + kind, V_DESC[kind]), lang)}\n\n${tags.join(' ')}` };
+  return { slides, desc: `${T1(deckPick('d-' + kind, V_DESC[kind]))}\n${T1(deckPick('cta', V_CTA))}\n\n${tags.join(' ')}` };
 }
 function rateTags(o, low, lang) {
   const it = o.items, d = (de, en) => lang === 'de' ? de : en, good = [], bad = [], tops = [it.outer, it.inner].filter(Boolean), cols = tops.map(p => p.color).concat(it.pants.color), uniq = new Set(cols);
@@ -696,169 +742,94 @@ function rateTags(o, low, lang) {
   const sc = low ? 7 + Math.floor(rnd() * 8) / 10 : 8.4 + Math.floor(rnd() * 14) / 10;
   return { score: (lang === 'de' ? sc.toFixed(1).replace('.', ',') : sc.toFixed(1)) + '/10', good: good.slice(0, low ? 2 : 3), bad: bad.slice(0, low ? 2 : 1) };
 }
-/* Zeichnen: Teil mittig auf (cx, cy) in eine Box einpassen, mit Kontaktschatten + weichem Schatten */
-function put(ctx, art, cx, cy, bw, bh, rot = 0, sh = 'white') {
-  if (!art || !art.img) return;
+/* ---------- Zeichnen ---------- */
+const BOARD = '#f4f3f1';
+// Teil mittig auf (cx, cy): enger Kontaktschatten + weicher Schatten, Licht von oben links – wie ein Produktfoto auf hellem Grund
+function put(ctx, art, cx, cy, bw, bh, rot = 0, k = 1) {
+  if (!art || !art.img) return null;
   const [bx, by, w, h] = art.box || [0, 0, art.img.naturalWidth, art.img.naturalHeight], s = Math.min(bw / w, bh / h), dw = w * s, dh = h * s;
-  const S3 = { white: [['rgba(20,20,30,.20)', .016, .003, .007]], sun: [['rgba(30,14,4,.50)', .030, -.014, .018], ['rgba(20,8,0,.55)', .006, -.003, .004]], tile: [['rgba(0,0,0,.75)', .045, .004, .016], ['rgba(0,0,0,.6)', .010, 0, .004]] }[sh];
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.imageSmoothingQuality = 'high';
-  for (const [c, b, x, y] of S3) { ctx.shadowColor = c; ctx.shadowBlur = W * b; ctx.shadowOffsetX = W * x; ctx.shadowOffsetY = W * y; ctx.drawImage(art.img, bx, by, w, h, -dw / 2, -dh / 2, dw, dh); }
-  ctx.restore();
+  for (const [c, b, x, y] of [['rgba(28,26,24,.16)', .022, .004, .010], ['rgba(28,26,24,.22)', .0045, .0008, .0018]]) { ctx.shadowColor = c; ctx.shadowBlur = W * b * k; ctx.shadowOffsetX = W * x * k; ctx.shadowOffsetY = W * y * k; ctx.drawImage(art.img, bx, by, w, h, -dw / 2, -dh / 2, dw, dh); }
+  ctx.restore(); return { dw, dh };
 }
 const VF = (s, wt = 700) => `${wt} ${s}px "TikTok Sans", Figtree, "Helvetica Neue", Arial, sans-serif`;
 function vText(ctx, text, x, y, size, color, o = {}) {
   ctx.save(); const lines = text.split('\n'); ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; ctx.font = VF(size, o.wt);
-  while (Math.max(...lines.map(l => ctx.measureText(l).width)) > W * (o.max || .88)) { size *= .96; ctx.font = VF(size, o.wt); }
-  if (o.shadow) { ctx.shadowColor = o.shadow; ctx.shadowBlur = size * .35; }
-  ctx.fillStyle = color; const lh = size * 1.24; lines.forEach((l, i) => ctx.fillText(l, x, y + (i - (lines.length - 1) / 2) * lh)); ctx.restore();
+  while (Math.max(...lines.map(l => ctx.measureText(l).width)) > W * (o.max || .86)) { size *= .96; ctx.font = VF(size, o.wt); }
+  const lh = size * 1.22; lines.forEach((l, i) => { const ly = y + (i - (lines.length - 1) / 2) * lh; if (o.photo) { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = size * .5; ctx.fillStyle = color; ctx.fillText(l, x, ly); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = size * .12; } ctx.fillStyle = color; ctx.fillText(l, x, ly); }); ctx.restore();
 }
 function pill(ctx, text, x, y, size, bg, color = '#fff', center = false) {
   ctx.save(); ctx.font = VF(size); ctx.textBaseline = 'middle'; const w = ctx.measureText(text).width, px = size * .42, h = size * 1.62, x0 = center ? x - w / 2 - px : x;
   rrect(ctx, x0, y - h / 2, w + 2 * px, h, size * .26); ctx.fillStyle = bg; ctx.fill(); ctx.fillStyle = color; ctx.fillText(text, x0 + px, y + size * .03); ctx.restore(); return h;
 }
-function drawSlots(ctx, slots, it, arts, x0, y0, w, h) { for (const [c, [cx, cy, bw, bh, r]] of Object.entries(slots)) if (it[c]) put(ctx, arts.get(it[c]), x0 + cx * w, y0 + cy * h, bw * w, bh * h, r, 'white'); }
-function renderViral(ctx, sl, arts, bgImg) {
-  const A = p => p ? arts.get(p) : null, it = sl.it, r = seedRnd(sl.seed), j = a => (r() - .5) * a;
-  if (sl.layout === 'v_starter') {
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    vText(ctx, sl.text, W / 2, H * .152, W * .05, '#0b0b0c'); drawSlots(ctx, VSLOT[sl.tpl], it, arts, 0, 0, W, H);
-  } else if (sl.layout === 'v_versus') {
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    [[sl.a, .135, .168], [sl.b, .485, .518]].forEach(([s, ty, y], i) => { vText(ctx, sl.text[i], W / 2, H * ty, W * .054, '#0b0b0c'); drawSlots(ctx, VSLOT[s.tpl], s.it, arts, 0, H * y, W, H * .275); });
-  } else if (sl.layout === 'v_line') {
-    if (bgImg) cover(ctx, bgImg); else { ctx.fillStyle = '#26262a'; ctx.fillRect(0, 0, W, H); }
-    put(ctx, A(it.top), W * .49, H * .40, W * 1.02, H * .6, j(.06), 'tile');
-    put(ctx, A(it.laptop), W * .93, H * .66, W * .62, H * .4, -1.15 + j(.1), 'tile');
-    const ex = { watch: [.13, .675, .2, .16, .25], sun: [.19, .7, .36, .1, -.2], headphones: [.17, .70, .36, .18, .2] }[sl.extra]; put(ctx, A(it.extra), W * ex[0], H * ex[1], W * ex[2], H * ex[3], ex[4], 'tile');
-    const light = (LUMC[it.top.color] ?? .3) > .45; vText(ctx, sl.text, W * .47, H * .475, W * .05, light ? '#111' : '#fff', { max: .6, shadow: light ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.6)' });
-  } else if (sl.layout === 'v_grid') {
-    ctx.fillStyle = sl.tone; ctx.fillRect(0, 0, W, H); vText(ctx, sl.text, W / 2, H * .145, W * .062, '#111');
-    for (let i = 0; i < 9; i++) { const cx = W * [.19, .5, .81][i % 3], cy = H * (.268 + Math.floor(i / 3) * .198), p = it['g' + i]; const g = p ? ({ hat: .76, coffee: .8, wallet: .84, x_: 1 }[p.cat] || (p.id === 'x_shirt_blue' ? .84 : 1)) : 1; put(ctx, A(p), cx, cy, W * .272 * g, H * .134 * g, 0, 'white'); vText(ctx, sl.labels[i], cx, cy + H * .086, W * .03, '#77777c', { wt: 600 }); }
-  } else if (sl.layout === 'v_pick') {
-    ctx.fillStyle = sl.tone; ctx.fillRect(0, 0, W, H); vText(ctx, sl.text, W / 2, H * .155, W * .062, '#111');
-    for (let i = 0; i < 4; i++) { const cx = W * [.265, .735][i % 2], cy = H * (i < 2 ? .325 : .61); put(ctx, A(it['g' + i]), cx, cy, W * .42, H * .205, 0, 'white'); vText(ctx, String(i + 1), cx, cy + H * .128, W * .05, '#111'); }
-  } else if (sl.layout === 'v_sun') {
-    if (bgImg) cover(ctx, bgImg); else { ctx.fillStyle = '#b98c58'; ctx.fillRect(0, 0, W, H); }
-    const f = sl.flip ? -1 : 1, X = v => W * (sl.flip ? 1 - v : v);
-    if (sl.solo) put(ctx, A(it.top), W * .5, H * .44, W * .94, H * .56, j(.05), 'sun'); else {
-    const jeans = /jeans/.test(it.pants.id), slim = /jeans_(blue|black)/.test(it.pants.id), belt = it.wallet.cat === 'belt', boots = /chelsea/.test(it.shoes.id);
-    put(ctx, A(it.hat), X(.16), H * .155, W * .28, H * .145, f * (-.28 + j(.08)), 'sun');
-    put(ctx, A(it.sun), X(.16), H * .145, W * .25, H * .08, f * (-.2 + j(.1)), 'sun');
-    put(ctx, A(it.top), X(.53), H * .345, W * .92, H * .45, f * .03 + j(.05), 'sun');
-    put(ctx, A(it.pants), X(slim ? .69 : .675), H * (slim ? .67 : jeans ? .64 : .655), W * .62, H * (slim ? .47 : jeans ? .36 : .45), f * (jeans ? -.08 : .02) + j(.04), 'sun');
-    put(ctx, A(it.shoes), X(boots ? .265 : .285), H * .795, W * (boots ? .44 : .42), H * .21, (it.shoes.id === 'x_loafers_tan' ? f * -.4 : .04) + j(.06), 'sun');
-    put(ctx, A(it.wallet), X(belt ? .14 : .125), H * .645, W * (belt ? .22 : .2), H * (belt ? .115 : .1), f * (-.12 + j(.1)), 'sun');
-    put(ctx, A(it.scent), X(.33), H * .635, W * .135, H * .105, f * (.07 + j(.1)), 'sun');
-    put(ctx, A(it.watch), X(.225), H * .5, W * .155, H * .12, f * (-.3 + j(.12)), 'sun');
+const urlLine = (ctx, y, color = '#8b8882') => vText(ctx, SHOP_URL, W / 2, y, W * .03, color, { wt: 600 });
+function board(ctx) { ctx.fillStyle = BOARD; ctx.fillRect(0, 0, W, H); }
+function tileImg(ctx, img, x, y, w, h, fy = .5) {
+  if (!img) { ctx.fillStyle = '#ddd'; ctx.fillRect(x, y, w, h); return; }
+  const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s, sy = Math.max(0, Math.min(ih - sh, ih * fy - sh / 2)); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, (iw - sw) / 2, sy, sw, sh, x, y, w, h);
+}
+function drawTile(ctx, sl, t, arts, x, y, w, h) {
+  if (t[0] === 'f') { tileImg(ctx, sl._ph[`life/t/${t[1]}.jpg`], x, y, w, h, LIFE[t[1]][2]); return; }
+  ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); const p = sl.it[t[1]]; if (!p) return; const g = { scent: .62, shoes: .84, watch: .72 }[p.cat] || .88; put(ctx, arts.get(p), x + w / 2, y + h / 2, w * g, h * (p.cat === 'pants' ? .9 : g * .92), 0, .7);
+}
+function chatBubble(ctx, text, y) {
+  const s = W * .042, ls = text.split('\n'); ctx.save(); ctx.font = VF(s, 600); const w = Math.max(...ls.map(l => ctx.measureText(l).width)) + s * 1.7, h = ls.length * s * 1.3 + s * 1.15, x = W * .9 - w;
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = W * .02; ctx.shadowOffsetY = W * .005; rrect(ctx, x, y, w, h, s * .95); ctx.fillStyle = '#f1eee6'; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#1d1c1a'; ctx.textBaseline = 'middle'; ls.forEach((l, i) => ctx.fillText(l, x + s * .85, y + h / 2 + (i - (ls.length - 1) / 2) * s * 1.3));
+  ctx.font = VF(s * .68, 600); ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = s * .4; ctx.fillText(chatBubble.de ? 'er, zu Claude' : 'him, to claude', W * .9 - s * .5, y + h + s * .75); ctx.restore();
+}
+function shopInfo(ctx, p, lang, y, o = {}) {
+  vText(ctx, shopName(p, lang), W / 2, y, W * .046, '#161514'); const b = [shopSize(p, lang), lang === 'de' ? 'nur 1× da' : 'only one'].filter(Boolean).join('  ·  ');
+  if (o.price !== false) vText(ctx, euro(p.shop.price, lang), W / 2, y + W * .1, W * .082, '#161514', { wt: 800 });
+  vText(ctx, b, W / 2, y + W * (o.price === false ? .06 : .178), W * .035, '#77746e', { wt: 600 });
+}
+function renderViral(ctx, sl, arts) {
+  const A = p => p ? arts.get(p) : null, it = sl.it || {}, lang = sl.lang;
+  if (sl.layout === 'v_photo') {
+    const img = sl._ph[`life/${sl.life}.jpg`], ty = LIFE[sl.life][1]; if (img) cover(ctx, img); else { ctx.fillStyle = '#333'; ctx.fillRect(0, 0, W, H); }
+    if (sl.text) vText(ctx, sl.text, W / 2, H * ty, W * (sl.big ? .068 : .062), '#fff', { photo: 1 });
+    if (sl.chat) { chatBubble.de = lang === 'de'; chatBubble(ctx, sl.chat, H * (ty + .05)); }
+    return;
+  }
+  board(ctx);
+  if (sl.layout === 'v_fit') {
+    const two = !!it.inner, y0 = sl.text ? 0 : -.03; if (sl.text) vText(ctx, sl.text, W / 2, H * .145, W * .062, '#161514');
+    const Y = v => H * (v + y0), S1 = (c, x, y, w, h) => put(ctx, A(it[c]), W * x, Y(y), W * w, H * h);
+    if (two) { S1('outer', .295, .315, .5, .25); S1('inner', .745, .315, .425, .22); } else S1('outer', .5, .315, .66, .255);
+    S1('pants', .275, .618, .36, .292); S1('shoes', .7, .69, .4, .145);
+    if (it.watch && it.scent) { S1('watch', .6, .537, .2, .13); S1('scent', .815, .537, .18, .113); } else S1(it.watch ? 'watch' : 'scent', .7, .537, .22, .13);
+    if (sl.shop) { const c = it.inner && it.inner.id === sl.shop.id ? (two ? .745 : .5) : two ? .295 : .5; vText(ctx, `${euro(sl.shop.shop.price, lang)}${sl.shop.shop.size ? ' · ' + sl.shop.shop.size : ''}`, W * c, Y(two && c > .5 ? .442 : .456), W * .032, '#161514', { wt: 700 }); }
+    urlLine(ctx, Y(.79));
+  } else if (sl.layout === 'v_item') {
+    const two = (sl.text || '').includes('\n'); if (sl.text) vText(ctx, sl.text, W / 2, H * (two ? .15 : .165), W * .064, '#161514');
+    put(ctx, A(it.top), W / 2, H * (sl.info ? .38 : sl.ask ? .455 : .47), W * .88, H * (sl.info ? .42 : sl.ask ? .44 : .47));
+    if (sl.info) shopInfo(ctx, sl.shop, lang, H * .635); else if (sl.ask) vText(ctx, [shopName(sl.shop, lang), shopSize(sl.shop, lang)].filter(Boolean).join(' · '), W / 2, H * .715, W * .042, '#161514', { wt: 600 });
+    urlLine(ctx, H * .785);
+  } else if (sl.layout === 'v_tiles') {
+    vText(ctx, sl.text, W / 2, H * .145, W * .058, '#161514'); const g = W * .014, x0 = W * .05, w = (W * .9 - 2 * g) / 3, h = w * 1.24, y0 = H * .2;
+    sl.tiles.forEach((t, i) => drawTile(ctx, sl, t, arts, x0 + (i % 3) * (w + g), y0 + Math.floor(i / 3) * (h + g), w, h)); urlLine(ctx, y0 + 3 * (h + g) + W * .04);
+  } else if (sl.layout === 'v_half') {
+    const g = W * .014, x0 = W * .05, w = (W * .9 - 2 * g) / 3, h = w * 1.5;
+    [[sl.a, .135], [sl.b, .468]].forEach(([l, y], i) => { vText(ctx, sl.text[i], W / 2, H * y, W * .058, '#161514'); l.forEach((t, k) => drawTile(ctx, sl, t, arts, x0 + k * (w + g), H * (y + .032), w, h)); }); urlLine(ctx, H * .785);
+  } else if (sl.layout === 'v_shop4' || sl.layout === 'v_pick') {
+    vText(ctx, sl.text, W / 2, H * .155, W * .062, '#161514');
+    for (let i = 0; i < 4; i++) {
+      const cx = W * [.268, .732][i % 2], cy = H * (i < 2 ? .33 : .6), p = it['g' + i];
+      if (sl.life4) { const w = W * .445, h = H * .235; tileImg(ctx, sl._ph[`life/t/${sl.life4[i]}.jpg`], cx - w / 2, cy - h / 2, w, h, LIFE[sl.life4[i]][2]); vText(ctx, String(i + 1), cx - w / 2 + W * .05, cy - h / 2 + W * .055, W * .055, '#fff', { photo: 1 }); continue; }
+      if (!p) continue; put(ctx, A(p), cx, cy, W * .42, H * .2);
+      if (sl.layout === 'v_shop4') vText(ctx, `${euro(p.shop.price, lang)}${p.shop.size ? ' · ' + p.shop.size : ''}`, cx, cy + H * .122, W * .038, '#161514'); else vText(ctx, p.shop ? `${i + 1}  ·  ${euro(p.shop.price, lang)}` : String(i + 1), cx, cy + H * .124, W * .044, '#161514');
     }
-    // Fensterlicht über alles (Boden und Kleidung)
-    if (sl._light) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = LIGHTBG.includes(sl.bg) ? .66 : 1; ctx.drawImage(sl._light, 0, 0, W, H); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .42; ctx.drawImage(sl._light, 0, 0, W, H); ctx.restore(); }
-    const dk = !LIGHTBG.includes(sl.bg);
-    if (sl.solo) { const lt = (LUMC[it.top.color] ?? .3) > .45; vText(ctx, sl.text, W * .5, H * .475, W * .07, lt ? '#141414' : '#fff', { max: .6, shadow: lt ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.5)' }); }
-    if (sl.tag) vText(ctx, sl.tag, W * .5, H * .094, W * (sl.tag.length < 2 ? .075 : .058), dk ? '#fff' : '#1a1714', { shadow: dk ? 'rgba(40,20,5,.55)' : 'rgba(255,255,255,.6)' });
+    urlLine(ctx, H * .785);
+  } else if (sl.layout === 'v_grid') {
+    vText(ctx, sl.text, W / 2, H * .145, W * .062, '#161514');
+    for (let i = 0; i < 9; i++) { const cx = W * [.19, .5, .81][i % 3], cy = H * (.265 + Math.floor(i / 3) * .192), p = it['g' + i], k = p ? ({ hat: .76, scent: .82, gloves: .85, watch: .9 }[p.cat] || 1) : 1; put(ctx, A(p), cx, cy, W * .272 * k, H * .132 * k); vText(ctx, sl.labels[i], cx, cy + H * .084, W * .03, '#77746e', { wt: 600 }); }
+    urlLine(ctx, H * .79);
   }
 }
 function renderRate(ctx, sl) {
   if (sl.vtitle) { const ls = sl.vtitle.split('\n'), s = W * .062; ls.forEach((l, i) => pill(ctx, l, W / 2, H * .155 + i * s * 1.72, s, '#fff', '#0b0b0c', true)); }
   if (sl.rate) { const x = W * .065; let y = H * .165; pill(ctx, sl.rate.score, x, y, W * .078, '#5fb548'); y += W * .165;
     for (const [t, c] of [...sl.rate.good.map(t => [t, '#5fb548']), ...sl.rate.bad.map(t => [t, '#e5484d'])]) { pill(ctx, t, x, y, W * .05, c); y += W * .115; } }
-}
-
-/* ---------- Basic-Formate: Essentials-Raster · Welches nimmst du? · 1 Teil, 3 Looks · Montag–Freitag ---------- */
-const XP = (id, cat, color, label) => ({ ...PROP(id, cat, color), xlabel: label });
-const X_TEE = { white: 'tee_white', navy: 'tee_navy', black: 'tee_black', grey: 'tee_grey', cream: 'tee_sand' };
-const X_JEANS = ['jeans_blue', 'jeans_black', 'jeans_dark'];
-const VLAB = { knit: L('Strick', 'knit'), polo: L('Polo', 'polo'), shirt: L('Hemd', 'shirt'), outer_w: L('Winterjacke', 'puffer'), outer_l: L('Jacke', 'jacket'), vest: L('Weste', 'vest'), hoodie: L('Hoodie', 'hoodie'), sweat: L('Sweater', 'sweatshirt'), pants: L('Hose', 'trousers'), shoes: L('Schuhe', 'shoes'), hat: L('Mütze', 'beanie'), scarf: L('Schal', 'scarf'), gloves: L('Handschuhe', 'gloves'), watch: L('Uhr', 'watch'), scent: L('Duft', 'scent'), tee: L('T-Shirt', 'tee'), jeans: L('Jeans', 'denim'), chino: L('Chino', 'chinos'), loafers: L('Loafer', 'loafers'), boots: L('Boots', 'boots'), belt: L('Gürtel', 'belt'), sun: L('Brille', 'shades'), coffee: L('Kaffee', 'coffee'), laptop: L('Laptop', 'laptop'), headphones: L('Kopfhörer', 'headphones'), wallet: L('Geldbeutel', 'wallet'), phone: L('Handy', 'phone'), bag: L('Tasche', 'bag') };
-// [Art, Farben oder Requisite]: Requisiten als 'x:dateiname', sonst Teile aus dem Katalog
-const V_GRID = [
-  { t: L('Winter-Basics', 'winter basics'), i: [['outer_w', ['black', 'navy', 'charcoal']], ['knit', ['cream', 'grey', 'lightgrey']], ['hat', ['navy', 'grey', 'cream']], ['jeans', 'x:jeans_dark'], ['boots', 'x:chelsea_tan'], ['gloves', ['black']], ['scent', null], ['tee', 'x:tee_white'], ['watch', null]] },
-  { t: L('alles in Navy', 'all navy'), i: [['knit', ['navy']], ['shirt', 'x:shirt_blue'], ['outer_l', ['navy']], ['chino', 'x:chino_navy'], ['loafers', 'x:loafers_cognac'], ['hat', ['navy']], ['tee', 'x:tee_navy'], ['watch', ['blue']], ['scent', ['navy']]] },
-  { t: L('alles in Schwarz', 'all black'), i: [['knit', ['black']], ['tee', 'x:tee_black'], ['outer_w', ['black']], ['jeans', 'x:jeans_black'], ['shoes', ['black']], ['headphones', 'x:headphones_black'], ['gloves', ['black']], ['watch', ['black']], ['scent', ['black']]] },
-  { t: L('Creme & Braun', 'cream & brown'), i: [['knit', ['cream', 'white']], ['tee', 'x:tee_sand'], ['outer_l', ['cream']], ['chino', 'x:chino_brown'], ['loafers', 'x:loafers_tan'], ['belt', 'x:belt_braid'], ['sun', 'x:sun_round'], ['watch', ['white', 'green']], ['scent', ['gold']]] },
-  { t: L('Handgepäck', 'carry-on'), i: [['bag', 'x:bag_tan'], ['hoodie', ['grey']], ['tee', 'x:tee_white'], ['jeans', 'x:jeans_blue'], ['shoes', ['navy', 'charcoal']], ['headphones', 'x:headphones_silver'], ['sun', 'x:sun_wayfarer'], ['phone', 'x:phone_silver'], ['wallet', 'x:wallet_tan']] },
-  { t: L('Büro, aber entspannt', 'office, but relaxed'), i: [['shirt', 'x:shirt_blue'], ['knit', ['navy', 'grey']], ['chino', 'x:chino_beige'], ['loafers', 'x:loafers_cognac'], ['belt', 'x:belt_cognac'], ['watch', ['blue', 'white']], ['laptop', 'x:macbook_silver'], ['coffee', 'x:coffee'], ['wallet', 'x:wallet_black']] },
-  { t: L('erstes Date', 'first date'), i: [['knit', ['navy', 'black']], ['tee', 'x:tee_white'], ['jeans', 'x:jeans_dark'], ['boots', 'x:chelsea_brown'], ['outer_l', ['navy', 'black']], ['watch', null], ['scent', null], ['belt', 'x:belt_braid'], ['wallet', 'x:wallet_black']] },
-  { t: L('Sonntag', 'sunday'), i: [['hoodie', ['grey']], ['tee', 'x:tee_grey'], ['jeans', 'x:jeans_blue'], ['shoes', ['navy', 'charcoal']], ['vest', ['black']], ['coffee', 'x:coffee'], ['headphones', 'x:headphones_silver'], ['sun', 'x:sun_club'], ['phone', 'x:phone_silver']] },
-  { t: L('9 Teile, die reichen', '9 pieces. that’s it.'), i: [['tee', 'x:tee_white'], ['shirt', 'x:shirt_blue'], ['knit', ['navy', 'grey']], ['jeans', 'x:jeans_dark'], ['chino', 'x:chino_beige'], ['outer_l', ['navy', 'black']], ['loafers', 'x:loafers_tan'], ['belt', 'x:belt_cognac'], ['watch', null]] },
-];
-const V_PICK = [
-  { t: L('welchen Quarterzip?', 'which quarter zip?'), ids: ['p09', 'p11', 'p13', 'p17'] },
-  { t: L('welcher Strick?', 'which knit?'), cat: ['knit'] },
-  { t: L('welche Winterjacke?', 'which puffer?'), cat: ['outer_w'] },
-  { t: L('welche Jacke?', 'which jacket?'), cat: ['outer_l'] },
-  { t: L('welches Polo?', 'which polo?'), cat: ['polo'] },
-  { t: L('welche Uhr?', 'which watch?'), cat: ['watch'] },
-  { t: L('welcher Duft?', 'which scent?'), cat: ['scent'] },
-  { t: L('welche Schuhe?', 'which shoes?'), x: ['loafers_tan', 'loafers_cognac', 'chelsea_tan', 'chelsea_brown'] },
-  { t: L('welche Hose?', 'which trousers?'), x: ['chino_beige', 'chino_navy', 'jeans_dark', 'jeans_black'] },
-  { t: L('welchen fährst du?', 'which one\nare you driving?'), x: ['car_w123_cream', 'car_sclass_black', 'car_g_green', 'car_911_black'] },
-  { t: L('welche Farbe?', 'which color?'), x: ['tee_white', 'tee_navy', 'tee_black', 'tee_sand'] },
-];
-const V_THREE = [L('1 Teil.\n3 Looks.', '1 piece.\n3 fits.'), L('ein Pulli,\ndreimal anders', 'same knit,\nthree ways'), L('3 Wege,\nes zu tragen', '3 ways\nto wear it')];
-const V_WEEK = { de: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'], en: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] };
-Object.assign(V_DESC, {
-  grid: [L('speichern für später', 'save for later'), L('was fehlt?', 'what’s missing?'), L('welches Teil zuerst?', 'which piece first?')],
-  pick: [L('1, 2, 3 oder 4?', '1, 2, 3 or 4?'), L('nur eins', 'only one'), L('deine Wahl?', 'your pick?')],
-  three: [L('Look 1, 2 oder 3?', 'look 1, 2 or 3?'), L('speichern für später', 'save for later')],
-  week: [L('welcher Tag gewinnt?', 'which day wins?'), L('speichern für die Woche', 'save this for the week')],
-});
-for (const [k, v] of Object.entries({
-  grid: { label: 'Essentials (9 Teile)', ex: 'ruhig, zum Speichern', tags: ['#mensessentials', '#capsulewardrobe', '#menswear'] },
-  pick: { label: 'Welches nimmst du?', ex: '1 bis 4', tags: ['#menswear', '#outfitinspo', '#mensfashion'] },
-  three: { label: '1 Teil, 3 Looks', ex: 'Sonnenlicht', tags: ['#outfitinspo', '#howtostyle', '#menswear'] },
-  week: { label: 'Montag bis Freitag', ex: '5 Looks', tags: ['#outfitinspo', '#weekoutfits', '#menswear'] },
-})) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
-const PANTS_FOR = { navy: ['chino_cream', 'chino_beige', 'jeans_blue'], blue: ['chino_cream', 'chino_beige'], lightblue: ['chino_navy', 'chino_beige', 'jeans_dark'], white: ['chino_navy', 'chino_brown', 'jeans_dark', 'jeans_blue'], cream: ['chino_navy', 'chino_brown', 'jeans_dark'], grey: ['chino_navy', 'jeans_dark', 'jeans_black'], lightgrey: ['chino_navy', 'chino_brown', 'jeans_dark'], black: ['chino_cream', 'chino_beige', 'jeans_black'], charcoal: ['chino_cream', 'chino_beige', 'jeans_black'] };
-// ein kompletter Sonnenlicht-Look rund um ein Oberteil; mem merkt sich, was zuletzt dran war
-function sunLook(top, used, mem, i) {
-  const not = (list, last) => { const f = list.filter(x => !(last || []).includes(x)); return pick(f.length ? f : list); };
-  const pid = not(PANTS_FOR[top.color] || ['chino_beige'], mem.pants); mem.pants = [pid, ...(mem.pants || [])].slice(0, 2);
-  const sid = not(pid === 'jeans_black' ? ['chelsea_brown', 's:black'] : pid.startsWith('jeans') ? ['chelsea_tan', 'loafers_tan', 'loafers_cognac', 's:navy'] : ['loafers_tan', 'loafers_cognac', 'chelsea_brown', 'chelsea_tan'].concat(['navy', 'blue', 'lightblue'].includes(top.color) ? ['s:navy'] : []), mem.shoes); mem.shoes = [sid, ...(mem.shoes || [])].slice(0, 2);
-  const shoes = (sid.startsWith('s:') && part('shoes', [sid.slice(2)], used)) || PROP(sid.startsWith('s:') ? 'loafers_cognac' : sid, 'shoes', 'x');
-  const acc = cat => { const p = choose(active().filter(p => p.cat === cat && accFits(p, [top.color])), used); if (p) used.add(p.id); return p; };
-  const it = { top, pants: PROP(pid, 'pants', pid), shoes, watch: acc('watch'), scent: acc('scent') };
-  it.wallet = i % 2 ? PROP(shoes.id === 'x_chelsea_brown' || rnd() < .5 ? 'belt_braid' : 'belt_cognac', 'belt', 'x') : PROP(sid === 'loafers_tan' || sid === 'loafers_cognac' || sid === 'chelsea_tan' ? 'wallet_tan' : 'wallet_black', 'wallet', 'x');
-  const hat = i % 3 === 0 && ['knit', 'outer_l', 'outer_w', 'vest'].includes(top.cat) ? part('hat', ['navy', 'black', 'charcoal'].includes(top.color) ? ['navy', 'cream'] : ['navy', 'grey'], used, { loud: false }) : null;
-  if (hat) it.hat = hat; else it.sun = PROP(['sun_round', 'sun_club', 'sun_wayfarer'][i % 3], 'sun', 'x');
-  return it;
-}
-const SUNBG = ['sun_oak', 'sun_walnut', 'sun_honey', 'sun_stone', 'sun_linen'], LIGHTBG = ['sun_stone', 'sun_linen'];
-function sunTop(used, lastC, bg, cats, not = []) {
-  const pale = LIGHTBG.includes(bg) ? ['white', 'cream', 'lightgrey'] : [];
-  for (let k = 0; k < 40; k++) {
-    const cat = pick(cats);
-    const p = cat === 'tee' ? (c => PROP(X_TEE[c], 'tee', c))(pick(Object.keys(X_TEE))) : choose(active().filter(p => p.cat === cat && !p.loud && !pale.includes(p.color) && !not.includes(p.id)), used);
-    if (p && !used.has(p.id) && !pale.includes(p.color) && (p.color !== lastC || k > 25)) { used.add(p.id); return p; }
-  }
-  return part(['knit', 'polo', 'outer_l'], null, used, { loud: false });
-}
-function planBasic(kind, used, lang) {
-  const slides = []; let endBg = null;
-  if (kind === 'grid') {
-    const c = deckPick('grid', V_GRID), it = {};
-    c.i.forEach(([cat, src], i) => { const p = typeof src === 'string' ? PROP(src.slice(2), cat, 'x') : part(cat, src, used, { loud: false }) || part(cat, src, used) || part(cat, null, used); if (p) it['g' + i] = p; });
-    slides.push({ layout: 'v_grid', it, labels: c.i.map(x => T(VLAB[x[0]], lang)), text: T(c.t, lang), tone: deckPick('gtone', ['#ffffff', '#f3f0ea', '#ebecee']) });
-  } else if (kind === 'pick') {
-    const c = deckPick('pick', V_PICK), it = {};
-    let l = c.x ? shuffle(c.x).map(x => PROP(x, 'x', 'x')) : shuffle(active().filter(p => c.ids ? c.ids.includes(p.id) : c.cat.includes(p.cat) && !p.loud));
-    if (!c.x && l.length < 4) l = l.concat(shuffle(active().filter(p => (c.cat || ['knit']).includes(p.cat) && !l.includes(p))));
-    // verschiedene Farben zuerst, lange nicht gezeigte Teile bevorzugt
-    if (!c.x) { l.sort((a, b) => useT(a) - useT(b)); const seen = new Set(), a = [], b = []; l.forEach(p => { (seen.has(p.color) ? b : a).push(p); seen.add(p.color); }); l = shuffle(a.concat(b).slice(0, 4)); l.forEach(p => used.add(p.id)); }
-    l.slice(0, 4).forEach((p, i) => it['g' + i] = p);
-    slides.push({ layout: 'v_pick', it, text: T(c.t, lang), tone: deckPick('ptone', ['#ffffff', '#f3f0ea', '#ebecee']) });
-  } else {
-    const bg = deckPick('sunbg2', SUNBG), light = deckPick('sunlight', [1, 2, 3]), mem = {}; let lastC = null;
-    if (kind === 'three') {
-      const t = deckPick('three', V_THREE), top = sunTop(used, null, bg, T(t, 'de').includes('Pulli') ? ['knit'] : ['knit', 'polo', 'knit', 'outer_l'], ['p61', 'p12', 'p72']);
-      slides.push({ layout: 'v_sun', solo: true, it: { top }, light, bg, text: T(t, lang) });
-      for (let i = 0; i < 3; i++) slides.push({ layout: 'v_sun', it: sunLook(top, used, mem, i + 1), light, bg, flip: i % 2 === 1, tag: String(i + 1) });
-    } else {
-      const days = V_WEEK[lang === 'de' ? 'de' : 'en'], plan = [['knit', 'shirt'], ['polo', 'knit'], ['knit', 'vest'], ['tee', 'knit'], ['outer_l', 'outer_w']];
-      for (let i = 0; i < 5; i++) { const top = sunTop(used, lastC, bg, plan[i]); if (!top) break; lastC = top.color; slides.push({ layout: 'v_sun', it: sunLook(top, used, mem, i), light, bg, flip: i % 2 === 1, tag: days[i] }); }
-    }
-    endBg = bg;
-  }
-  return { slides, endBg };
 }
 
 /* ---------- Bilder laden ---------- */
@@ -908,12 +879,6 @@ const BGS = {
   flat_warm:     { label: 'Clean Warmgrau', color: '#8b857c', w: 1, avoid: ['grey', 'lightgrey'] },
   flat_ivory:    { label: 'Clean Elfenbein', color: '#ebe6dd', w: 1, avoid: ['white', 'cream', 'lightgrey'] },
   flat_navy:     { label: 'Clean Navy', color: '#1b2438', w: 1, avoid: ['navy', 'black'] },
-  sun_oak:       { label: 'Eiche', img: 'sun_oak', base: '#c99a63', hidden: true, avoid: [] },
-  sun_walnut:    { label: 'Nussbaum', img: 'sun_walnut', base: '#8f6238', hidden: true, avoid: [] },
-  sun_honey:     { label: 'Honig', img: 'sun_honey', base: '#a9703f', hidden: true, avoid: [] },
-  tile_dark:     { label: 'Stein dunkel', img: 'tile_dark', base: '#29292c', hidden: true, avoid: [] },
-  sun_stone:     { label: 'Kalkstein', img: 'sun_stone', base: '#cfc6b6', hidden: true, avoid: [] },
-  sun_linen:     { label: 'Leinen', img: 'sun_linen', base: '#d6cbba', hidden: true, avoid: [] },
   intro_white:   { label: 'Weiß', color: '#fdfdfd', hidden: true, avoid: ['white', 'cream'] },
   intro_grey:    { label: 'Grau', color: '#a9aea9', hidden: true, avoid: ['grey', 'lightgrey'] },
   intro_autumn:  { label: 'Navy', color: '#161f2e', hidden: true, avoid: ['navy', 'black', 'charcoal'] },
@@ -927,11 +892,12 @@ const LUX = { palms: { lum: 134 }, riviera: { lum: 118 }, chateau: { lum: 111, w
   alpennacht: { lum: 58, winter: true }, wienschnee: { lum: 57, winter: true }, schneestrasse: { lum: 125, winter: true },
   leo: { lum: 90, hidden: true }, hw_elevator: { lum: 108, hidden: true }, hw_snow: { lum: 89, hidden: true }, hw_bath: { lum: 115, hidden: true }, winteryou: { lum: 35, hidden: true }, hw_night: { lum: 57, hidden: true } };
 const LUMC = { blue: .35, navy: .15, black: .08, charcoal: .2, grey: .5, lightgrey: .75, white: .95, cream: .9, lightblue: .8, denim: .3 };
+BGS.board = { label: 'Hell', base: BOARD, color: BOARD, avoid: [], hidden: true, w: 0 };
 const bgImgs = new Map();
 const bgSrc = key => { const hd = W > 1200 ? '' : '_hd'; if (key.startsWith('lux:')) return `bg/lux_${key.slice(4)}${hd}.jpg`; const b = BGS[key]; return b && b.img ? `bg/${b.img}${hd}.jpg` : null; };
 const assetSrc = name => `assets/${name}${W > 1200 ? '' : '_hd'}.jpg`;
 function loadAsset(src) {
-  if (!bgImgs.has(src)) { const p = loadImg(src).catch(() => new Promise(r => setTimeout(r, 400)).then(() => loadImg(src))).catch(() => { bgImgs.delete(src); return null; }); bgImgs.set(src, p); if (bgImgs.size > 10) bgImgs.delete(bgImgs.keys().next().value); }
+  if (!bgImgs.has(src)) { const p = loadImg(src).catch(() => new Promise(r => setTimeout(r, 400)).then(() => loadImg(src))).catch(() => { bgImgs.delete(src); return null; }); bgImgs.set(src, p); if (bgImgs.size > 12) bgImgs.delete(bgImgs.keys().next().value); }
   return bgImgs.get(src);
 }
 let lockupImg = null;
@@ -1100,6 +1066,7 @@ function renderPhones(ctx, e, img, shots, bgKey) {
   if (dark) { ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = W * .03; ctx.shadowOffsetY = W * .008; ctx.fillStyle = '#fff'; }
   else { ctx.shadowColor = 'rgba(255,255,255,.55)'; ctx.shadowBlur = W * .025; ctx.fillStyle = '#121a30'; }
   ctx.fillText('Link In Bio!', W / 2, H * .235); ctx.restore();
+  const ink = dark ? '#fff' : '#121a30'; if (e.head) vText(ctx, e.head, W / 2, H * .168, W * .05, ink); vText(ctx, SHOP_URL, W / 2, H * .301, W * .038, ink, { wt: 600 });
   const pw = W * .4, ph = pw * 2.1, py = H * .355;
   drawPhone(ctx, W * .05, py, pw, ph, shotScreen(ctx, shots.home, e));
   drawPhone(ctx, W - W * .05 - pw, py, pw, ph, shotScreen(ctx, shots.grid, e));
@@ -1177,8 +1144,8 @@ async function drawSlides(slides) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
     const bgI = sl.layout === 'intro' ? await loadAsset(assetSrc('intro_' + sl.img)) : sl.layout === 'end' ? (sl.end.phones ? (sl.end.phones === 'london' ? await loadAsset(assetSrc('end_london')) : await loadBg(sl.bg)) : sl.end.photo ? await loadAsset(assetSrc('end_' + sl.end.photo)) : await loadBg(sl.bg)) : sl.bg ? await loadBg(sl.bg) : null;
     if (sl.layout === 'end' && sl.end.phones) { const [home, grid] = await Promise.all([loadAsset('assets/shop_home.jpg'), loadAsset(`assets/${sl.end.grid}.jpg`).then(g => g || loadAsset('assets/shop_grid1.jpg'))]); if (!home || !grid) failed++; sl._hero = { home, grid }; if (document.fonts) await Promise.all(['400 80px "DM Serif Display"', '500 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {}))); }
-    if (sl.layout === 'v_sun') sl._light = await loadAsset(`bg/light${sl.light}.jpg`);
-    render(ctx, sl, arts, bgI);
+    if (sl.photos && sl.photos.length) { sl._ph = {}; await Promise.all(sl.photos.map(async u => { sl._ph[u] = await loadAsset(u); if (!sl._ph[u]) failed++; })); }
+    render(ctx, sl, arts, bgI); sl._ph = null;
     let blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .97));
     if (!blob) { const d = atob(canvas.toDataURL('image/jpeg', .96).split(',')[1]), u8 = new Uint8Array(d.length); for (let k = 0; k < d.length; k++) u8[k] = d.charCodeAt(k); blob = new Blob([u8], { type: 'image/jpeg' }); }
     blobs.push(blob); await new Promise(r => setTimeout(r, 0));
@@ -1351,7 +1318,7 @@ async function startUpload(file) {
 function bindSettings() {
   const persist = () => save('ad-settings3', S);
   if (S.series !== 'random' && !GROUPS[S.series]) S.series = 'random';
-  if (!load('ad-basic1', 0)) { S.series = 'basic'; persist(); save('ad-basic1', 1); }   // einmalig die neuen Formate zeigen
+  if (!load('ad-life1', 0)) { S.series = 'viral'; persist(); save('ad-life1', 1); }   // einmalig die neuen Formate zeigen
   const types = [['random', 'Zufall', 'alle Arten gemischt'], ...Object.entries(GROUPS).map(([id, g]) => [id, g.label, g.ex])];
   $('#types').innerHTML = types.map(([id, l, ex]) => `<button type="button" class="type" data-v="${id}">${esc(l)}<small>${esc(ex)}</small></button>`).join('');
   const syncTypes = () => document.querySelectorAll('#types .type').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.series)));

@@ -40,8 +40,12 @@ Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16
 Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm_snow1–7`, 9:16-4K).
 
 
-## Viral-Formate (seit 17.12.2026)
-Starterpack, Sonnenlicht-Flatlay, Ein Teil ein Satz, Vergleich, Outfits bewertet. Texte: `V_STARTER`, `V_VERSUS`, `V_LINE`, `V_RATE` in index.html. Requisiten in `props/` (Quellen: `props/QUELLEN.md`). Einzelbilder haben keine Shop-Folie, mehrteilige nur bei jedem 3. Post.
+## Lifestyle, Shop und Basics
+
+- **Lifestyle** (`v_city`, `v_dump`, `v_mood`, `v_versus`): echte Fotos aus `life/` (Quellen: `life/QUELLEN.md`). Städte und Autos stehen in `V_CITY`, alle Fotos in `LIFE`.
+- **Shop** (`v_drop`, `v_guess`, `v_line`): echte Teile aus dem Shop mit Preis und Größe. Sie stehen in `teile.json` mit `shop: {handle, price, size}`, Bilder in `shop/`. Verkaufte Teile dort löschen oder im Studio unter „Teile“ ausschalten, Preise bei Änderungen anpassen (Stand 17.12.2026).
+- **Basics** (`v_grid`, `v_pick`, `v_three`, `v_week`, `v_rate`): ruhige Fit-Boards.
+- Jeder Post endet mit der Shop-Folie, die Adresse steht auch auf den hellen Folien und der Link-Hinweis im Text.
 
 ## Basics (seit 17.12.2026)
 Essentials-Raster (`V_GRID`), Welches nimmst du? (`V_PICK`), 1 Teil 3 Looks (`V_THREE`), Montag bis Freitag (`V_WEEK`).

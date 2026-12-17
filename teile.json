@@ -970,5 +970,347 @@
 "hd": "teile-hd/84-dior-sauvage-parfum.webp",
 "ar": 0.424,
 "k2": "teile-2k/84-dior-sauvage-parfum.webp"
+},
+{
+"id": "s02",
+"file": "shop/s02_hd.webp",
+"cat": "polo",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Poloshirt (Shop)",
+"hd": "shop/s02_hd.webp",
+"ar": 1.045,
+"k2": "shop/s02.webp",
+"shop": {
+"handle": "ralph-lauren-polo-shirt",
+"price": 29.9,
+"size": "L",
+"de": "Poloshirt",
+"en": "Polo"
+}
+},
+{
+"id": "s04",
+"file": "shop/s04_hd.webp",
+"cat": "outer_w",
+"color": "navy",
+"brand": "Blauer USA",
+"loud": true,
+"name": "Blauer USA Pufferjacke (Shop)",
+"hd": "shop/s04_hd.webp",
+"ar": 1.024,
+"k2": "shop/s04.webp",
+"shop": {
+"handle": "blauer-usa-pufferjacke",
+"price": 79.99,
+"size": "",
+"de": "Pufferjacke",
+"en": "Puffer"
+}
+},
+{
+"id": "s05",
+"file": "shop/s05_hd.webp",
+"cat": "sweat",
+"color": "grey",
+"brand": "Lacoste",
+"loud": false,
+"name": "Lacoste Sweater (Shop)",
+"hd": "shop/s05_hd.webp",
+"ar": 1.128,
+"k2": "shop/s05.webp",
+"shop": {
+"handle": "lacoste-sweater-grau",
+"price": 44.9,
+"size": "S",
+"de": "Sweater",
+"en": "Sweater"
+}
+},
+{
+"id": "s06",
+"file": "shop/s06_hd.webp",
+"cat": "hoodie",
+"color": "grey",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Hoodie (Shop)",
+"hd": "shop/s06_hd.webp",
+"ar": 1.009,
+"k2": "shop/s06.webp",
+"shop": {
+"handle": "ralph-lauren-hoodie",
+"price": 69.9,
+"size": "S",
+"de": "Hoodie",
+"en": "Hoodie"
+}
+},
+{
+"id": "s07",
+"file": "shop/s07_hd.webp",
+"cat": "tee",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": true,
+"name": "Ralph Lauren Teddy-Shirt (Shop)",
+"hd": "shop/s07_hd.webp",
+"ar": 1.032,
+"k2": "shop/s07.webp",
+"shop": {
+"handle": "ralph-lauren-teddy-slimfit-shirt",
+"price": 34.9,
+"size": "S",
+"de": "Teddy-Shirt",
+"en": "Bear Tee"
+}
+},
+{
+"id": "s08",
+"file": "shop/s08_hd.webp",
+"cat": "sweat",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": true,
+"name": "Ralph Lauren Sweater (Shop)",
+"hd": "shop/s08_hd.webp",
+"ar": 1.138,
+"k2": "shop/s08.webp",
+"shop": {
+"handle": "ralph-lauren-sweater-navyblau",
+"price": 49.99,
+"size": "L",
+"de": "Sweater",
+"en": "Sweater"
+}
+},
+{
+"id": "s09",
+"file": "shop/s09_hd.webp",
+"cat": "sweat",
+"color": "grey",
+"brand": "Ralph Lauren",
+"loud": true,
+"name": "Ralph Lauren Sweatshirt (Shop)",
+"hd": "shop/s09_hd.webp",
+"ar": 1.118,
+"k2": "shop/s09.webp",
+"shop": {
+"handle": "ralph-lauren-sweatershirt",
+"price": 52.9,
+"size": "L",
+"de": "Sweatshirt",
+"en": "Sweatshirt"
+}
+},
+{
+"id": "s10",
+"file": "shop/s10_hd.webp",
+"cat": "sweat",
+"color": "grey",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Sweater (Shop)",
+"hd": "shop/s10_hd.webp",
+"ar": 1.081,
+"k2": "shop/s10.webp",
+"shop": {
+"handle": "ralph-lauren-sweater",
+"price": 54.9,
+"size": "M",
+"de": "Sweater",
+"en": "Sweater"
+}
+},
+{
+"id": "s11",
+"file": "shop/s11_hd.webp",
+"cat": "hoodie",
+"color": "white",
+"brand": "Ralph Lauren",
+"loud": true,
+"name": "Ralph Lauren Teddy-Hoodie (Shop)",
+"hd": "shop/s11_hd.webp",
+"ar": 0.945,
+"k2": "shop/s11.webp",
+"shop": {
+"handle": "ralph-lauren-teddy-hoodie",
+"price": 84.9,
+"size": "",
+"de": "Teddy-Hoodie",
+"en": "Bear Hoodie"
+}
+},
+{
+"id": "s12",
+"file": "shop/s12_hd.webp",
+"cat": "polo",
+"color": "white",
+"brand": "Burberry",
+"loud": false,
+"name": "Burberry Poloshirt (Shop)",
+"hd": "shop/s12_hd.webp",
+"ar": 0.979,
+"k2": "shop/s12.webp",
+"shop": {
+"handle": "burberry-polo-shirt",
+"price": 49.99,
+"size": "",
+"de": "Poloshirt",
+"en": "Polo"
+}
+},
+{
+"id": "s13",
+"file": "shop/s13_hd.webp",
+"cat": "polo",
+"color": "lightblue",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Poloshirt (Shop)",
+"hd": "shop/s13_hd.webp",
+"ar": 0.966,
+"k2": "shop/s13.webp",
+"shop": {
+"handle": "ralph-lauren-polo-shirt-1",
+"price": 34.9,
+"size": "",
+"de": "Poloshirt",
+"en": "Striped Polo"
+}
+},
+{
+"id": "s14",
+"file": "shop/s14_hd.webp",
+"cat": "polo",
+"color": "grey",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Poloshirt (Shop)",
+"hd": "shop/s14_hd.webp",
+"ar": 0.956,
+"k2": "shop/s14.webp",
+"shop": {
+"handle": "ralph-lauren-polo-shirt-2",
+"price": 32.9,
+"size": "M",
+"de": "Poloshirt",
+"en": "Polo"
+}
+},
+{
+"id": "s15",
+"file": "shop/s15_hd.webp",
+"cat": "polo",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Poloshirt (Shop)",
+"hd": "shop/s15_hd.webp",
+"ar": 1.011,
+"k2": "shop/s15.webp",
+"shop": {
+"handle": "ralph-lauren-polo-shirt-3",
+"price": 34.9,
+"size": "M",
+"de": "Poloshirt",
+"en": "Striped Polo"
+}
+},
+{
+"id": "s16",
+"file": "shop/s16_hd.webp",
+"cat": "hoodie",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": true,
+"name": "Ralph Lauren Polo-Sport-Hoodie (Shop)",
+"hd": "shop/s16_hd.webp",
+"ar": 1.046,
+"k2": "shop/s16.webp",
+"shop": {
+"handle": "ralph-lauren-hoodie-1",
+"price": 54.9,
+"size": "M",
+"de": "Polo-Sport-Hoodie",
+"en": "Polo Sport Hoodie"
+}
+},
+{
+"id": "s19",
+"file": "shop/s19_hd.webp",
+"cat": "polo",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Poloshirt (Shop)",
+"hd": "shop/s19_hd.webp",
+"ar": 0.975,
+"k2": "shop/s19.webp",
+"shop": {
+"handle": "ralph-lauren-polo-shirt-4",
+"price": 32.9,
+"size": "M",
+"de": "Poloshirt",
+"en": "Polo"
+}
+},
+{
+"id": "s20",
+"file": "shop/s20_hd.webp",
+"cat": "sweat",
+"color": "black",
+"brand": "Lacoste",
+"loud": false,
+"name": "Lacoste Sweater (Shop)",
+"hd": "shop/s20_hd.webp",
+"ar": 1.134,
+"k2": "shop/s20.webp",
+"shop": {
+"handle": "lacoste-sweater",
+"price": 49.99,
+"size": "M",
+"de": "Sweater",
+"en": "Sweater"
+}
+},
+{
+"id": "s24",
+"file": "shop/s24_hd.webp",
+"cat": "knit",
+"color": "navy",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Strickpullover (Shop)",
+"hd": "shop/s24_hd.webp",
+"ar": 1.051,
+"k2": "shop/s24.webp",
+"shop": {
+"handle": "ralph-lauren-strickpullover",
+"price": 52.99,
+"size": "",
+"de": "Strickpullover",
+"en": "Knit"
+}
+},
+{
+"id": "s25",
+"file": "shop/s25_hd.webp",
+"cat": "polo",
+"color": "grey",
+"brand": "Ralph Lauren",
+"loud": false,
+"name": "Ralph Lauren Polo-Longsleeve (Shop)",
+"hd": "shop/s25_hd.webp",
+"ar": 1.0,
+"k2": "shop/s25.webp",
+"shop": {
+"handle": "ralph-lauren-polo-longsleeve",
+"price": 32.99,
+"size": "S",
+"de": "Polo-Longsleeve",
+"en": "Longsleeve Polo"
+}
 }
 ]
