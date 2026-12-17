@@ -38,3 +38,7 @@ Die Luxus-Hintergründe (`bg/lux_*`) und `assets/end_london.jpg` sind 9:16-4K (2
 Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16-4K –, Leo, Starboy, How I would dress, Autumn/Winter Fits For You, Niche): erste Folie = Intro, danach durchgehend **ein** Luxus-Hintergrund für alle Outfit-Folien (Helligkeit passend zu den Outfits), Abschluss mit London.
 
 Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm_snow1–7`, 9:16-4K).
+
+
+## Viral-Formate (seit 17.12.2026)
+Starterpack, Sonnenlicht-Flatlay, Ein Teil ein Satz, Vergleich, Outfits bewertet. Texte: `V_STARTER`, `V_VERSUS`, `V_LINE`, `V_RATE` in index.html. Requisiten in `props/` (Quellen: `props/QUELLEN.md`). Einzelbilder haben keine Shop-Folie, mehrteilige nur bei jedem 3. Post.
