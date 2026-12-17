@@ -42,3 +42,6 @@ Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm
 
 ## Viral-Formate (seit 17.12.2026)
 Starterpack, Sonnenlicht-Flatlay, Ein Teil ein Satz, Vergleich, Outfits bewertet. Texte: `V_STARTER`, `V_VERSUS`, `V_LINE`, `V_RATE` in index.html. Requisiten in `props/` (Quellen: `props/QUELLEN.md`). Einzelbilder haben keine Shop-Folie, mehrteilige nur bei jedem 3. Post.
+
+## Basics (seit 17.12.2026)
+Essentials-Raster (`V_GRID`), Welches nimmst du? (`V_PICK`), 1 Teil 3 Looks (`V_THREE`), Montag bis Freitag (`V_WEEK`).

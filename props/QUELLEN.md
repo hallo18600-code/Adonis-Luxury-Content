@@ -30,3 +30,14 @@ Markenlogos auf den Gegenständen gehören den jeweiligen Marken und sind nicht 
 - bg/tile_dark: Unsplash, abgedunkelt
 - bg/sun_*: Holzböden von Poly Haven (CC0): laminate_floor_02, wood_floor, oak_wood_planks
 - bg/light*: selbst erzeugtes Fensterlicht
+- tee_white: https://images.unsplash.com/photo-1651761179569-4ba2aa054997
+- chelsea_tan: https://images.unsplash.com/photo-1608629601270-a0007becead3
+- chelsea_brown: https://images.unsplash.com/photo-1777987601677-3059be0e1388
+- belt_cognac: https://images.unsplash.com/photo-1666723043169-22e29545675c
+- belt_braid: https://images.unsplash.com/photo-1711443982852-b3df5c563448
+- shirt_blue: https://images.unsplash.com/photo-1623658580851-3b25bf83b4ea
+- jeans_blue: https://images.unsplash.com/photo-1714143136372-ddaf8b606da7
+- jeans_black: https://images.unsplash.com/photo-1718252540511-e958742e4165
+- jeans_dark: https://images.unsplash.com/photo-1714143164139-8fdc14bf3054
+- tee_navy/black/grey/sand: umgefärbt aus tee_white
+- bg/sun_stone, bg/sun_linen: Poly Haven (CC0): marble_01, rough_linen, aufgehellt
