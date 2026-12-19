@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-17 f';
+const BUILD = '2026-12-19 a';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -244,122 +244,122 @@ const SERIES = {
   winter: { label: 'Winter', ex: 'Outfit ideas for winter',
     titles: [L('fits für diesen winter', 'fits for this winter'), L('dezember fits', 'december fits'), L('winter rotation', 'winter rotation'), L('welches fit nimmst du?', 'which fit are you picking?'), L('winter fits', 'winter fits'), L('Outfit-Ideen für den Winter', 'Outfit ideas for winter'), L('Winter-Outfits', 'Winter outfits'), L('Was ich im Winter trage', 'What I wear in winter')],
     tops: [[['outer_w'], 4], [['outer_w', 'knit'], 3], [['outer_w', 'hoodie'], 2], [['outer_l', 'knit'], 2], [['vest', 'hoodie'], 1.5], [['vest', 'knit'], 1.5], [['knit'], 1]],
-    extras: [['hw', 3], ['h', 2], ['w', 2], ['ws', 1.5], ['hws', 1.5], ['', 1], ['s', 1]], white: 0, tags: ['#winteroutfit', '#outfitideas'] },
+    extras: [['hw', 3], ['h', 2], ['w', 2], ['ws', 1.5], ['hws', 1.5], ['', 1], ['s', 1]], white: 0 },
   omwinter: { label: 'Old Money Winter', ex: 'Old money outfits for winter', quiet: true,
     titles: [L('winter rotation', 'winter rotation'), L('Old Money im Winter', 'Old money winter outfits')],
     tops: [[['outer_w', 'knit'], 4], [['outer_l', 'knit'], 3], [['knit', 'shirt'], 2], [['vest', 'knit'], 2], [['knit'], 2], [['outer_w'], 1]],
-    extras: [['hw', 3], ['w', 3], ['ws', 2], ['hws', 1.5], ['s', 1], ['', 1]], white: 0, tags: ['#oldmoneystyle', '#winteroutfit'] },
+    extras: [['hw', 3], ['w', 3], ['ws', 2], ['hws', 1.5], ['s', 1], ['', 1]], white: 0 },
   fall: { label: 'Herbst', ex: 'Fall outfits that always work',
     notitle: true, titles: [L('Herbst-Outfits', 'Fall outfits')],
     tops: [[['outer_l'], 3], [['outer_l', 'knit'], 2], [['knit'], 3], [['knit', 'shirt'], 1.5], [['vest', 'knit'], 1.5], [['hoodie'], 1.5], [['sweat'], 1.5], [['shirt'], 1]],
-    extras: [['w', 3], ['ws', 2], ['s', 2], ['', 2], ['hw', 1]], white: 0.1, tags: ['#falloutfit', '#outfitideas'] },
+    extras: [['w', 3], ['ws', 2], ['s', 2], ['', 2], ['hw', 1]], white: 0.1 },
   date: { label: 'Erstes Date', ex: 'First date outfits',
     titles: [L('Outfits fürs erste Date', 'First date outfits'), L('Was du zum ersten Date anziehst', 'What to wear on a first date')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2], [['polo'], 2], [['shirt'], 2], [['outer_l', 'knit'], 2], [['outer_l', 'polo'], 1]],
-    extras: [['ws', 4], ['s', 3], ['w', 2]], white: 0.2, quietish: true, tags: ['#firstdate', '#datenight'] },
+    extras: [['ws', 4], ['s', 3], ['w', 2]], white: 0.2, quietish: true },
   xmas: { label: 'Weihnachtsessen', ex: 'Christmas dinner outfits',
     titles: [L('Outfits fürs Weihnachtsessen', 'Christmas dinner outfits'), L('Was du an Heiligabend trägst', 'What to wear to Christmas dinner')],
     tops: [[['knit'], 4], [['knit', 'shirt'], 3], [['shirt'], 1.5], [['outer_w', 'knit'], 1.5]],
-    extras: [['ws', 4], ['w', 2], ['s', 2], ['', 0.5]], white: 0, quietish: true, prefer: ['p12', 'p09', 'p16', 'p11', 'p13'], tags: ['#christmasoutfit', '#christmas'] },
+    extras: [['ws', 4], ['w', 2], ['s', 2], ['', 0.5]], white: 0, quietish: true, prefer: ['p12', 'p09', 'p16', 'p11', 'p13'] },
   nye: { label: 'Silvester', ex: 'New Year’s Eve outfits',
     titles: [L('Silvester-Outfits', 'New Year’s Eve outfits'), L('Was du an Silvester trägst', 'What to wear on New Year’s Eve')],
     tops: [[['knit'], 3], [['outer_w', 'knit'], 2], [['outer_l', 'knit'], 2], [['polo'], 1.5], [['outer_w', 'polo'], 1.5], [['shirt'], 1]],
-    extras: [['ws', 5], ['w', 2], ['s', 1.5]], white: 0, dark: true, tags: ['#newyearseve', '#nye'] },
+    extras: [['ws', 5], ['w', 2], ['s', 1.5]], white: 0, dark: true },
   parents: { label: 'Ihre Eltern', ex: 'Meeting her parents', quiet: true,
     titles: [L('Wenn du ihre Eltern triffst', 'Meeting her parents')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 3], [['shirt'], 2], [['polo'], 1.5], [['outer_l', 'knit'], 1.5]],
-    extras: [['w', 4], ['ws', 2], ['', 1.5], ['s', 1]], white: 0.15, tags: ['#meettheparents', '#oldmoneystyle'] },
+    extras: [['w', 4], ['ws', 2], ['', 1.5], ['s', 1]], white: 0.15 },
   uni: { label: 'Uni / Schule', ex: 'Uni outfits',
     titles: [L('Outfits für die Uni', 'Uni outfits'), L('Outfits für die Schule', 'School outfits')],
     tops: [[['hoodie'], 2.5], [['sweat'], 2], [['knit'], 2], [['outer_w'], 2], [['vest', 'hoodie'], 2], [['outer_l', 'hoodie'], 1.5], [['outer_w', 'hoodie'], 1.5], [['polo'], 1]],
-    extras: [['', 3], ['w', 2], ['h', 2], ['hw', 1.5], ['s', 1]], white: 0, tags: ['#unioutfit', '#schooloutfit'] },
+    extras: [['', 3], ['w', 2], ['h', 2], ['hw', 1.5], ['s', 1]], white: 0 },
   oldmoney: { label: 'Old Money', ex: 'Old money outfits', quiet: true,
     titles: [L('pov: du hast endlich stil', 'pov: you finally have style'), L('welches fit nimmst du?', 'which fit are you picking?'), L('Old-Money-Outfits', 'Old money outfits')],
     tops: [[['knit', 'shirt'], 3], [['knit'], 3], [['shirt'], 2], [['polo'], 2], [['outer_l', 'knit'], 2], [['outer_l', 'polo'], 1]],
-    extras: [['w', 3], ['ws', 3], ['s', 1.5], ['', 1]], white: 0.3, tags: ['#oldmoneystyle', '#oldmoneyaesthetic'] },
+    extras: [['w', 3], ['ws', 3], ['s', 1.5], ['', 1]], white: 0.3 },
   luxus: { label: 'Luxus-Hintergrund', ex: 'Villen, Autos, Schnee', lux: true,
     titles: [L('pov: du hast endlich stil', 'pov: you finally have style'), L('welches fit nimmst du?', 'which fit are you picking?'), L('Old-Money-Outfits', 'Old money outfits'), L('Quiet-Luxury-Outfits für Männer', 'Quiet luxury outfits for men'),
       L('Outfits, die nach Geld aussehen', 'Outfits that look expensive'), L('Gentleman-Outfits', 'Gentleman outfits')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2], [['outer_w', 'knit'], 2], [['outer_l', 'knit'], 2], [['polo'], 1.5], [['shirt'], 1.5], [['outer_w'], 1.5]],
-    extras: [['ws', 3], ['w', 2], ['s', 1.5], ['hw', 1]], white: 0.2, quietish: true, tags: ['#luxurylifestyle', '#oldmoneyaesthetic'] },
+    extras: [['ws', 3], ['w', 2], ['s', 1.5], ['hw', 1]], white: 0.2, quietish: true },
   winternacht: { label: 'Winternacht', ex: 'Schnee & Lichter · ohne Intro', lux: true, luxPool: 'winter',
     titles: [L('fits für diesen winter', 'fits for this winter'), L('Winter-Outfits', 'winter fits'), L('Outfits für kalte Winternächte', 'Outfits for cold winter nights'), L('Was ich anziehe, wenn es schneit', 'What I wear when it snows'),
       L('Outfits für den ersten Schnee', 'Outfits for the first snow'), L('Winter-Outfits, die immer funktionieren', 'Winter outfits that always work'),
       L('Dezember-Outfits', 'December fits'), L('Warm bleiben und trotzdem gut aussehen', 'Stay warm, still look good'), L('Der perfekte Winter-Kleiderschrank', 'The perfect winter wardrobe')],
     tops: [[['outer_w'], 3], [['outer_w', 'knit'], 3.5], [['outer_l', 'knit'], 2], [['knit'], 2], [['vest', 'knit'], 1.5], [['outer_w', 'hoodie'], 1]],
-    extras: [['hw', 3], ['ws', 3], ['w', 2], ['h', 1.5], ['hws', 1]], white: 0.1, quietish: true, tags: ['#winteroutfit', '#winteraesthetic'] },
+    extras: [['hw', 3], ['ws', 3], ['w', 2], ['h', 1.5], ['hws', 1]], white: 0.1, quietish: true },
   pure: { label: 'Nur Outfits', ex: 'ohne Text, nur Bilder', notitle: true,
     titles: [L('pov: du hast endlich stil', 'pov: you finally have style'), L('welches fit nimmst du?', 'which fit are you picking?'), L('Outfit-Inspo', 'Outfit inspo')],
     tops: [[['outer_w'], 2], [['outer_w', 'knit'], 2], [['outer_l', 'knit'], 2], [['knit'], 3], [['knit', 'shirt'], 2], [['polo'], 1.5], [['hoodie'], 1], [['vest', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 2], ['s', 1.5], ['hw', 1.5], ['', 1]], white: 0.15, tags: ['#outfitinspo', '#fitcheck'] },
+    extras: [['ws', 3], ['w', 2], ['s', 1.5], ['hw', 1.5], ['', 1]], white: 0.15 },
   grisch: { label: 'Grisch-Meme', ex: 'y2k · Streetwear · Grisch', intro: ['grisch'], bg: 'intro_white',
     titles: [L('y2k vs. Streetwear vs. Grisch', 'y2k vs streetwear vs grisch')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2], [['outer_w', 'knit'], 2], [['polo'], 1.5], [['outer_l', 'polo'], 1], [['outer_w'], 1.5]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0, tags: ['#grisch', '#grischstyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0 },
   wolf: { label: 'Wolf of Wall Street', ex: 'The perfect winter closet', intro: ['wolf'], lux: true, luxPool: 'winter', quietish: true,
     titles: [L('Der perfekte Winter-Kleiderschrank', 'The perfect winter closet')],
     tops: [[['outer_w', 'knit'], 3], [['outer_w'], 2], [['knit'], 2], [['knit', 'shirt'], 2], [['outer_l', 'knit'], 2], [['vest', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0, tags: ['#wolfofwallstreet', '#winteroutfit'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0 },
   bond: { label: 'James Bond', ex: 'How I would dress', intro: ['bond'], lux: true, luxPool: 'winter', quietish: true,
     titles: [L('So würde ich mich anziehen', 'How I would dress')],
     tops: [[['outer_w'], 2], [['outer_w', 'knit'], 2], [['outer_l', 'knit'], 2], [['knit'], 2], [['knit', 'shirt'], 2], [['shirt'], 1]],
-    extras: [['ws', 4], ['w', 3], ['s', 1]], white: 0, dark: true, tags: ['#jamesbond', '#gentleman'] },
+    extras: [['ws', 4], ['w', 3], ['s', 1]], white: 0, dark: true },
   starboy: { label: 'Starboy', ex: 'Outfits I need for fall / winter', intro: ['starboy_fall', 'starboy_winter'], lux: true, luxPool: 'all',
     titles: { starboy_fall: L('Starboy-Outfits für den Herbst', 'Starboy outfits I need for fall'), starboy_winter: L('Starboy-Outfits für den Winter', 'Starboy outfits I need for winter') },
     tops: [[['knit'], 3], [['knit', 'shirt'], 2], [['hoodie'], 1.5], [['shirt'], 1], [['sweat'], 1]],
-    extras: [['ws', 3], ['w', 2], ['s', 2], ['hs', 1]], white: 0.2, tags: ['#starboy', '#outfitideas'] },
+    extras: [['ws', 3], ['w', 2], ['s', 2], ['hs', 1]], white: 0.2 },
   howdress: { label: 'How I would dress', ex: 'this winter · 4 Intro-Bilder', intro: ['hw_elevator', 'hw_snow', 'hw_bath', 'hw_night'], lux: true, luxPool: 'winter',
     titles: [L('So würde ich mich diesen Winter anziehen', 'How I would dress this winter')],
     tops: [[['outer_w'], 2.5], [['outer_w', 'knit'], 2.5], [['knit'], 3], [['knit', 'shirt'], 1.5], [['outer_l', 'knit'], 1.5], [['vest', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0.15, tags: ['#winteroutfit', '#howiwoulddress'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0.15 },
   leo: { label: 'Perfect Winter Closet', ex: 'Leo · The perfect winter closet', intro: ['leo'], lux: true, luxPool: 'winter', quietish: true,
     titles: [L('Der perfekte Winter-Kleiderschrank', 'The perfect winter closet')],
     tops: [[['outer_w', 'knit'], 3], [['outer_w'], 2], [['knit'], 3], [['knit', 'shirt'], 2], [['outer_l', 'knit'], 1.5]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.1, tags: ['#winteroutfit', '#oldmoneystyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.1 },
   emo: { label: 'Emo-Meme', ex: 'Emo · Road Man · Grisch', intro: ['emo'], bg: 'intro_white',
     titles: [L('Emo vs. Road Man vs. Grisch', 'emo vs road man vs grisch')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2.5], [['outer_w', 'knit'], 1.5], [['polo'], 1.5], [['outer_l', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.15, quietish: true, tags: ['#grisch', '#grischstyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.15, quietish: true },
   bateman: { label: 'Winter Fits (Bateman)', ex: 'Winter fits · Outfits im Schnee · 10 Intro-Bilder', intro: ['bateman', 'wf_chainsaw', 'bateman_red', 'bm_snow1', 'bm_snow2', 'bm_snow3', 'bm_snow4', 'bm_snow5', 'bm_snow6', 'bm_snow7'], lux: true, luxPool: 'winter',
     titles: [L('winter fits', 'winter fits')],
     tops: [[['outer_w'], 3], [['outer_w', 'knit'], 3], [['outer_w', 'hoodie'], 1.5], [['knit'], 2], [['vest', 'knit'], 1.5]],
-    extras: [['hw', 3], ['ws', 2], ['w', 2], ['h', 1.5], ['hws', 1]], white: 0, tags: ['#winteroutfit', '#winterfits'] },
+    extras: [['hw', 3], ['ws', 2], ['w', 2], ['h', 1.5], ['hws', 1]], white: 0 },
   handshake: { label: 'Old Money × Grisch', ex: 'Handschlag-Meme', intro: ['handshake'], bg: 'intro_white',
     titles: [L('Old Money × Grisch', 'old money x grisch')],
     tops: [[['knit'], 3], [['outer_w', 'knit'], 2], [['outer_l', 'knit'], 2], [['knit', 'shirt'], 2], [['polo'], 1], [['outer_w'], 1.5]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.2, tags: ['#grisch', '#oldmoneystyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0.2 },
   beststyle: { label: 'Best-Style-Meme', ex: '„I am the best style“ · …', intro: ['beststyle'], bg: 'intro_white',
     titles: [L('Wer hat den besten Style?', 'who has the best style')],
     tops: [[['outer_w'], 3], [['outer_w', 'knit'], 2.5], [['knit'], 2], [['outer_w', 'hoodie'], 1], [['vest', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0, tags: ['#grisch', '#grischstyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0 },
   franca: { label: 'Franca-Meme', ex: 'Franca Style · Streetwear · Grisch', intro: ['franca'], bg: 'intro_white',
     titles: [L('Franca Style vs. Streetwear vs. Grisch', 'franca style vs streetwear vs grisch')],
     tops: [[['outer_w', 'knit'], 3], [['outer_w'], 2], [['knit'], 2], [['outer_l', 'knit'], 1.5], [['vest', 'knit'], 1.5]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0, tags: ['#grisch', '#grischstyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0 },
   streetgrisch: { label: 'Streetwear-vs-Grisch-Meme', ex: 'Silhouetten · Grau', intro: ['streetgrisch'], bg: 'intro_grey',
     titles: [L('Streetwear vs. Grisch', 'streetwear vs grisch')],
     tops: [[['knit'], 3], [['outer_w', 'knit'], 2.5], [['knit', 'shirt'], 2], [['outer_l', 'knit'], 1.5], [['polo'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0, tags: ['#grisch', '#oldmoneystyle'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1], ['s', 1]], white: 0 },
   autumnyou: { label: 'Autumn Fits For You', ex: 'Intro · Navy', intro: ['autumnyou'], lux: true, luxPool: 'all', quietish: true,
     titles: [L('Herbst-Outfits für dich', 'autumn fits for you')],
     tops: [[['outer_l'], 2], [['outer_l', 'knit'], 2.5], [['knit'], 3], [['knit', 'shirt'], 2.5], [['vest', 'knit'], 1], [['shirt'], 1]],
-    extras: [['ws', 3], ['w', 3], ['s', 1.5], ['', 1]], white: 0.25, tags: ['#falloutfit', '#autumnfits'] },
+    extras: [['ws', 3], ['w', 3], ['s', 1.5], ['', 1]], white: 0.25 },
   winteryou: { label: 'Winter Fits For You', ex: 'archive edition · Rot im Schnee · 2 Intro-Bilder', intro: ['winteryou', 'winteryou2'], lux: true, luxPool: 'winter', avoid: ['black', 'charcoal', 'navy'], quietish: true,
     titles: [L('Winter-Outfits für dich', 'winter fits for you')],
     tops: [[['knit'], 3], [['outer_w', 'knit'], 2], [['knit', 'shirt'], 2], [['outer_w'], 1], [['hoodie'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0.2, tags: ['#winteroutfit', '#archivefashion'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 1.5], ['s', 1]], white: 0.2 },
   winterred: { label: 'Winter Fits (Rot)', ex: 'Bateman & Cruise im Schnee · 9 Intro-Bilder', intro: ['wf_red1', 'wf_red2', 'wf_red3', 'wf_red4', 'wf_red5', 'wf_red6', 'wf_red7', 'wf_red8', 'wf_red9'], lux: true, luxPool: 'winter', quietish: true,
     titles: [L('Winter-Outfits', 'winter fits')],
     tops: [[['outer_w'], 3], [['outer_w', 'knit'], 3], [['knit'], 2.5], [['knit', 'shirt'], 2], [['outer_l', 'knit'], 1.5], [['vest', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 3], ['hw', 2], ['s', 1]], white: 0.2, tags: ['#winteroutfit', '#winterfits'] },
+    extras: [['ws', 3], ['w', 3], ['hw', 2], ['s', 1]], white: 0.2 },
   niche: { label: 'Niche Outfits', ex: 'Intro · Dunkelgrün', intro: ['niche'], lux: true, luxPool: 'all', quietish: true,
     titles: [L('Niche Outfits', 'niche outfits')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2.5], [['outer_l', 'knit'], 2], [['shirt'], 1.5], [['polo'], 1], [['outer_w', 'knit'], 1]],
-    extras: [['ws', 3], ['w', 2.5], ['s', 2]], white: 0.3, tags: ['#nicheoutfits', '#oldmoneystyle'] },
+    extras: [['ws', 3], ['w', 2.5], ['s', 2]], white: 0.3 },
   shewants: { label: 'Was sie will', ex: 'Outfits she wants you to wear',
     notitle: true, titles: [L('Was sie sehen will', 'what she wants you to wear')],
     tops: [[['knit'], 3], [['knit', 'shirt'], 2], [['outer_l', 'knit'], 2], [['shirt'], 1.5], [['polo'], 1.5], [['outer_w', 'knit'], 1]],
-    extras: [['ws', 4], ['s', 3], ['hs', 1]], white: 0.15, quietish: true, tags: ['#outfitideas', '#mensfashion'] },
+    extras: [['ws', 4], ['s', 3], ['hs', 1]], white: 0.15, quietish: true },
 };
 /* 4 Content-Arten statt vieler einzelner Formate */
 const GROUPS = {
@@ -381,8 +381,49 @@ for (const cfg of Object.values(SERIES)) {
 }
 // Call-to-Action über den Hashtags – soll Leute in die Bio bringen
 const CTAS = { en: ['Shop now – link in bio', 'Authentic vintage clothes. Link in bio.', 'All pieces available now – link in bio', 'Shop in my bio 🔗', 'Clothes like this in bio', 'Original pieces, top condition – link in bio', 'Vintage designer, available now in bio', '100% authentic. Shop in bio.', 'Available now – link in bio', 'Shop the look – link in bio'], de: ['Shop now – link in bio', 'Authentic vintage clothes. Link in bio.', 'All pieces available now – link in bio', 'Shop in my bio 🔗', 'Clothes like this in bio', 'Original pieces, top condition – link in bio', 'Vintage designer, available now in bio', '100% authentic. Shop in bio.', 'Available now – link in bio', 'Shop the look – link in bio'] };
-// Hashtags: #fyp immer, der Rest wechselt
-const TAGS = [['#fyp'], ['#viral', '#viral', '#foryou', '#foryoupage', '#trending'], ['#oldmoney', '#oldmoney', '#oldmoneystyle', '#oldmoneyaesthetic', '#quietluxury'], ['#grisch', '#grisch', '#grischstyle', '#grischoutfit'], ['#outfitideas', '#outfitinspo', '#mensoutfit', '#mensfashion', '#outfitoftheday']];
+/* ---------- Hashtags ----------
+   Grundlage: Auswertung von 179 passenden TikToks ab 80.000 Aufrufen (19.12.2026). Genau 5 pro Post (mehr zählt TikTok nicht),
+   jeder beschreibt, was man sieht: 1. Thema des Formats · 2. sichtbare Marke / Teil / Auto · 3. auffüllen mit den stärksten Mode-Tags.
+   Kein #viral, #trending, #foryou: kommt bei den viralen Posts kaum vor. #fyp nur bei Memes. */
+const H_OM = ['#oldmoney', '#oldmoney', '#oldmoneystyle'], H_MEN = ['#mensfashion', '#mensfashion', '#menswear', '#menstyle'], H_FIT = ['#outfitinspo', '#outfitinspo', '#outfitideas'];
+const H_WIN = ['#winterfashion'], H_FALL = ['#autumnoutfit'], H_GRI = [['#grisch'], ['#stockholmstyle'], ['#fyp']];
+const HASH = {
+  winter: [H_WIN], omwinter: [H_OM, H_WIN], fall: [H_FALL], date: [['#datenight']], xmas: [['#christmasoutfit']], nye: [['#newyearseve']], parents: [H_OM], uni: [['#schoolfit'], ['#ootd']],
+  oldmoney: [H_OM], pure: [['#ootd']], shewants: [['#ootd', '#datenight']], luxus: [H_OM, ['#quietluxury', '#luxurylifestyle']], winternacht: [H_WIN],
+  wolf: [['#wolfofwallstreet'], H_WIN], bond: [['#jamesbond'], ['#gentleman']], bateman: [['#patrickbateman'], H_WIN], starboy: [['#starboy']], winterred: [H_WIN], leo: [H_WIN, H_OM], howdress: [H_WIN], autumnyou: [H_FALL], winteryou: [H_WIN], niche: [['#niche'], H_OM],
+  grisch: H_GRI, emo: H_GRI, beststyle: H_GRI, franca: H_GRI, streetgrisch: [['#grisch'], ['#streetwear'], ['#fyp']], handshake: [['#grisch'], ['#oldmoney'], ['#fyp']],
+  v_guy: [['#luxurylifestyle', '#richlife'], H_OM], v_starter: [H_OM, ['#luxurylifestyle', '#richlife']], v_duo: [['#luxurylifestyle', '#richlife'], ['#vintagefashion']], v_versus: [['#luxurylifestyle', '#richlife']],
+  v_guess: [['#vintagefashion'], ['#vintage']], v_line: [['#vintagefashion']], v_grid: [['#mensessentials', '#capsulewardrobe']], v_pick: [['#thisorthat']], v_three: [['#howtostyle']], v_week: [['#ootd']], v_rate: [['#fitcheck']],
+};
+const H_BRAND = { 'Ralph Lauren': '#ralphlauren', Moncler: '#moncler', Lacoste: '#lacoste', Burberry: '#burberry', 'Stone Island': '#stoneisland', Parajumpers: '#parajumpers' };
+const H_WEAR = ['outer_w', 'outer_l', 'vest', 'hoodie', 'sweat', 'knit', 'polo', 'shirt', 'tee'];
+function hashtags(series, slides, title = '') {
+  const tags = [], add = t => { if (t && tags.length < 5 && !tags.includes(t) && !(/^#oldmoney/.test(t) && tags.some(x => /^#oldmoney/.test(x)))) tags.push(t); };
+  const its = slides.flatMap(sl => [sl.it, sl.a && sl.a.it, sl.b && sl.b.it, sl.o && sl.o.items]).filter(Boolean).flatMap(x => Object.values(x)).filter(Boolean), seen = [...new Map(its.map(p => [p.id, p])).values()];
+  const wear = seen.filter(p => H_WEAR.includes(p.cat)), has = re => seen.some(p => re.test(p.id) || re.test(p.name || ''));
+  // „Welches nimmst du?“ zeigt manchmal gar keine Kleidung, sondern Uhren, Düfte, Schuhe oder Autos
+  const only = c => seen.length > 0 && seen.every(p => p.cat === c);
+  if (only('scent')) return ['#fragrance', '#cologne', '#fragrancetiktok', '#thisorthat', '#mensfashion'];
+  if (only('watch')) return [seen.some(p => p.brand === 'Rolex') ? '#rolex' : '#luxury', '#watches', '#luxurywatch', '#thisorthat', '#oldmoney'];
+  if (only('car')) return [has(/911/) ? '#porsche911' : '#luxurycars', '#carsoftiktok', '#luxurylifestyle', '#thisorthat', '#oldmoney'];
+  const topic = (HASH[series] || []).map(o => pick(o));
+  if (/winter/i.test(title) && !topic.includes('#winterfashion') && ['starboy', 'v_grid', 'v_starter'].includes(series)) topic.push('#winterfashion');
+  if (/herbst|fall/i.test(title) && series === 'starboy') topic.push('#autumnoutfit');
+  if (/old money/i.test(title)) topic.unshift('#oldmoney');
+  topic.forEach(add);
+  // Marke, die am häufigsten zu sehen ist (beworbene Shop-Teile zählen mehr)
+  const promo = slides.map(sl => sl.shop).filter(Boolean), score = {};
+  for (const p of wear) if (H_BRAND[p.brand]) score[p.brand] = (score[p.brand] || 0) + 1 + promo.filter(x => x.id === p.id).length * 2;
+  const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+  if (best && (best[1] > 1 || wear.length < 4)) add(H_BRAND[best[0]]);
+  if (has(/car_911/)) add('#porsche911');
+  // Quarterzip nur, wenn er gleich im ersten Outfit oder mehrfach vorkommt
+  const qz = wear.filter(p => /quarter ?zip|half ?zip/i.test(p.name || '')); if (qz.length > 1 || wear.slice(0, 2).some(p => qz.includes(p))) add('#quarterzip');
+  if (only('shoes')) add('#sneakers');
+  for (const g of shuffle([H_FIT, H_MEN]).concat([[...H_OM, '#grisch']])) add(pick(g));
+  for (const t of ['#mensfashion', '#outfitinspo', '#ootd']) add(t);
+  return tags;
+}
 
 /* ---------- Einstellungen ---------- */
 let W = 1080, H = 1920;   // TikTok-Vollbild 9:16
@@ -498,8 +539,7 @@ function planPost(series, n, lang) {
   const slides = outfits.map((o, i) => ({ layout: 'outfit', idx: i + 1, o, title: i === 0 && !cfg.intro && !cfg.notitle ? T(title, lang) : null, bg: bgs ? bgs[i] : bg, seed: Math.random().toString(36).slice(2), lang }));
   if (introKey) slides.unshift({ layout: 'intro', img: introKey, bg, lang });
   slides.push({ layout: 'end', end: pickEnd(cfg, bg, bgs, outfits), bg: bgs ? bgs[bgs.length - 1] : bg, lang });
-  const tags = TAGS.map(g => pick(g));
-  if (rnd() < .5) tags[4] = pick(cfg.tags);
+  const tags = hashtags(series, slides, T(title, 'en'));
   let cta = pick(CTAS[lang]); if (cta === recent.cta) cta = pick(CTAS[lang]); recent.cta = cta;
   const desc = `${cta}\n\n${tags.join(' ')}`;
   recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3);
@@ -621,12 +661,12 @@ const V_CTA = [L('alles im Shop, Link in Bio', 'shop: link in bio'), L(`${'adoni
 const V_SHOPHEAD = [L('gibt’s hier:', 'get it here:'), L('genau dieses Teil:', 'this exact piece:')];
 const V_HEAD = { guy: [L('wo er einkauft:', 'where he shops:')], starter: [L('wo er einkauft:', 'where he shops:')], duo: [L('das ohne Räder gibt’s hier:', 'the one without wheels:')], guess: [L('die anderen Preise:', 'the other prices:')], line: V_SHOPHEAD, three: V_SHOPHEAD, any: [L('mehr in dem Stil:', 'more like this:'), L('unser Shop:', 'our shop:')] };
 for (const [k, v] of Object.entries({
-  guy: { label: 'some guy in munich', ex: '3 Städte, Auto + Fit', tags: ['#someguy', '#lifestyle', '#richlife'] }, starter: { label: 'Starterpack', ex: 'ein Satz, ein Leben', tags: ['#starterpack', '#lifestyle', '#richlife'] },
-  duo: { label: 'Auto + ein Teil', ex: 'mit Shop-Teil', tags: ['#porsche', '#lifestyle', '#vintage'] }, versus: { label: 'Vergleich', ex: 'oben / unten', tags: ['#lifestyle', '#relatable', '#richlife'] },
-  line: { label: 'Ein Teil, ein Satz', ex: 'echtes Shop-Teil', tags: ['#ralphlauren', '#vintage', '#menswear'] }, rate: { label: 'Outfits bewertet', ex: '1–10', tags: ['#ratemyfit', '#outfitcheck', '#menswear'] },
-  guess: { label: 'Rate den Preis', ex: 'Preis auf Folie 2', tags: ['#vintage', '#ralphlauren', '#guesstheprice'] },
-  grid: { label: 'Essentials (9 Teile)', ex: 'ruhig, zum Speichern', tags: ['#mensessentials', '#capsulewardrobe', '#menswear'] }, pick: { label: 'Welches nimmst du?', ex: '4 zur Wahl', tags: ['#menswear', '#outfitinspo', '#fitinspo'] },
-  three: { label: '1 Teil, 3 Looks', ex: 'Fit-Boards', tags: ['#outfitinspo', '#howtostyle', '#menswear'] }, week: { label: 'Montag bis Freitag', ex: 'Fit-Boards', tags: ['#outfitoftheweek', '#outfitinspo', '#menswear'] },
+  guy: { label: 'some guy in munich', ex: '3 Städte, Auto + Fit' }, starter: { label: 'Starterpack', ex: 'ein Satz, ein Leben' },
+  duo: { label: 'Auto + ein Teil', ex: 'mit Shop-Teil' }, versus: { label: 'Vergleich', ex: 'oben / unten' },
+  line: { label: 'Ein Teil, ein Satz', ex: 'echtes Shop-Teil' }, rate: { label: 'Outfits bewertet', ex: '1–10' },
+  guess: { label: 'Rate den Preis', ex: 'Preis auf Folie 2' },
+  grid: { label: 'Essentials (9 Teile)', ex: 'ruhig, zum Speichern' }, pick: { label: 'Welches nimmst du?', ex: '4 zur Wahl' },
+  three: { label: '1 Teil, 3 Looks', ex: 'Fit-Boards' }, week: { label: 'Montag bis Freitag', ex: 'Fit-Boards' },
 })) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
 const V_GRID = [
   { t: L('Winter-Basics', 'winter basics'), i: [['outer_w', ['black', 'navy', 'charcoal']], ['knit', ['cream', 'grey', 'lightgrey', 'white']], ['hat', null], ['pants', ['denim']], ['shoes', null], ['gloves', null], ['scent', null], ['vest', null], ['watch', null]] },
@@ -710,7 +750,7 @@ function planViral(series, n, lang) {
   slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'starter' && /\b(me|i’d|ich)\b/i.test(slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
   slides.forEach(sl => { sl.lang = lang; sl.need = [sl.it, sl.a && sl.a.it, sl.b && sl.b.it].filter(Boolean).flatMap(x => Object.values(x)).filter(Boolean); });
   const now = Date.now(); used.forEach(id => { if (!String(id).startsWith('x_')) recent.use[id] = now; }); recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3); save('ad-recent2', recent);
-  const tags = ['#fyp', pick(TAGS[2]), pick(TAGS[3]), ...shuffle(SERIES[series].tags).slice(0, 2)];
+  const tags = hashtags(series, slides, slides.flatMap(sl => sl.text || []).join(' '));
   return { slides, desc: `${T1(deckPick('d-' + kind, V_DESC[kind]))}\n${T1(deckPick('cta', V_CTA))}\n\n${tags.join(' ')}` };
 }
 function rateTags(o, low, lang) {

@@ -49,3 +49,6 @@ Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm
 
 ## Basics (seit 17.12.2026)
 Essentials-Raster (`V_GRID`), Welches nimmst du? (`V_PICK`), 1 Teil 3 Looks (`V_THREE`), Montag bis Freitag (`V_WEEK`).
+
+## Hashtags (seit 19.12.2026)
+Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu sehen ist (Marke `H_BRAND`, Quarterzip, Porsche 911), aufgefüllt mit Mode-Tags. Alles in `hashtags()` in `index.html`.
