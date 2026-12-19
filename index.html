@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-19 a';
+const BUILD = '2026-12-19 b';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -421,7 +421,7 @@ function hashtags(series, slides, title = '') {
   const qz = wear.filter(p => /quarter ?zip|half ?zip/i.test(p.name || '')); if (qz.length > 1 || wear.slice(0, 2).some(p => qz.includes(p))) add('#quarterzip');
   if (only('shoes')) add('#sneakers');
   for (const g of shuffle([H_FIT, H_MEN]).concat([[...H_OM, '#grisch']])) add(pick(g));
-  for (const t of ['#mensfashion', '#outfitinspo', '#ootd']) add(t);
+  for (const t of ['#mensfashion', '#outfitinspo', '#ootd', '#menswear', '#menstyle']) add(t);
   return tags;
 }
 
