@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-19 b';
+const BUILD = '2026-12-20 a';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -589,6 +589,8 @@ function deckPick(key, list) {
   if (!d.length) { d = shuffle(idx); if (d.length > 1 && d[0] === st.last) d.push(d.shift()); }
   const i = d.shift(); save(k, { d, last: i }); return list[i];
 }
+// n verschiedene Einträge für einen Post (auch wenn der Stapel mittendrin neu gemischt wird)
+function deckDraw(key, list, n) { const out = []; for (let t = 0; t < 40 && out.length < n; t++) { const x = deckPick(key, list); if (!out.includes(x)) out.push(x); } return out; }
 function part(cat, cols, used, o = {}) {
   const c = active().filter(p => (Array.isArray(cat) ? cat : [cat]).includes(p.cat) && (!cols || cols.includes(p.color)) && (o.loud === undefined || !!p.loud === o.loud) && (!o.ids || o.ids.includes(p.id)) && !(o.not || []).includes(p.id));
   const p = choose(c, used); if (p) used.add(p.id); return p;
@@ -618,9 +620,11 @@ function fitBoard(used, o = {}) {
 const V_GUY = [L('München', 'munich'), L('St. Moritz', 'st. moritz'), L('Mailand', 'milan'), L('Hamburg', 'hamburg'), L('Zürich', 'zurich'), L('Kitzbühel', 'kitzbühel'), L('Wien', 'vienna'), L('Monaco', 'monaco'), L('Düsseldorf', 'düsseldorf'), L('London', 'london'), L('Paris', 'paris'), L('Frankfurt', 'frankfurt')];
 // Auto + ein Shop-Teil. under50 = nur wenn das Teil unter 50 € kostet
 const V_DUO = [{ t: L('eins davon\ngibt’s in unserem Shop.', 'one of these\nis in our shop.') }, { t: L('nur eins davon\nkostet unter 50 €.', 'only one of these\nis under €50.'), under50: 1 }, { t: L('nenn mir ein\nbesseres Duo.', 'name a better duo.') }, { t: L('eins davon\nkann ich mir leisten.', 'i can afford\none of these.') }, { t: L('mehr braucht’s nicht.', 'that’s all you need.') }];
+const V_HIM = [
+  L('was sie einen\n„ganz normalen Typen“ nennt:', 'what she calls\n“just a normal guy”:'), L('der Freund, dessen Papa\n„was mit Immobilien macht“', 'the friend whose dad\n“works in real estate”'), L('der Typ, der nie sagt,\nwas er arbeitet:', 'the guy who never says\nwhat he does for work:'),
+];
 const V_MOOD = [
   L('2027, bitte genau so:', '2027, exactly like this:'), L('diesen Winter\nim Dauereinsatz:', 'on repeat\nthis winter:'), L('„mir geht’s ganz gut“', '“i’m doing okay”'),
-  L('was sie einen\n„ganz normalen Typen“ nennt:', 'what she calls\n“just a normal guy”:'), L('der Freund, dessen Papa\n„was mit Immobilien macht“', 'the friend whose dad\n“works in real estate”'),
   L('ich nach einem\neinzigen guten Monat:', 'me after one\ngood month:'), L('„nur kurz Familie besuchen“', '“just visiting family”'), L('Dinge, die ich vor\nder Miete bezahlen würde:', 'things i’d pay for\nbefore rent:'), L('weniger,\naber besser.', 'less,\nbut better.'),
 ];
 // je Hälfte: full = mit Auto, plain = nur ein einfaches Fit
@@ -646,26 +650,26 @@ const V_GUESS = [L('was kostet das?', 'guess the price.'), L('rate den Preis:', 
 const V_DESC = {
   guy: [L('welche Stadt als nächstes?', 'which city next?'), L('1, 2 oder 3?', '1, 2 or 3?'), L('markier ihn', 'tag him')],
   starter: [L('zu genau?', 'too accurate?'), L('welches Teil zuerst?', 'which piece first?'), L('schick das dem, der gemeint ist', 'send this to him')],
-  duo: [L('welches nimmst du?', 'which one are you taking?'), L('Auto oder Teil?', 'car or clothes?')],
+  duo: [L('welches nimmst du?', 'which one are you taking?'), L('Duo 1, 2 oder 3?', 'duo 1, 2 or 3?')],
   versus: [L('wer kennt’s?', 'who can relate?'), L('oben oder unten?', 'top or bottom?')],
   line: [L('Meinung?', 'thoughts?'), L('ja oder nein?', 'yes or no?')],
   rate: [L('deine Bewertung?', 'your score?'), L('wo liege ich falsch?', 'where am i wrong?')],
   guess: [L('lagst du richtig?', 'did you get it right?'), L('dein Tipp?', 'your guess?')],
   grid: [L('speichern für später', 'save for later'), L('was fehlt?', 'what’s missing?'), L('welches Teil zuerst?', 'which piece first?')],
-  pick: [L('1, 2, 3 oder 4?', '1, 2, 3 or 4?'), L('nur eins', 'only one'), L('deine Wahl?', 'your pick?')],
+  pick: [L('schreib deine 3 Zahlen', 'comment your 3 numbers'), L('pro Folie nur eins', 'one per slide'), L('deine Kombi?', 'your combo?')],
   three: [L('Look 1, 2 oder 3?', 'look 1, 2 or 3?'), L('speichern für später', 'save for later')],
   week: [L('welcher Tag gewinnt?', 'which day wins?'), L('speichern für die Woche', 'save this for the week')],
 };
 const V_CTA = [L('alles im Shop, Link in Bio', 'shop: link in bio'), L(`${'adonis-lxry.myshopify.com'} (Link in Bio)`, `${'adonis-lxry.myshopify.com'} (link in bio)`), L('originale Vintage-Teile, Link in Bio', 'original vintage pieces, link in bio'), L('jedes Teil nur einmal, Link in Bio', 'only one of each, link in bio')];
 // „gibt’s hier“ nur bei Formaten, die ausschließlich echte Shop-Teile bewerben – sonst neutral
 const V_SHOPHEAD = [L('gibt’s hier:', 'get it here:'), L('genau dieses Teil:', 'this exact piece:')];
-const V_HEAD = { guy: [L('wo er einkauft:', 'where he shops:')], starter: [L('wo er einkauft:', 'where he shops:')], duo: [L('das ohne Räder gibt’s hier:', 'the one without wheels:')], guess: [L('die anderen Preise:', 'the other prices:')], line: V_SHOPHEAD, three: V_SHOPHEAD, any: [L('mehr in dem Stil:', 'more like this:'), L('unser Shop:', 'our shop:')] };
+const V_HEAD = { guy: [L('wo er einkauft:', 'where he shops:')], starter: [L('wo er einkauft:', 'where he shops:')], duo: [L('alles ohne Räder gibt’s hier:', 'everything without wheels:')], guess: [L('die anderen Preise:', 'the other prices:')], line: [L('gibt’s hier:', 'get them here:')], three: V_SHOPHEAD, any: [L('mehr in dem Stil:', 'more like this:'), L('unser Shop:', 'our shop:')] };
 for (const [k, v] of Object.entries({
-  guy: { label: 'some guy in munich', ex: '3 Städte, Auto + Fit' }, starter: { label: 'Starterpack', ex: 'ein Satz, ein Leben' },
-  duo: { label: 'Auto + ein Teil', ex: 'mit Shop-Teil' }, versus: { label: 'Vergleich', ex: 'oben / unten' },
-  line: { label: 'Ein Teil, ein Satz', ex: 'echtes Shop-Teil' }, rate: { label: 'Outfits bewertet', ex: '1–10' },
-  guess: { label: 'Rate den Preis', ex: 'Preis auf Folie 2' },
-  grid: { label: 'Essentials (9 Teile)', ex: 'ruhig, zum Speichern' }, pick: { label: 'Welches nimmst du?', ex: '4 zur Wahl' },
+  guy: { label: 'some guy in munich', ex: '3 Städte, Auto + Fit' }, starter: { label: 'Starterpack', ex: '3 Sprüche, 3 Looks' },
+  duo: { label: 'Auto + ein Teil', ex: '3 Duos' }, versus: { label: 'Vergleich', ex: '3× oben / unten' },
+  line: { label: 'Ein Teil, ein Satz', ex: '3 Shop-Teile' }, rate: { label: 'Outfits bewertet', ex: '1–10' },
+  guess: { label: 'Rate den Preis', ex: '3 Teile, Preis danach' },
+  grid: { label: 'Essentials (9 Teile)', ex: '3 Boards, zum Speichern' }, pick: { label: 'Welches nimmst du?', ex: 'Schuhe, Pulli, Jacke …' },
   three: { label: '1 Teil, 3 Looks', ex: 'Fit-Boards' }, week: { label: 'Montag bis Freitag', ex: 'Fit-Boards' },
 })) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
 const V_GRID = [
@@ -691,6 +695,8 @@ function planViral(series, n, lang) {
   const fit = (text, o = {}) => { const f = fitBoard(used, o); if (f) slides.push({ layout: 'v_fit', it: f.it, text, shop: f.shop }); return f; };
   let endBg = null;
   const cars = [];
+  // Shop-Teil, das in den letzten Posts nicht dran war
+  const topPick = ok => { const all = shopParts().filter(p => ok(p) && !used.has(p.id)), rec = recent.vTops || [], l = all.filter(p => !rec.includes(p.id)), p = choose(l.length ? l : all.length ? all : shopParts().filter(ok), used); used.add(p.id); recent.vTops = [p.id, ...rec.filter(x => x !== p.id)].slice(0, 9); return p; };
   // Auto + komplettes Fit + Extras, locker verteilt
   const spread = (text, o = {}) => {
     const tpl = deckPick('vtpl', ['A', 'B', 'C']), f = fitBoard(used, tpl === 'C' ? { tops: null, one: true } : { two: true }) || fitBoard(used); if (!f) return;
@@ -703,27 +709,60 @@ function planViral(series, n, lang) {
     for (let i = 0; i < 3; i++) { const c = T1(deckPick('guy', V_GUY)); spread(D(`irgendein Typ in ${c}\ngerade eben:`, `some guy in ${c}\nright now:`), i ? {} : { car: 'car_911_black' }); }
     endBg = 'white';
   } else if (kind === 'starter') {
-    spread(T1(deckPick('starter3', V_MOOD))); endBg = 'white';
+    // 3 Folien aus einer Sicht: meistens „ich“, jedes vierte Mal „er“
+    const him = deckPick('starterWho', [0, 0, 0, 1]);
+    for (const t of him ? deckDraw('starterHim', V_HIM, 3) : deckDraw('starterMe', V_MOOD, 3)) spread(T1(t));
+    endBg = 'white';
   } else if (kind === 'duo') {
-    const c = deckPick('duo', V_DUO), not = shopParts().filter(p => p.cat === 'tee' || (c.under50 && p.shop.price >= 50) || (recent.vTops || []).includes(p.id)), p = shopPick(used, not); recent.vTops = [p.id, ...(recent.vTops || []).filter(x => x !== p.id)].slice(0, 5);
-    slides.push({ layout: 'v_duo', it: { car: carPick(cars), top: p }, text: T1(c.t), shop: p }); endBg = 'white';
+    // 3 Duos; der Spruch mit Shop/Preis kommt zuletzt, direkt vor der Shop-Folie
+    const free = V_DUO.filter((c, i) => i > 1), last = V_DUO.slice(0, 2);
+    for (const c of [...deckDraw('duoA', free, 2), deckPick('duoB', last)]) {
+      const p = topPick(x => x.cat !== 'tee' && !(c.under50 && x.shop.price >= 50));
+      slides.push({ layout: 'v_duo', it: { car: carPick(cars), top: p }, text: T1(c.t), shop: p });
+    }
+    endBg = 'white';
   } else if (kind === 'versus') {
-    const c = deckPick('versus3', V_VERSUS), half = i => { const f = fitBoard(used, { one: true }) || fitBoard(used), it = { top: f.it.outer, pants: f.it.pants, shoes: f.it.shoes }; if (c.s[i] === 'full') { it.car = c.car ? PROP(c.car[i], 'car') : carPick(cars); it.watch = f.it.watch || part('watch', null, used); } return { tpl: c.s[i], it }; };
-    const a = half(0), b = half(1); slides.push({ layout: 'v_half', a, b, text: c.t.map(T1) }); endBg = 'white';
+    for (const c of deckDraw('versus3', V_VERSUS, 3)) {
+      const cs = [], half = i => { const f = fitBoard(used, { one: true }) || fitBoard(used), it = { top: f.it.outer, pants: f.it.pants, shoes: f.it.shoes }; if (c.s[i] === 'full') { it.car = c.car ? PROP(c.car[i], 'car') : carPick(cs); it.watch = f.it.watch || part('watch', null, used); } return { tpl: c.s[i], it }; };
+      const a = half(0), b = half(1); slides.push({ layout: 'v_half', a, b, text: c.t.map(T1) });
+    }
+    endBg = 'white';
   } else if (kind === 'line') {
-    const p = shopPick(used, recent.vTops ? shopParts().filter(x => recent.vTops.includes(x.id)) : []); recent.vTops = [p.id, ...(recent.vTops || []).filter(x => x !== p.id)].slice(0, 6);
-    slides.push({ layout: 'v_item', it: { top: p }, text: T1(deckPick('line2', V_LINE)), shop: p });
-    const f = fitBoard(used, { pin: p, two: true }) || fitBoard(used, { pin: p }); if (f) slides.push({ layout: 'v_fit', it: f.it, text: D('so würde ich’s tragen:', 'how i’d wear it:'), shop: p });
+    // 3 Teile: je Teil mit Satz, dann als Outfit
+    for (const [i, line] of deckDraw('line2', V_LINE, 3).entries()) {
+      const p = topPick(() => true);
+      slides.push({ layout: 'v_item', it: { top: p }, text: T1(line), shop: p });
+      const f = fitBoard(used, { pin: p, two: true }) || fitBoard(used, { pin: p }); if (f) slides.push({ layout: 'v_fit', it: f.it, text: i ? '' : D('so würde ich’s tragen:', 'how i’d wear it:'), shop: p });
+    }
   } else if (kind === 'guess') {
-    for (let i = 0; i < 2; i++) { const p = shopPick(used), t = i ? D('und das?', 'and this one?') : T1(deckPick('guess', V_GUESS)); slides.push({ layout: 'v_item', it: { top: p }, shop: p, text: t, ask: 1 }); slides.push({ layout: 'v_item', it: { top: p }, shop: p, info: 1 }); }
+    for (let i = 0; i < 3; i++) { const p = shopPick(used), t = i === 2 ? D('letztes:', 'last one.') : i ? D('und das?', 'and this one?') : T1(deckPick('guess', V_GUESS)); slides.push({ layout: 'v_item', it: { top: p }, shop: p, text: t, ask: 1 }); slides.push({ layout: 'v_item', it: { top: p }, shop: p, info: 1 }); }
   } else if (kind === 'grid') {
-    const c = deckPick('grid2', V_GRID), it = {}, labels = [];
-    c.i.forEach(([cat, cols], i) => { const s = shopParts().filter(p => p.cat === cat && !p.loud && (!cols || cols.includes(p.color)) && !used.has(p.id)); it['g' + i] = (s.length && rnd() < .5 && choose(s, used)) || part(cat, cols, used, { loud: false }) || part(cat, cols, used) || part(cat, null, used); used.add(it['g' + i].id); labels.push(T1(VLAB[cat])); });
-    slides.push({ layout: 'v_grid', it, labels, text: T1(c.t) });
+    // 3 Boards, die zusammenpassen: entweder drei Farbwelten oder drei Anlässe
+    const trio = rnd() < .6 ? deckDraw('gridColor', [1, 2, 3, 4], 3) : [6, 0, 5];
+    for (const c of trio.map(i => V_GRID[i])) {
+      const it = {}, labels = [];
+      c.i.forEach(([cat, cols], i) => {
+        // lieber ein in diesem Post schon gezeigtes Teil als ein doppeltes auf derselben Folie
+        const not = Object.values(it).map(p => p.id), s = shopParts().filter(p => p.cat === cat && !p.loud && (!cols || cols.includes(p.color)) && !used.has(p.id));
+        const p = (s.length && rnd() < .5 && choose(s, used)) || part(cat, cols, used, { loud: false, not }) || part(cat, cols, used, { not }) || part(cat, null, used, { not });
+        if (!p) return; const k = Object.keys(it).length; it['g' + k] = p; used.add(p.id); labels.push(T1(VLAB[cat]));
+      });
+      slides.push({ layout: 'v_grid', it, labels, text: T1(c.t) });
+    }
   } else if (kind === 'pick') {
-    const c = deckPick('pick2', V_PICK), it = {}, text = T1(c.t);
-    if (c.cars) { shuffle(CAR4).forEach((k, i) => { it['g' + i] = PROP(k, 'car'); }); slides.push({ layout: 'v_pick', it, text }); }
-    else { for (let i = 0; i < 4; i++) { const seen = Object.values(it).map(p => p.color), l = active().filter(p => (c.ids ? c.ids.includes(p.id) : c.cat.includes(p.cat)) && !used.has(p.id)); const sh = c.shop ? l.filter(p => p.shop) : l, b = sh.length ? sh : l, nw = b.filter(p => !seen.includes(p.color)); const p = choose(nw.length ? nw : b, used); if (p) { used.add(p.id); it['g' + i] = p; } } slides.push({ layout: 'v_pick', it, text }); }
+    // 3 Fragen pro Post: eine Jacke, ein Oberteil, dazu Schuhe / Uhr / Duft / Autos (Autos immer zuletzt)
+    const ask = (key, idx) => {
+      for (let t = 0; t < idx.length; t++) {
+        const c = V_PICK[deckPick(key, idx)], it = {}, text = T1(c.t);
+        if (c.cars) { shuffle(CAR4).forEach((k, i) => { it['g' + i] = PROP(k, 'car'); }); return { layout: 'v_pick', it, text, cars: 1 }; }
+        for (let i = 0; i < 4; i++) { const seen = Object.values(it).map(p => p.color), l = active().filter(p => (c.ids ? c.ids.includes(p.id) : c.cat.includes(p.cat)) && !used.has(p.id)); const sh = c.shop ? l.filter(p => p.shop) : l, b = sh.length ? sh : l, nw = b.filter(p => !seen.includes(p.color)); const p = choose(nw.length ? nw : b, used); if (p) { used.add(p.id); it['g' + i] = p; } }
+        if (Object.keys(it).length === 4) return { layout: 'v_pick', it, text };
+        Object.values(it).forEach(p => used.delete(p.id));   // zu wenig Teile eingeschaltet → nächste Frage
+      }
+      return null;
+    };
+    const q = shuffle([ask('pickOut', [2, 3]), ask('pickTop', [0, 1, 4, 8, 9]), ask('pickAcc', [5, 6, 7, 7, 10])].filter(Boolean));
+    slides.push(...q.filter(x => !x.cars), ...q.filter(x => x.cars));
   } else if (kind === 'three') {
     // Shop-Teil, das mit drei verschiedenen Jacken-Varianten funktioniert
     const l = shopParts().filter(p => !p.loud && ['polo', 'sweat', 'knit', 'hoodie'].includes(p.cat)).map(p => [p, useT(p) + rnd() * 3e9]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
@@ -747,7 +786,7 @@ function planViral(series, n, lang) {
     endBg = bg;
   }
   // Jeder Post endet mit der Shop-Folie (Ziel: Besuche auf der Webseite)
-  slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'starter' && /\b(me|i’d|ich)\b/i.test(slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
+  slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'starter' && !V_HIM.some(x => T1(x) === slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
   slides.forEach(sl => { sl.lang = lang; sl.need = [sl.it, sl.a && sl.a.it, sl.b && sl.b.it].filter(Boolean).flatMap(x => Object.values(x)).filter(Boolean); });
   const now = Date.now(); used.forEach(id => { if (!String(id).startsWith('x_')) recent.use[id] = now; }); recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3); save('ad-recent2', recent);
   const tags = hashtags(series, slides, slides.flatMap(sl => sl.text || []).join(' '));
