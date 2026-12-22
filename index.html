@@ -138,7 +138,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
         <div class="pair"><button id="btnCopy" type="button">Text kopieren</button><button id="btnNext" type="button">Nächster ›</button></div>
         <p class="status" id="saveStatus"></p>
       </div>
-      <p class="legal-short">⚠️ Posten nur als Werbung für Adonis Luxury. Die Shop-Folie am Ende nicht rausschneiden. <a href="#dTerms" id="lnkTerms">Bedingungen</a></p>
+      <p class="legal-short">⚠️ Posten nur als Werbung für Adonis Luxury. Shop-Folie, Handy und Adresse nicht rausschneiden. <a href="#dTerms" id="lnkTerms">Bedingungen</a></p>
       <p class="desc" id="desc"></p>
       <div id="ovList" style="display:grid;gap:14px"></div>
       <p>Falls nichts passiert: jedes Bild <b>lange gedrückt halten</b> → <b>„Zu Fotos hinzufügen“</b>.</p>
@@ -171,8 +171,8 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
       <p><b>Die Slides aus diesem Studio dürfen nur zur Werbung für Adonis Luxury gepostet werden.</b></p>
       <p>Wer Slides von hier postet, erklärt sich mit diesen Bedingungen einverstanden:</p>
       <ul>
-        <li>Jeder Post muss erkennbar für Adonis Luxury werben, mit der Shop-Folie am Ende und dem Hinweis auf den Link in der Bio.</li>
-        <li>Die Shop-now-Folie und das Adonis-Logo dürfen nicht herausgeschnitten, überdeckt, verändert oder gelöscht werden – auch nicht nachträglich.</li>
+        <li>Jeder Post muss erkennbar für Adonis Luxury werben, mit der Shop-Folie am Ende oder dem Shop im Bild (Handy, Preise, Adresse).</li>
+        <li>Die Shop-Folie, das Handy mit dem Shop, die Shop-Adresse und das Adonis-Logo dürfen nicht herausgeschnitten, überdeckt, verändert oder gelöscht werden – auch nicht nachträglich.</li>
         <li>Der Post muss als Werbung gekennzeichnet sein (z.&nbsp;B. „Werbung“ oder TikToks Werbe-Kennzeichnung), wenn er nicht vom eigenen Adonis-Account kommt.</li>
         <li>Eine Nutzung für andere Shops, Marken oder Produkte und ein Weitergeben der Slides an Dritte ist nicht erlaubt.</li>
       </ul>
@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-20 a';
+const BUILD = '2026-12-22 a';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -363,6 +363,7 @@ const SERIES = {
 };
 /* 4 Content-Arten statt vieler einzelner Formate */
 const GROUPS = {
+  one: { label: 'Einzelbild', ex: '1 Bild, 1 Spruch', ids: ['v_pics', 'v_become', 'v_wish', 'v_rack', 'v_budget'] },
   viral: { label: 'Lifestyle', ex: 'some guy in munich, Starterpack', ids: ['v_guy', 'v_starter', 'v_duo', 'v_versus'] },
   shop: { label: 'Shop', ex: 'echte Teile mit Preis', ids: ['v_guess', 'v_line'] },
   basic: { label: 'Basics', ex: 'Essentials, 1 Teil 3 Looks, Bewertet', ids: ['v_grid', 'v_pick', 'v_three', 'v_week', 'v_rate'] },
@@ -393,6 +394,7 @@ const HASH = {
   wolf: [['#wolfofwallstreet'], H_WIN], bond: [['#jamesbond'], ['#gentleman']], bateman: [['#patrickbateman'], H_WIN], starboy: [['#starboy']], winterred: [H_WIN], leo: [H_WIN, H_OM], howdress: [H_WIN], autumnyou: [H_FALL], winteryou: [H_WIN], niche: [['#niche'], H_OM],
   grisch: H_GRI, emo: H_GRI, beststyle: H_GRI, franca: H_GRI, streetgrisch: [['#grisch'], ['#streetwear'], ['#fyp']], handshake: [['#grisch'], ['#oldmoney'], ['#fyp']],
   v_guy: [['#luxurylifestyle', '#richlife'], H_OM], v_starter: [H_OM, ['#luxurylifestyle', '#richlife']], v_duo: [['#luxurylifestyle', '#richlife'], ['#vintagefashion']], v_versus: [['#luxurylifestyle', '#richlife']],
+  v_pics: [['#niche', '#rich'], H_OM], v_become: [['#rich', '#luxurylifestyle'], ['#niche']], v_wish: [['#wishlist'], ['#rich', '#niche']], v_rack: [['#quarterzip', '#knitwear'], H_OM], v_budget: [['#vintagefashion'], ['#outfitideas']],
   v_guess: [['#vintagefashion'], ['#vintage']], v_line: [['#vintagefashion']], v_grid: [['#mensessentials', '#capsulewardrobe']], v_pick: [['#thisorthat']], v_three: [['#howtostyle']], v_week: [['#ootd']], v_rate: [['#fitcheck']],
 };
 const H_BRAND = { 'Ralph Lauren': '#ralphlauren', Moncler: '#moncler', Lacoste: '#lacoste', Burberry: '#burberry', 'Stone Island': '#stoneisland', Parajumpers: '#parajumpers' };
@@ -488,7 +490,7 @@ function pickSeries() {
   let deck = load(dk, []).filter(id => ids.includes(id));
   if (!deck.length) deck = shuffle(ids.filter(id => !recent.series.includes(id))).concat(shuffle(ids.filter(id => recent.series.includes(id))));
   // „Zufall“: jeder zweite Post ist ein Viral-Format
-  if (!g) { recent.vTurn = !recent.vTurn; if (recent.vTurn) { let vd = load('ad-deck3-vz', []).filter(id => SERIES[id]); if (!vd.length) vd = shuffle([...GROUPS.viral.ids, ...GROUPS.viral.ids, ...GROUPS.shop.ids, ...GROUPS.basic.ids]).filter((x, i, l) => x !== l[i - 1]); const v = vd.shift(); save('ad-deck3-vz', vd); return v; } deck = deck.filter(id => !SERIES[id].viral); if (!deck.length) deck = shuffle(ids.filter(id => !SERIES[id].viral)); }
+  if (!g) { recent.oTurn = !recent.oTurn; if (recent.oTurn) { let od = load('ad-deck3-one', []).filter(id => SERIES[id]); if (!od.length) { od = shuffle(GROUPS.one.ids); if (od[0] === recent.lastOne) od.push(od.shift()); } const v = od.shift(); recent.lastOne = v; save('ad-deck3-one', od); return v; } recent.vTurn = !recent.vTurn; if (recent.vTurn) { let vd = load('ad-deck3-vz', []).filter(id => SERIES[id]); if (!vd.length) vd = shuffle([...GROUPS.viral.ids, ...GROUPS.viral.ids, ...GROUPS.shop.ids, ...GROUPS.basic.ids]).filter((x, i, l) => x !== l[i - 1]); const v = vd.shift(); save('ad-deck3-vz', vd); return v; } deck = deck.filter(id => !SERIES[id].viral); if (!deck.length) deck = shuffle(ids.filter(id => !SERIES[id].viral)); }
   const id = deck.shift(); save(dk, deck); return id;
 }
 function planPost(series, n, lang) {
@@ -689,6 +691,58 @@ const V_PICK = [
 ];
 const V_THREE = [L('1 Teil.\n3 Looks.', '1 piece.\n3 fits.'), L('einmal gekauft,\ndreimal anders', 'bought once,\nworn 3 ways'), L('3 Wege,\nes zu tragen', '3 ways\nto wear it')];
 const V_WEEK = { de: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'], en: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'] };
+/* ---------- Einzelbilder (22.12.2026) ----------
+   Grundlage: eigener Kanal, Aug.–Nov.: 7 von 16 Einzelbildern über 4.000 Aufrufe (bis 404.000), 0 von 11 Slideshows.
+   Ein Spruch, in dem man sich oder einen Freund erkennt, dazu viele Dinge auf Weiß. Der Shop liegt als Handy mit im Bild.
+   until / from: 'MM-TT', nur in diesem Zeitraum (from > until = über den Jahreswechsel). */
+const inSeason = c => { if (!c.from) return true; const d = new Date(), k = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return c.from <= c.until ? k >= c.from && k <= c.until : k >= c.from || k <= c.until; };
+// was gerade zur Jahreszeit passt, kommt doppelt so oft
+const seasonPick = (key, list) => { const l = list.filter(inSeason); const m = l.concat(l.filter(c => c.from)); let c = deckPick(key + l.length, m); for (let i = 0; i < 6 && list.indexOf(c) === (recent.hook || {})[key]; i++) c = deckPick(key + l.length, m); recent.hook = { ...recent.hook, [key]: list.indexOf(c) }; return c; };
+const V_PICS = [
+  { t: L('„ich will einen lieben,\nganz normalen Typen“\nder Typ, den sie nimmt:', '“i want a kind, sweet guy”\nthe guy she picks:') },
+  { t: L('„Aussehen ist mir egal“\nihr Pinterest-Board:', '“i don’t care about looks”\nher pinterest board:') },
+  { t: L('„ich hab nichts anzuziehen“\nauch er:', '“i have nothing to wear”\nalso him:') },
+  { t: L('„diesen Monat\nspare ich wirklich“\nich, 4 Minuten später:', '“i’m saving money\nthis month”\nme 4 minutes later:') },
+  { t: L('„er ist gar nicht so eitel“\nseine Morgenroutine:', '“he’s so low maintenance”\nhis morning routine:') },
+  { t: L('der leise Typ aus der Klasse\nmit 25:', 'the quiet kid from class\nat 25:') },
+  { t: L('„2027 gebe ich\nweniger aus“\n2. Januar:', '“i’m spending less in 2027”\njanuary 2nd:'), from: '12-20', until: '01-12' },
+  { t: L('„ich wünsch mir nichts“\nwas ich meine:', '“i don’t want anything\nfor christmas”\nwhat i mean:'), from: '11-25', until: '12-25' },
+];
+// Reihenfolge der Hälften: rich = Auto & Co., base = einfaches Outfit
+const V_BECOME = [
+  { t: [L('um er zu werden:', 'to become him:'), L('musst du erst er werden:', 'you need to become him first:')], s: ['rich', 'base'] },
+  { t: [L('mein Gehalt:', 'my salary:'), L('mein Geschmack:', 'my taste:')], s: ['base', 'rich'] },
+  { t: [L('was sie sieht:', 'what she notices:'), L('was ich denke,\nwas sie sieht:', 'what i think\nshe notices:')], s: ['base', 'rich'] },
+  { t: [L('was ich Mama sage,\ndass ich brauche:', 'what i tell my mom i need:'), L('was ich meine:', 'what i mean:')], s: ['base', 'rich'] },
+  { t: [L('erster Eindruck:', 'first impression:'), L('zweites Date:', 'second date:')], s: ['base', 'rich'] },
+  { t: [L('2026:', '2026:'), L('2027:', '2027:')], s: ['base', 'rich'], from: '12-20', until: '01-12' },
+];
+const V_WISH = [
+  { t: L('die Wunschliste von jedem\nTypen zwischen 17 und 24:', 'average wishlist of\na 17–24 year old:') }, { t: L('brauche ich nicht.\nwill ich trotzdem:', 'things i don’t need.\n(i need them)') }, { t: L('wenn ihr mich fragt,\nwas ich mir wünsche:', 'when they ask\nwhat i want:') },
+  { t: L('Wunschliste 2027:', '2027 wishlist:'), from: '12-20', until: '01-31' },
+];
+const V_RACK = [L('„du hast genug Pullover“\nich:', '“you have enough sweaters”\nme:'), L('Mama: „zieh dir was an,\ndu hast doch genug“\nwas ich habe:', 'mom: “just wear something\nyou already own”\nwhat i own:'), L('andere sammeln Karten.\nich:', 'some people collect cards.\nme:')];
+const V_BUDGET = [[100, L('du hast 100 €.\nwas nimmst du?', 'you have €100.\nwhat are you taking?')], [150, L('150 €.\nbau dein Outfit.', '€150.\nbuild your fit.')], [120, L('dein bester Freund\nzahlt bis 120 €. los.', 'your best friend pays\nup to €120. go.')]];
+Object.assign(V_DESC, {
+  pics: [L('schick das dem, der gemeint ist', 'send this to him'), L('zu genau?', 'too accurate?'), L('markier ihn', 'tag him')],
+  become: [L('oben oder unten?', 'top or bottom?'), L('wer kennt’s?', 'who can relate?')],
+  wish: [L('was fehlt?', 'what’s missing?'), L('nur eins davon: welches?', 'you can only keep one')],
+  rack: [L('einer geht noch', 'one more won’t hurt'), L('schick das deiner Mama', 'send this to your mom')],
+  budget: [L('schreib deine Kombi', 'comment your combo'), L('was nimmst du?', 'what are you taking?')],
+});
+for (const [k, v] of Object.entries({
+  pics: { label: 'Der Typ, den sie nimmt', ex: 'Spruch + alles auf einem Bild' }, become: { label: 'Oben / unten', ex: 'to become him' }, wish: { label: 'Wunschliste', ex: 'alles in Schwarz oder Navy' },
+  rack: { label: 'Genug Pullover', ex: '8 Oberteile + Handy' }, budget: { label: 'Du hast 100 €', ex: 'echte Teile mit Preis' },
+})) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
+// Anordnung auf der ganzen Folie: [x, y, Breite, Höhe, Drehung]; phone = Handy mit dem Shop
+const OSLOT = {
+  pics: { car: [.5, .285, .8, .13, 0], outer: [.225, .445, .4, .19, -.05], inner: [.575, .437, .35, .17, .04], phone: [.865, .447, .185, 0, .05], watch: [.105, .604, .14, .1, -.08], scent: [.265, .604, .12, .092, .05], shoes: [.53, .592, .32, .11, -.04], airpods: [.83, .6, .17, .07, .05], pants: [.19, .738, .3, .165, .04], laptop: [.53, .722, .33, .11, -.05], food: [.835, .715, .2, .085, .04] },
+  wish: { car: [.4, .255, .72, .12, 0], headphones: [.87, .25, .2, .1, .08], outer: [.215, .418, .4, .19, -.04], knit: [.58, .41, .35, .172, .04], phone: [.87, .428, .185, 0, -.04], watch: [.105, .583, .14, .1, .06], laptop: [.375, .575, .32, .107, -.05], shoes: [.745, .592, .34, .115, .04], extra: [.185, .73, .3, .16, -.04], scent: [.435, .72, .125, .094, .05], gloves: [.635, .72, .19, .1, -.06], food: [.86, .72, .18, .083, 0] },
+  // Hälften (Kasten 0–1)
+  rich: { car: [.66, .2, .64, .4, 0], outer: [.17, .36, .33, .72, -.04], inner: [.44, .69, .26, .56, .04], watch: [.655, .7, .13, .4, .06], scent: [.79, .71, .11, .36, -.04], food: [.925, .68, .13, .26, .04] },
+  base: { top: [.175, .43, .33, .78, -.04], pants: [.45, .5, .22, .92, .03], shoes: [.69, .27, .25, .38, -.04], airpods: [.69, .73, .15, .28, .05], phone: [.905, .5, .195, 0, .04] },
+};
+const rowSlots = (cols, rows, y0, dy, bw, bh) => Array.from({ length: cols * rows }, (_, i) => [[.195, .5, .805][i % cols], y0 + Math.floor(i / cols) * dy, bw, bh, [-.05, .03, .05, .04, -.04, .02, -.03, .05, 0][i]]);
 /* ---------- Planung ---------- */
 function planViral(series, n, lang) {
   const kind = SERIES[series].viral, used = new Set(), slides = [], T1 = x => T(x, lang), D = (de, en) => lang === 'de' ? de : en;
@@ -705,7 +759,38 @@ function planViral(series, n, lang) {
     if (VSLOT[tpl].laptop) it.laptop = PROP(dark ? 'macbook_silver' : 'macbook_grey', 'laptop'); if (VSLOT[tpl].headphones) it.headphones = PROP(dark ? 'headphones_silver' : 'headphones_black', 'headphones');
     slides.push({ layout: 'v_spread', it, tpl, text, shop: f.shop });
   };
-  if (kind === 'guy') {
+  const phone = () => ({ grid: [0, 0, 0].reduce(g => g === 'shop_grid4' ? nextGrid() : g, nextGrid()), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` });
+  const mir = () => deckPick('mir', [0, 1]) === 1;   // Anordnung mal links-, mal rechtsherum
+  const food = () => PROP(deckPick('food', ['espresso', 'sushi', 'espresso']), 'food');
+  const darkOut = p => ['black', 'navy', 'charcoal'].includes(p.color), lap = p => PROP(darkOut(p) ? 'macbook_silver' : 'macbook_grey', 'laptop');
+  if (kind === 'pics') {
+    const c = seasonPick('pics', V_PICS), f = fitBoard(used, { two: true }) || fitBoard(used), it = { ...f.it };
+    it.watch = it.watch || part('watch', null, used); it.scent = it.scent || part('scent', null, used);
+    if (!it.inner) it.inner = part(['knit'], (MATCH[it.outer.color] || []), used, { loud: false }) || part(['knit'], null, used);
+    Object.assign(it, { car: carPick(cars), laptop: lap(it.outer), airpods: PROP('airpods', 'pods'), food: food() });
+    slides.push({ layout: 'v_one', tpl: 'pics', it, text: T1(c.t), shop: f.shop, phone: phone(), mir: mir() });
+  } else if (kind === 'become') {
+    const c = seasonPick('become', V_BECOME), ph = phone();
+    const half = s => { const f = fitBoard(used, s === 'rich' ? { two: true } : { one: true }) || fitBoard(used), i = f.it; if (s === 'base') return { tpl: 'base', it: { top: i.outer, pants: i.pants, shoes: i.shoes, airpods: PROP('airpods', 'pods') } }; return { tpl: 'rich', it: { car: carPick(cars), outer: i.outer, inner: i.inner || i.shoes, watch: i.watch || part('watch', null, used), scent: i.scent || part('scent', null, used), food: food() } }; };
+    slides.push({ layout: 'v_two', a: half(c.s[0]), b: half(c.s[1]), text: c.t.map(T1), phone: ph });
+  } else if (kind === 'wish') {
+    const c = seasonPick('wish', V_WISH), navy = deckPick('wishCol', [0, 1, 0]) === 1, col = navy ? ['navy', 'blue'] : ['black', 'charcoal'];
+    const g = (cat, o = {}) => part(cat, col, used, { loud: false, ...o }) || part(cat, col, used) || part(cat, null, used);
+    const it = { car: carPick(navy ? ['car_g_green', 'car_w123_cream'] : ['car_911_white', 'car_g_green', 'car_w123_cream']), headphones: PROP(navy ? 'headphones_silver' : 'headphones_black', 'headphones'), outer: g('outer_w'), knit: g('knit'), watch: g('watch'), laptop: PROP(navy ? 'macbook_silver' : 'macbook_grey', 'laptop'), shoes: g('shoes'), extra: g(navy ? ['sweat', 'polo', 'outer_l'] : ['vest', 'polo', 'outer_l']), scent: g('scent'), gloves: g(navy ? 'hat' : 'gloves'), food: PROP('espresso', 'food') };
+    slides.push({ layout: 'v_one', tpl: 'wish', it, text: T1(c.t), phone: phone(), mir: mir() });
+  } else if (kind === 'rack') {
+    const it = {};
+    // 4 echte Shop-Teile, 4 weitere; Nachbarn nie in derselben Farbe
+    const pool = ok => active().filter(p => ['knit', 'sweat', 'hoodie'].includes(p.cat) && !used.has(p.id) && ok(p));
+    for (let i = 0; i < 8; i++) { const near = [i % 3 ? it['g' + (i - 1)] : null, it['g' + (i - 3)]].filter(Boolean).map(p => p.color); const w = i % 2 ? p => p.shop : p => !p.shop; const l = [pool(p => w(p) && !near.includes(p.color)), pool(p => !near.includes(p.color)), pool(() => true)].find(x => x.length) || []; const p = choose(l, used); if (p) { it['g' + i] = p; used.add(p.id); } }
+    slides.push({ layout: 'v_rack', it, text: T1(deckPick('rack', V_RACK)), phone: phone() });
+  } else if (kind === 'budget') {
+    const [max, t] = deckPick('budget', V_BUDGET), it = {}, cats = {};
+    // 9 verfügbare Teile, gemischt nach Art; jedes einzeln bezahlbar
+    for (let i = 0; i < 9; i++) { const l = shopParts().filter(p => !used.has(p.id) && p.shop.price <= max), m = Math.min(...l.map(p => cats[p.cat] || 0)), p = choose(l.filter(p => (cats[p.cat] || 0) === m), used); if (!p) break; cats[p.cat] = (cats[p.cat] || 0) + 1; used.add(p.id); it['g' + i] = p; }
+    const v = shuffle(Object.values(it)); v.forEach((p, i) => { it['g' + i] = p; });
+    slides.push({ layout: 'v_budget', it, text: T1(t) });
+  } else if (kind === 'guy') {
     for (let i = 0; i < 3; i++) { const c = T1(deckPick('guy', V_GUY)); spread(D(`irgendein Typ in ${c}\ngerade eben:`, `some guy in ${c}\nright now:`), i ? {} : { car: 'car_911_black' }); }
     endBg = 'white';
   } else if (kind === 'starter') {
@@ -785,12 +870,13 @@ function planViral(series, n, lang) {
     }
     endBg = bg;
   }
-  // Jeder Post endet mit der Shop-Folie (Ziel: Besuche auf der Webseite)
-  slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'starter' && !V_HIM.some(x => T1(x) === slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
+  // Jeder Post endet mit der Shop-Folie (Ziel: Besuche auf der Webseite); beim Einzelbild liegt der Shop als Handy bzw. mit Preisen im Bild
+  const single = GROUPS.one.ids.includes(series);
+  if (!single) slides.push({ layout: 'end', end: { phones: 'same', head: T1(pick(kind === 'starter' && !V_HIM.some(x => T1(x) === slides[0].text) ? V_HEAD.any : V_HEAD[kind] || V_HEAD.any)), grid: nextGrid(), time: `${pick([19, 20, 21])}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}` }, bg: endBg || 'board' });
   slides.forEach(sl => { sl.lang = lang; sl.need = [sl.it, sl.a && sl.a.it, sl.b && sl.b.it].filter(Boolean).flatMap(x => Object.values(x)).filter(Boolean); });
   const now = Date.now(); used.forEach(id => { if (!String(id).startsWith('x_')) recent.use[id] = now; }); recent.series = [series, ...recent.series.filter(x => x !== series)].slice(0, 3); save('ad-recent2', recent);
   const tags = hashtags(series, slides, slides.flatMap(sl => sl.text || []).join(' '));
-  return { slides, desc: `${T1(deckPick('d-' + kind, V_DESC[kind]))}\n${T1(deckPick('cta', V_CTA))}\n\n${tags.join(' ')}` };
+  return { slides, desc: `${T1(deckPick('d-' + kind, V_DESC[kind]))}${single ? '' : '\n' + T1(deckPick('cta', V_CTA))}\n\n${tags.join(' ')}` };
 }
 function rateTags(o, low, lang) {
   const it = o.items, d = (de, en) => lang === 'de' ? de : en, good = [], bad = [], tops = [it.outer, it.inner].filter(Boolean), cols = tops.map(p => p.color).concat(it.pants.color), uniq = new Set(cols);
@@ -842,10 +928,27 @@ function shopInfo(ctx, p, lang, y, o = {}) {
   if (o.price !== false) vText(ctx, euro(p.shop.price, lang), W / 2, y + W * .1, W * .082, '#161514', { wt: 800 });
   vText(ctx, b, W / 2, y + W * (o.price === false ? .06 : .178), W * .035, '#77746e', { wt: 600 });
 }
+// Handy mit dem echten Shop darauf, als Gegenstand im Bild (cx, cy = Mitte)
+function phoneItem(ctx, sl, cx, cy, w, rot) { const s = sl._hero, h = w * 2.1; if (!s) return; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot || 0); drawPhone(ctx, -w / 2, -h / 2, w, h, shotScreen(ctx, s.grid, sl.phone)); ctx.restore(); }
+function oneSlots(ctx, sl, slots, it, arts, x0, y0, w, h, mir) {
+  for (const [c, [cx, cy, bw, bh, r]] of Object.entries(slots)) { const x = x0 + (mir ? 1 - cx : cx) * w, y = y0 + cy * h, q = mir ? -r : r; if (c === 'phone') phoneItem(ctx, sl, x, y, bw * w, q); else if (it[c]) (it[c].cat === 'car' ? putCar : put)(ctx, arts.get(it[c]), x, y, bw * w, bh * h, q); }
+}
 function renderViral(ctx, sl, arts) {
   const A = p => p ? arts.get(p) : null, it = sl.it || {}, lang = sl.lang;
-  board(ctx, ['v_spread', 'v_duo', 'v_half'].includes(sl.layout) ? '#fff' : BOARD);
-  if (sl.layout === 'v_fit') {
+  board(ctx, ['v_spread', 'v_duo', 'v_half', 'v_one', 'v_two', 'v_rack', 'v_budget'].includes(sl.layout) ? '#fff' : BOARD);
+  const ink = '#0f0f10';
+  if (sl.layout === 'v_one') {
+    vText(ctx, sl.text, W / 2, H * (sl.tpl === 'wish' ? .135 : .145), W * .056, ink); oneSlots(ctx, sl, OSLOT[sl.tpl], it, arts, 0, 0, W, H, sl.mir); urlLine(ctx, H * .832);
+  } else if (sl.layout === 'v_two') {
+    [[sl.a, .125], [sl.b, .485]].forEach(([s, y], i) => { vText(ctx, sl.text[i], W / 2, H * y, W * .056, ink); oneSlots(ctx, sl, OSLOT[s.tpl], s.it, arts, W * .025, H * (y + .042), W * .95, H * .27, false); }); urlLine(ctx, H * .822);
+  } else if (sl.layout === 'v_rack') {
+    vText(ctx, sl.text, W / 2, H * .145, W * .056, ink);
+    rowSlots(3, 3, .3, .185, .36, .185).forEach(([x, y, w, h, r], i) => i === 8 ? phoneItem(ctx, sl, W * x, H * (y + .005), W * .185, .05) : put(ctx, A(it['g' + i]), W * x, H * y, W * w, H * h, r)); urlLine(ctx, H * .8);
+  } else if (sl.layout === 'v_budget') {
+    vText(ctx, sl.text, W / 2, H * .14, W * .064, ink);
+    for (let i = 0; i < 9; i++) { const p = it['g' + i]; if (!p) continue; const cx = W * [.19, .5, .81][i % 3], cy = H * (.275 + Math.floor(i / 3) * .19); put(ctx, A(p), cx, cy, W * .29, H * .135); vText(ctx, euro(p.shop.price, lang), cx, cy + H * .086, W * .038, ink, { wt: 800 }); if (p.shop.size) vText(ctx, shopSize(p, lang), cx, cy + H * .105, W * .025, '#77746e', { wt: 600 }); }
+    urlLine(ctx, H * .795, '#0f0f10');
+  } else if (sl.layout === 'v_fit') {
     const two = !!it.inner, y0 = sl.text ? 0 : -.03; if (sl.text) vText(ctx, sl.text, W / 2, H * .145, W * .062, '#161514');
     const Y = v => H * (v + y0), S1 = (c, x, y, w, h) => put(ctx, A(it[c]), W * x, Y(y), W * w, H * h);
     if (two) { S1('outer', .295, .315, .5, .25); S1('inner', .745, .315, .425, .22); } else S1('outer', .5, .315, .66, .255);
@@ -1197,6 +1300,7 @@ async function drawSlides(slides) {
   for (const sl of slides) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
     const bgI = sl.layout === 'intro' ? await loadAsset(assetSrc('intro_' + sl.img)) : sl.layout === 'end' ? (sl.end.phones ? (sl.end.phones === 'london' ? await loadAsset(assetSrc('end_london')) : await loadBg(sl.bg)) : sl.end.photo ? await loadAsset(assetSrc('end_' + sl.end.photo)) : await loadBg(sl.bg)) : sl.bg ? await loadBg(sl.bg) : null;
+    if (sl.phone) { const grid = await loadAsset(`assets/${sl.phone.grid}.jpg`).then(g => g || loadAsset('assets/shop_grid1.jpg')); if (!grid) failed++; sl._hero = { grid }; if (document.fonts) await Promise.all(['500 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {}))); }
     if (sl.layout === 'end' && sl.end.phones) { const [home, grid] = await Promise.all([loadAsset('assets/shop_home.jpg'), loadAsset(`assets/${sl.end.grid}.jpg`).then(g => g || loadAsset('assets/shop_grid1.jpg'))]); if (!home || !grid) failed++; sl._hero = { home, grid }; if (document.fonts) await Promise.all(['400 80px "DM Serif Display"', '500 40px Figtree', '600 40px Figtree'].map(f => document.fonts.load(f).catch(() => {}))); }
     render(ctx, sl, arts, bgI);
     let blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .97));
@@ -1371,7 +1475,7 @@ async function startUpload(file) {
 function bindSettings() {
   const persist = () => save('ad-settings3', S);
   if (S.series !== 'random' && !GROUPS[S.series]) S.series = 'random';
-  if (!load('ad-life2', 0)) { S.series = 'viral'; persist(); save('ad-life2', 1); }   // einmalig die neuen Formate zeigen
+  if (!load('ad-one1', 0)) { S.series = 'one'; persist(); save('ad-one1', 1); save('ad-life2', 1); }   // einmalig die neuen Formate zeigen
   const types = [['random', 'Zufall', 'alle Arten gemischt'], ...Object.entries(GROUPS).map(([id, g]) => [id, g.label, g.ex])];
   $('#types').innerHTML = types.map(([id, l, ex]) => `<button type="button" class="type" data-v="${id}">${esc(l)}<small>${esc(ex)}</small></button>`).join('');
   const syncTypes = () => document.querySelectorAll('#types .type').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.series)));

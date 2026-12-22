@@ -11,3 +11,6 @@ Echte Fotos von Unsplash (kostenlose Unsplash-Lizenz), freigestellt. Markenlogos
 - macbook_grey: https://images.unsplash.com/photo-1649394233584-217c46cb9612
 - headphones_black: https://images.unsplash.com/photo-1638803782506-d975a6809f43
 - headphones_silver: https://images.unsplash.com/photo-1612116454817-2b0841e30eaf
+- espresso: https://images.unsplash.com/photo-1789683951663-8f495e6ffbca
+- airpods: https://images.unsplash.com/photo-1628588287089-c2925c16c52b
+- sushi: https://images.unsplash.com/photo-1729698597384-d218328dc3a9

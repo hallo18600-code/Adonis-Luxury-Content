@@ -53,3 +53,6 @@ Essentials-Raster (`V_GRID`), Welches nimmst du? (`V_PICK`), 1 Teil 3 Looks (`V_
 
 ## Hashtags (seit 19.12.2026)
 Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu sehen ist (Marke `H_BRAND`, Quarterzip, Porsche 911), aufgefüllt mit Mode-Tags. Alles in `hashtags()` in `index.html`.
+
+## Einzelbilder (seit 22.12.2026)
+`v_pics`, `v_become`, `v_wish`, `v_rack`, `v_budget`: genau eine Folie, ein Spruch, viele Dinge auf Weiß. Grund: auf dem eigenen Kanal kamen von Aug. bis Mitte Nov. 7 von 16 Einzelbildern über 4.000 Aufrufe, aber 0 von 11 Slideshows. Der Shop liegt als Handy (echter Screenshot) mit im Bild, die Adresse steht darunter; bei `v_budget` sind es echte Shop-Teile mit Preis. Texte: `V_PICS`, `V_BECOME`, `V_WISH`, `V_RACK`, `V_BUDGET` (mit `from`/`until` nur zu einer Jahreszeit). Anordnung: `OSLOT`. Die 3-Runden-Regel gilt hier nicht. „Zufall“: jeder zweite Post ist ein Einzelbild.
