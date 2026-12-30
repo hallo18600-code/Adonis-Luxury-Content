@@ -40,19 +40,19 @@ Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16
 Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm_snow1–7`, 9:16-4K).
 
 
-## Lifestyle, Shop und Basics
+## Lifestyle und Basics
 
-- **Lifestyle** (`v_guy`, `v_starter`, `v_duo`, `v_versus`): weißer Hintergrund, oben ein Auto, darunter ein passendes Fit mit einem echten Shop-Teil. Texte: `V_GUY`, `V_MOOD`, `V_DUO`, `V_VERSUS`, Anordnung: `VSLOT`. Autos, MacBook, Kopfhörer in `props/`.
-- **Shop** (`v_guess`, `v_line`): echte Teile aus dem Shop mit Preis und Größe. Sie stehen in `teile.json` mit `shop: {handle, price, size}`, Bilder in `shop/`. Verkaufte Teile dort löschen oder im Studio unter „Teile“ ausschalten, Preise bei Änderungen anpassen (Stand 17.12.2026).
+- **Seit 30.12.2026 nur noch gelieferte Teile (`p01`–`p84`), keine Shop-Fotos, keine Preise.** Gestrichen: Gruppe „Shop“ (Rate den Preis, Ein Teil/ein Satz) und „Du hast 100 €“.
+- **Autos: nur Luxusautos** (`CARS`): 911 schwarz/weiß/grün, Ferrari F12, G-Klasse. Keine alten Mercedes.
+- **Lifestyle** (`v_guy`, `v_starter`, `v_duo`, `v_versus`): weißer Hintergrund, oben ein Auto, darunter ein passendes Fit. Texte: `V_GUY`, `V_MOOD`, `V_DUO`, `V_VERSUS`, Anordnung: `VSLOT`.
 - **Basics** (`v_grid`, `v_pick`, `v_three`, `v_week`, `v_rate`): ruhige Fit-Boards.
-- Seit 20.12.2026: immer mindestens 3 Runden (z. B. which knit? → which puffer? → which shoes?), erst danach die Shop-Folie.
-- Jeder Post endet mit der Shop-Folie, die Adresse steht auch auf den hellen Folien und der Link-Hinweis im Text.
+- Immer mindestens 3 Runden, erst danach die Shop-Folie. Die gezeigten Teile sind Stil-Beispiele, deshalb nie „genau dieses Teil gibt's hier“ schreiben.
 
-## Basics (seit 17.12.2026)
-Essentials-Raster (`V_GRID`), Welches nimmst du? (`V_PICK`), 1 Teil 3 Looks (`V_THREE`), Montag bis Freitag (`V_WEEK`).
+## Outfits (seit 30.12.2026)
+`buildOutfit` baut bis zu 36 gültige Kombis und nimmt die mit der höchsten Punktzahl aus `fitScore`: heller Pulli unter dunkler Jacke, Navy nie mit Schwarz, Schuhe/Uhr/Duft in der Farbwelt der Oberteile, möglichst gleiche Marke, keine Kapuze über Kapuze, keine weiße Leinenhose zur Winterjacke. Die Farbe in `teile.json` muss zum Foto passen (p02 ist navy, p62 aubergine → läuft als schwarz).
 
 ## Hashtags (seit 19.12.2026)
 Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu sehen ist (Marke `H_BRAND`, Quarterzip, Porsche 911), aufgefüllt mit Mode-Tags. Alles in `hashtags()` in `index.html`.
 
 ## Einzelbilder (seit 22.12.2026)
-`v_pics`, `v_become`, `v_wish`, `v_rack`, `v_budget`: genau eine Folie, ein Spruch, viele Dinge auf Weiß. Grund: auf dem eigenen Kanal kamen von Aug. bis Mitte Nov. 7 von 16 Einzelbildern über 4.000 Aufrufe, aber 0 von 11 Slideshows. Der Shop liegt als Handy (echter Screenshot) mit im Bild, die Adresse steht darunter; bei `v_budget` sind es echte Shop-Teile mit Preis. Texte: `V_PICS`, `V_BECOME`, `V_WISH`, `V_RACK`, `V_BUDGET` (mit `from`/`until` nur zu einer Jahreszeit). Anordnung: `OSLOT`. Die 3-Runden-Regel gilt hier nicht. „Zufall“: jeder zweite Post ist ein Einzelbild.
+`v_pics`, `v_become`, `v_wish`, `v_rack`: genau eine Folie, ein Spruch, viele Dinge auf Weiß. Grund: auf dem eigenen Kanal kamen von Aug. bis Mitte Nov. 7 von 16 Einzelbildern über 4.000 Aufrufe, aber 0 von 11 Slideshows. Der Shop liegt als Handy (echter Screenshot) mit im Bild, die Adresse steht darunter. Texte: `V_PICS`, `V_BECOME`, `V_WISH`, `V_RACK` (mit `from`/`until` nur zu einer Jahreszeit). Anordnung: `OSLOT`. Die 3-Runden-Regel gilt hier nicht. „Zufall“: jeder zweite Post ist ein Einzelbild.
