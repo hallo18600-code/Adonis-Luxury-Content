@@ -48,6 +48,11 @@ Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm
 - **Basics** (`v_grid`, `v_pick`, `v_three`, `v_week`, `v_rate`): ruhige Fit-Boards.
 - Immer mindestens 3 Runden, erst danach die Shop-Folie. Die gezeigten Teile sind Stil-Beispiele, deshalb nie „genau dieses Teil gibt's hier“ schreiben.
 
+## Viral (seit 30.12.2026)
+- `v_combo` Farb-Combos nach @mainmadrid: 3× Farbstreifen (`SWATCH`) → Outfit in genau diesen Farben. Titel: `V_COMBO`.
+- `v_yes` YES!-Meme nach @p.aul..24: 4 Folien nur mit Stil-Namen (`V_YES`, Hintergrund `YES_BG`), dann Outfit mit „YES!“. Beim Posten den Ton vom Original nehmen.
+- „Zufall“: jeder dritte Post ist eins davon.
+
 ## Outfits (seit 30.12.2026)
 `buildOutfit` baut bis zu 36 gültige Kombis und nimmt die mit der höchsten Punktzahl aus `fitScore`: heller Pulli unter dunkler Jacke, Navy nie mit Schwarz, Schuhe/Uhr/Duft in der Farbwelt der Oberteile, möglichst gleiche Marke, keine Kapuze über Kapuze, keine weiße Leinenhose zur Winterjacke. Die Farbe in `teile.json` muss zum Foto passen (p02 ist navy, p62 aubergine → läuft als schwarz).
 
