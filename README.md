@@ -40,6 +40,8 @@ Bekannte Personen (Wolf, Bond, Bateman, Winter Fits Rot – 9 Intro-Bilder, 9:16
 Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm_snow1–7`, 9:16-4K).
 
 
+Memes seit 31.12.2026: `brain` (3 Bilder `intro_brain_*`, wechseln durch) und `happy` (`intro_happy`), 9:16-4K (Real-ESRGAN anime_6B, Weiß von Kompressionsflecken befreit).
+
 ## Lifestyle und Basics
 
 - **Seit 30.12.2026 nur noch gelieferte Teile (`p01`–`p84`), keine Shop-Fotos, keine Preise.** Gestrichen: Gruppe „Shop“ (Rate den Preis, Ein Teil/ein Satz) und „Du hast 100 €“.
@@ -51,7 +53,7 @@ Winter Fits (Bateman): 7 weitere Intro-Bilder „OUTFITS“ im Schnee (`intro_bm
 ## Viral (seit 30.12.2026)
 - `v_combo` Farb-Combos nach @mainmadrid: 3× Farbstreifen (`SWATCH`) → Outfit in genau diesen Farben. Titel: `V_COMBO`.
 - `v_yes` YES!-Meme nach @p.aul..24: 4 Folien nur mit Stil-Namen (`V_YES`, Hintergrund `YES_BG`), dann Outfit mit „YES!“. Beim Posten den Ton vom Original nehmen.
-- „Zufall“: jeder dritte Post ist eins davon.
+- „Zufall“: jeder zweite Post ist eins der 4 Vorlagen-Formate (unten) oder eins von diesen beiden.
 
 ## Outfits (seit 30.12.2026)
 `buildOutfit` baut bis zu 36 gültige Kombis und nimmt die mit der höchsten Punktzahl aus `fitScore`: heller Pulli unter dunkler Jacke, Navy nie mit Schwarz, Schuhe/Uhr/Duft in der Farbwelt der Oberteile, möglichst gleiche Marke, keine Kapuze über Kapuze, keine weiße Leinenhose zur Winterjacke. Die Farbe in `teile.json` muss zum Foto passen (p02 ist navy, p62 aubergine → läuft als schwarz).
@@ -61,3 +63,10 @@ Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu seh
 
 ## Einzelbilder (seit 22.12.2026)
 `v_pics`, `v_become`, `v_wish`, `v_rack`: genau eine Folie, ein Spruch, viele Dinge auf Weiß. Grund: auf dem eigenen Kanal kamen von Aug. bis Mitte Nov. 7 von 16 Einzelbildern über 4.000 Aufrufe, aber 0 von 11 Slideshows. Der Shop liegt als Handy (echter Screenshot) mit im Bild, die Adresse steht darunter. Texte: `V_PICS`, `V_BECOME`, `V_WISH`, `V_RACK` (mit `from`/`until` nur zu einer Jahreszeit). Anordnung: `OSLOT`. Die 3-Runden-Regel gilt hier nicht. „Zufall“: jeder zweite Post ist ein Einzelbild.
+
+## Vergleich & Rotation (31.12.2026, nach Simons Vorlagen)
+- `v_head` Kopf-Vergleich (Auto, Schuhe, Kleidung, Uhren, Düfte), `v_cort` Cortisol-Anzeige, `v_days` Montag–Sonntag (jeder Tag eine Farbwelt: `WORLD`, `DAY_ORDER`), `v_rot` „dream rotation.“ (Wetterkarten `CITY`, komplett gezeichnet).
+- Keine Webseiten-Folie am Ende: nur `adonisluxury.de` klein unter jeder Folie, Text immer mit „Link in Bio“.
+- Gute Seite: Kleidung aus `teile.json`, dazu neutrale Bilder aus `vorlagen/`. Nichts von Aréon, nobility boutique oder Alimoré verwenden (andere Shops).
+- `vorlagen/*.webp`: weißer Grund, keine Transparenz. Werden per „multiply“ gezeichnet (`VP()`, `flat`), deshalb nie übereinander legen.
+- Unten steht immer der gezeichnete Kopf, kein Foto einer echten Person. Marken aus dem Shop (z. B. Burberry) nicht auf die schlechte Seite.
