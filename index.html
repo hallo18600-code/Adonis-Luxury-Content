@@ -190,7 +190,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-31 b';
+const BUILD = '2026-12-31 c';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -810,9 +810,11 @@ const rowSlots = (cols, rows, y0, dy, bw, bh) => Array.from({ length: cols * row
    Oben immer Teile aus teile.json + neutrale Bilder aus vorlagen/ (weißer Grund, werden per „multiply“ gezeichnet, deshalb nie überlappend).
    Keine Webseiten-Folie am Ende, nur adonisluxury.de klein unter jeder Folie. */
 for (const [k, v] of Object.entries({ head: { label: 'Kopf-Vergleich' }, cort: { label: 'Cortisol' }, days: { label: 'Montag bis Sonntag' }, rot: { label: 'Dream Rotation' } })) SERIES['v_' + k] = { ...v, viral: k, tops: [], extras: [], titles: [] };
-const VP = (id, cat = 'v') => ({ id: 'x_' + id, cat, color: 'x', flat: true, file: `vorlagen/${id}.webp`, k2: `vorlagen/${id}.webp`, hd: `vorlagen/${id}.webp` });
+// Gruppenbilder, Köpfe und Autos haben weißen Grund (flat, multiply); Einzelteile sind freigestellt und bekommen denselben Schatten wie die gelieferten Teile
+const VFLAT = /^(h_|car_|front_|boat|heli|sh_|bad_(tesla|lv3|tn3|b30|mix3|five|sc_|top_|w3|side2))/;
+const VP = (id, cat = 'v') => ({ id: 'x_' + id, cat, color: 'x', flat: VFLAT.test(id), file: `vorlagen/${id}.webp`, k2: `vorlagen/${id}.webp`, hd: `vorlagen/${id}.webp` });
 const isCold = () => [9, 10, 11, 0, 1, 2].includes(new Date().getMonth());
-const NOTOP = ['p07'];   // Louis Vuitton steht hier auf der schlechten Seite
+const NOTOP = ['p07', 'p62'];   // p07: Louis Vuitton steht hier auf der schlechten Seite · p62: Foto wirkt lila statt schwarz
 const LONG = ['outer_w', 'outer_l', 'vest', 'hoodie', 'sweat', 'knit'];
 // „p57“ = geliefertes Teil, sonst Bild aus vorlagen/ bzw. props/
 const anyArt = (k, cat) => /^p\d\d$/.test(k) ? active().find(p => p.id === k) : k.startsWith('car_') && ['car_911_black', 'car_911_white', 'car_911_green', 'car_f12_white', 'car_g_green'].includes(k) ? PROP(k, 'car') : VP(k, cat);
@@ -824,17 +826,18 @@ const WORLD = {
   black: { cars: ['car_jesko', 'car_cayenne', 'car_812_black', 'car_911_black'], tops: ['black'], extra: [], shoes: ['p59', 'p57'], scent: ['p39', 'p83', 'sc_oajan', 'sc_absolu'], watch: ['p44', 'p45'] },
   grey: { cars: ['car_ghost', 'car_murcielago'], tops: ['grey', 'lightgrey'], extra: [], shoes: ['side_gg', 'p57'], scent: ['sc_santal', 'sc_absolu'], watch: ['p69', 'p71'] },
   beige: { cars: ['car_f12_white', 'car_911_white'], tops: ['cream', 'white'], extra: ['top_si_beige'], shoes: ['side_beige', 'side_gg'], scent: ['sc_replica', 'sc_santal'], watch: ['p71', 'p69'] },
-  brown: { cars: ['car_defender'], tops: [], extra: ['top_puffer_brown'], shoes: ['top_lp', 'side_beige'], scent: ['sc_zegna', 'sc_opera'], watch: ['w_rose'] },
-  green: { cars: ['car_911_green', 'car_g_green'], tops: ['cream', 'white'], extra: ['top_si_beige'], shoes: ['side_beige', 'side_gg'], scent: ['p68', 'sc_replica'], watch: ['p47'] },
+  brown: { cars: ['car_defender'], tops: [], extra: ['top_puffer_brown'], shoes: ['top_lp', 'side_beige'], scent: ['sc_zegna', 'sc_opera'], watch: ['p71', 'p44'] },
+  green: { cars: ['car_911_green'], tops: ['cream', 'white'], extra: ['top_si_beige'], shoes: ['side_beige', 'side_gg'], scent: ['p68', 'sc_replica'], watch: ['p47'] },
 };
 const DAYS = { de: ['montag.', 'dienstag.', 'mittwoch.', 'donnerstag.', 'freitag.', 'samstag.', 'sonntag.'], en: ['monday.', 'tuesday.', 'wednesday.', 'thursday.', 'friday.', 'saturday.', 'sunday.'] };
 const DAY_ORDER = [['navy', 'grey', 'black', 'navy', 'beige', 'black', 'Z'], ['black', 'navy', 'grey', 'Z', 'navy', 'black', 'beige'], ['grey', 'navy', 'black', 'beige', 'navy', 'Z', 'black']];
-const topIn = (cols, used) => { const l = active().filter(p => LONG.includes(p.cat) && !NOTOP.includes(p.id) && cols.includes(p.color) && !used.has(p.id)); const p = choose(l.length ? l : active().filter(p => LONG.includes(p.cat) && !NOTOP.includes(p.id) && cols.includes(p.color)), used); if (p) used.add(p.id); return p; };
-const topsOf = (cols, used) => cols.map(c => topIn(c, used)).filter(Boolean);
+const topIn = (cols, used, notCat = []) => { const all = active().filter(p => LONG.includes(p.cat) && !NOTOP.includes(p.id) && cols.includes(p.color)), a = all.filter(p => !used.has(p.id)), b = a.filter(p => !notCat.includes(p.cat)); const p = choose(b.length ? b : a.length ? a : all, used); if (p) used.add(p.id); return p; };
+// in einem Dreier nie zweimal dieselbe Art (z. B. zwei schwarze Westen)
+const topsOf = (cols, used) => { const out = []; cols.forEach((c, i) => { const p = topIn(c, used, out.slice(i - i % 3).filter(Boolean).map(x => x.cat)); out.push(p); }); return out.filter(Boolean); };
 const TRIOS = [[['navy'], ['lightgrey', 'grey'], ['navy']], [['black'], ['cream', 'white'], ['black']], [['grey', 'lightgrey'], ['black'], ['navy']], [['navy'], ['cream', 'white'], ['navy']], [['black'], ['lightgrey', 'grey'], ['black']]];
 const obj = (pre, l) => Object.fromEntries(l.map((p, i) => [pre + i, p]));
 const SHOE_ROW = ['sh_gg3', 'sh_lp3', 'sh_cl3', 'sh_mix3'], BAD_ROW = ['bad_lv3', 'bad_tn3', 'bad_b30', 'bad_mix3'], BAD_TOPS = ['bad_top_a', 'bad_top_c', 'bad_top_d', 'bad_top_e'];   // ohne Burberry: Marke ist im eigenen Shop
-const GOOD_SC = ['sc_replica', 'sc_opera', 'sc_oajan', 'sc_layton', 'sc_santal', 'sc_zegna', 'sc_absolu', 'p39', 'p41', 'p67', 'p68', 'p83'], GOOD_W = ['p43', 'p44', 'p45', 'p46', 'p47', 'p48', 'p69', 'p70', 'p71', 'w_aqua', 'w_rose'];
+const GOOD_SC = ['sc_replica', 'sc_opera', 'sc_oajan', 'sc_layton', 'sc_santal', 'sc_zegna', 'sc_absolu', 'p39', 'p41', 'p67', 'p68', 'p83'], GOOD_W = ['p43', 'p44', 'p45', 'p46', 'p47', 'p48', 'p69', 'p70', 'p71', 'w_aqua'];
 const BAD_SC = [['bad_sc_a'], ['bad_sc_b'], ['bad_ck', 'bad_joop', 'bad_adidas']];
 const three = (key, list, used, cat) => [0, 1, 2].map(() => nextOf(key, list, used, cat));
 const CITY = [['St. Moritz', 'snow', -9, -4, -12], ['Zürich', 'night', -1, 3, -3], ['London', 'cloud', 4, 7, 2], ['Stockholm', 'snow', -3, 0, -7], ['Kitzbühel', 'snow', -6, -2, -11], ['München', 'cloud', 1, 3, -2], ['Monaco', 'sunset', 13, 15, 9], ['Mailand|Milan', 'cloud', 6, 9, 3], ['Kopenhagen|Copenhagen', 'night', 2, 4, 0], ['Paris', 'sunset', 8, 10, 4], ['Zermatt', 'night', -11, -5, -14], ['Wien|Vienna', 'night', 0, 2, -4]];
@@ -846,14 +849,14 @@ const PICK_PLAN = {
     const side = deckPick('hShoe', [0, 0, 1, 0, 0]);
     const shoes = side ? S('stack', deckPick('hSide2', [['side_gg', 'side_lpboot'], ['side_mm', 'side_gg'], ['side_beige', 'side_lpboot']]).map(k => VP(k)), [VP('bad_side2')]) : S('row', [nextOf('hRow', SHOE_ROW, used)], [nextOf('hBadRow', BAD_ROW, used)]);
     const tops = S('tops', topsOf(TRIOS[deckPick('trio', [0, 1, 2, 3, 4])], used), [nextOf('hBadTop', BAD_TOPS, used)]);
-    const watch = S('watch', three('hW', GOOD_W, used), [VP(deckPick('hBadW', ['bad_w3', 'bad_w3', 'bad_w_ice']))]);
+    const watch = S('watch', three('hW', GOOD_W, used), [VP('bad_w3')]);
     const scent = S('scent', three('hSc', GOOD_SC, used), BAD_SC[deckPick('hBadSc', [0, 1, 2])].map(k => VP(k)));
     return [car, ...shuffle([shoes, tops]), ...shuffle([watch, scent])];
   },
   cort(used, lang) {
     const S = (kind, a, b) => ({ layout: 'v_cort', kind, na: a.length, nb: b.length, it: { ...obj('a', a), ...obj('b', b) } });
     const n = deckPick('cWorld', ['navy', 'black']), w = WORLD[n];
-    const life = S('life', [nextOf('hCar', ['front_911', 'front_gt3'], used), nextOf('cShoe' + n, w.shoes, used), VP(deckPick('cAcc', ['x_belt', 'x_band'])), nextOf('cSc' + n, w.scent, used), nextOf('cW' + n, w.watch, used)], [nextOf('hBadCar', ['bad_tesla_white', 'bad_tesla_blue'], used), 'bad_keep', 'bad_cuban', deckPick('cJ', ['bad_joop', 'bad_adidas', 'bad_sauvage']), 'bad_w_ice'].map(k => typeof k === 'string' ? VP(k) : k));
+    const life = S('life', [nextOf('hCar', ['front_911', 'front_gt3'], used), nextOf('cShoe' + n, w.shoes, used), VP(deckPick('cAcc', ['x_belt', 'x_band'])), nextOf('cSc' + n, w.scent, used), nextOf('cW' + n, w.watch, used)], [nextOf('hBadCar', ['bad_tesla_white', 'bad_tesla_blue'], used), 'bad_keep', 'bad_cuban', deckPick('cJ', ['bad_joop', 'bad_adidas', 'bad_sauvage', 'bad_ck']), 'bad_belt'].map(k => typeof k === 'string' ? VP(k) : k));
     const ti = deckDraw('trio', [0, 1, 2, 3, 4], 2), tops = S('tops', topsOf([...TRIOS[ti[0]], ...TRIOS[ti[1]]], used), [nextOf('hBadTop', BAD_TOPS, used), nextOf('hBadTop', BAD_TOPS, used)]);
     const five = deckPick('cFive', [1, 0]), shoes = five ? S('five', [VP('sh_five')], [VP('bad_five')]) : S('pair', [nextOf('hRow', SHOE_ROW, used), nextOf('hRow', SHOE_ROW, used)], [nextOf('hBadRow', BAD_ROW, used), nextOf('hBadRow', BAD_ROW, used)]);
     const acc = S('acc', [...three('hW', GOOD_W, used), ...three('hSc', GOOD_SC, used)], [VP('bad_w3'), VP(deckPick('cBadSc', ['bad_sc_a', 'bad_sc_b']))]);
@@ -871,9 +874,9 @@ const PICK_PLAN = {
     const S = (kind, l) => ({ layout: 'v_rot', kind, text: 'dream rotation.', it: obj('g', l) });
     const four = (key, list, cat) => [0, 1, 2, 3].map(() => nextOf(key, list, used, cat));
     const tops = S('tops', topsOf(shuffle([[['navy'], ['cream', 'white'], ['lightgrey', 'grey'], ['black']], [['black'], ['lightgrey', 'grey'], ['cream', 'white'], ['navy']]])[0], used));
-    const cars = S('cars', shuffle([...[0, 1].map(() => nextOf('rCar', ['car_812_black', 'car_turbo_navy', 'car_cullinan', 'car_murcielago', 'car_812_navy', 'car_ghost', 'car_defender', 'car_cayenne', 'car_jesko'], used, 'car'))])); cars.it = { g0: cars.it.g0, g1: VP('boat'), g2: VP('heli'), g3: cars.it.g1 };
+    const cars = S('cars', shuffle([...[0, 1, 2, 3].map(() => nextOf('rCar', ['car_812_black', 'car_turbo_navy', 'car_cullinan', 'car_murcielago', 'car_812_navy', 'car_ghost', 'car_defender', 'car_cayenne', 'car_jesko'], used, 'car'))])); const toy = deckPick('rToy', [2, 1, 0, 1]); if (toy === 2) cars.it = { g0: cars.it.g0, g1: VP('boat'), g2: VP('heli'), g3: cars.it.g1 }; else if (toy === 1) { const x = deckPick('rToy1', ['boat', 'heli']); cars.it = { g0: cars.it.g0, g1: cars.it.g1, g2: VP(x), g3: cars.it.g2 }; }
     const watches = S('watches', four('rW', [...GOOD_W, 'w_sub'], 'v'));
-    const shoes = S('shoes', four('rSh', ['side_gg', 'side_lpboot', 'side_mm', 'side_beige', ...(isCold() ? [] : ['side_lp', 'side_hermes'])], 'v'));
+    const shoes = deckPick('rShK', [0, 1]) ? S('rows', [nextOf('hRow', SHOE_ROW, used), nextOf('hRow', SHOE_ROW, used)]) : S('shoes', four('rSh', ['side_gg', 'side_lpboot', 'side_mm', 'side_beige', ...(isCold() ? [] : ['side_lp', 'side_hermes'])], 'v'));
     const cities = { layout: 'v_rot', kind: 'cities', text: 'dream rotation.', seed: Math.random().toString(36).slice(2), it: {}, cities: [] };
     for (let t = 0; t < 40 && cities.cities.length < 4; t++) { const c = CITY[deckPick('rCity', CITY.map((_, i) => i))]; if (!cities.cities.some(x => x[0] === c[0]) && cities.cities.filter(x => x[1] === c[1]).length < (t < 25 ? 1 : 2)) cities.cities.push(c); }
     return [cars, ...shuffle([tops, watches]), shoes, cities];
@@ -881,7 +884,7 @@ const PICK_PLAN = {
 };
 // 3 Teile als Dreieck: hinten oben, vorne links, vorne rechts
 function trioTops(ctx, A, l, cx, cy, w, h) { const P = [[.02, -.2], [-.235, .17], [.245, .2]], k = .64; l.forEach((p, i) => put(ctx, A(p), cx + P[i][0] * w, cy + P[i][1] * h, w * .56, h * k)); }
-const rowOf = (ctx, A, l, cx, cy, w, h) => l.forEach((p, i) => put(ctx, A(p), cx + (i - (l.length - 1) / 2) * w / l.length, cy, w / l.length * .86, h));
+const trioAcc = (ctx, A, l, cx, cy, w, h) => { const P = [[-.27, -.19], [.27, -.19], [0, .19]]; l.forEach((p, i) => put(ctx, A(p), cx + P[i][0] * w, cy + P[i][1] * h, w * .44, h * .62)); };
 const list = (it, pre, n) => Array.from({ length: n }, (_, i) => it[pre + i]);
 function gauge(ctx, cy, R) {
   const cx = W / 2, cols = ['#12a81c', '#9cc60a', '#ffde00', '#ff9a0c', '#ff541c', '#e90a26'], navy = '#132a5e', gap = R * .1;
@@ -910,7 +913,7 @@ function cityCard(ctx, c, x, y, w, h, lang, seed) {
     const ns = (a, b) => { const i = Math.floor(a), j = Math.floor(b), u = sm(a - i), v = sm(b - j), g = (p, q) => tb[((q % N + N) % N) * N + ((p % N + N) % N)]; return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v; };
     const fbm = (a, b) => { let v = 0, m = .5; for (let o = 0; o < 6; o++) { v += ns(a, b) * m; a = a * 2.03 + 7.1; b = b * 2.03 + 3.7; m *= .5; } return v; };
     const o1 = r() * 50, o2 = r() * 50;
-    for (let q = 0; q < ch; q++) for (let p = 0; p < cw; p++) { const a = p / cw * fx + o1, b = q / ch * fy + o2, wx = fbm(a + 3, b) * 1.6, v = Math.max(0, Math.min(.999, (fbm(a + wx, b + wx * .6) - .28) / .42)), k = v * (ramp.length - 1), i = Math.floor(k), t = sm(k - i), e = (q * cw + p) * 4; for (let z = 0; z < 3; z++) im.data[e + z] = ramp[i][z] + (ramp[i + 1][z] - ramp[i][z]) * t; im.data[e + 3] = ramp[i][3] + (ramp[i + 1][3] - ramp[i][3]) * t; }
+    for (let q = 0; q < ch; q++) for (let p = 0; p < cw; p++) { const a = p / cw * fx + o1, b = q / ch * fy + o2, wx = fbm(a + 3, b) * 1.6, v = Math.max(0, Math.min(.999, (fbm(a + wx, b + wx * .6) - .22) / .6)), k = v * (ramp.length - 1), i = Math.floor(k), t = sm(k - i), e = (q * cw + p) * 4; for (let z = 0; z < 3; z++) im.data[e + z] = ramp[i][z] + (ramp[i + 1][z] - ramp[i][z]) * t; im.data[e + 3] = ramp[i][3] + (ramp[i + 1][3] - ramp[i][3]) * t; }
     x2.putImageData(im, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, x, y, w, h);
   };
   if (sky === 'cloud') clouds([[16, 20, 23, 255], [34, 40, 44, 255], [66, 74, 79, 255], [120, 130, 135, 255]], 3.2, 2.1);
@@ -920,17 +923,17 @@ function cityCard(ctx, c, x, y, w, h, lang, seed) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = h * .03;
   const cx = x + w / 2, m = v => String(v).replace('-', '−'), F = (wt, s) => { ctx.font = `${wt} ${h * s}px Figtree, "Helvetica Neue", Arial, sans-serif`; };
   F(500, .15); ctx.fillText(name, cx, y + h * .16); F(400, .36); const n = m(t), tw = ctx.measureText(n).width; ctx.fillText(n, cx, y + h * .455); ctx.textAlign = 'left'; ctx.fillText('°', cx + tw / 2, y + h * .455); ctx.textAlign = 'center';
-  F(500, .09); ctx.fillText(T(SKY[sky], lang), cx, y + h * .745); ctx.fillText(lang === 'de' ? `H:${m(hi)}°  T:${m(lo)}°` : `H:${m(hi)}°  L:${m(lo)}°`, cx, y + h * .87); ctx.restore();
+  F(500, .1); ctx.fillText(T(SKY[sky], lang), cx, y + h * .745); ctx.fillText(lang === 'de' ? `H:${m(hi)}°  T:${m(lo)}°` : `H:${m(hi)}°  L:${m(lo)}°`, cx, y + h * .87); ctx.restore();
 }
 const PICK_DRAW = {
   v_head(ctx, sl, A, it) {
     [['good', 'a', sl.na, .3], ['bad', 'b', sl.nb, .59]].forEach(([hd, pre, n, y]) => {
       const cy = H * y, cx = W * .705, l = list(it, pre, n); put(ctx, A(it[hd]), W * .235, cy, W * .4, H * (hd === 'bad' ? .22 : .235));
       if (sl.kind === 'car') put(ctx, A(l[0]), cx, cy, W * .5, H * .19);
-      else if (n === 1) put(ctx, A(l[0]), cx, cy, W * .5, H * (sl.kind === 'watch' && l[0].id === 'x_bad_w_ice' ? .17 : .235));
+      else if (n === 1) put(ctx, A(l[0]), cx, cy, W * .5, H * .235);
       else if (sl.kind === 'stack') l.forEach((p, i) => put(ctx, A(p), cx, cy + H * (i - .5) * .112, W * .47, H * .1));
-      else if (sl.kind === 'tops') trioTops(ctx, A, l, cx, cy, W * .56, H * .255);
-      else rowOf(ctx, A, l, cx, cy, W * .52, H * (sl.kind === 'watch' ? .155 : .14));
+      else if (sl.kind === 'tops') trioTops(ctx, A, l, W * .7, cy, W * .52, H * .25);
+      else trioAcc(ctx, A, l, cx, cy, W * (sl.kind === 'watch' ? .46 : .44), H * .235);
     });
   },
   v_cort(ctx, sl, A, it) {
@@ -938,10 +941,10 @@ const PICK_DRAW = {
     [['a', sl.na, .21], ['b', sl.nb, .655]].forEach(([pre, n, y]) => {
       const cy = H * y, l = list(it, pre, n), k = sl.kind;
       if (k === 'life') {
-        const Q = pre === 'a' ? [[.27, -.045, .5, .15], [.765, -.06, .42, .1], [.2, .068, .32, .062], [.545, .045, .17, .118], [.8, .052, .18, .125]] : [[.27, -.04, .48, .14], [.76, -.035, .42, .13], [.2, .075, .28, .068], [.545, .066, .16, .105], [.8, .072, .18, .11]];
+        const Q = pre === 'a' ? [[.265, -.05, .48, .145], [.77, -.06, .42, .1], [.2, .064, .32, .062], [.56, .048, .16, .115], [.8, .052, .18, .122]] : [[.27, -.045, .5, .15], [.765, -.04, .4, .13], [.2, .07, .27, .07], [.52, .06, .17, .112], [.795, .076, .29, .058]];
         l.forEach((p, i) => put(ctx, A(p), W * Q[i][0], cy + H * Q[i][1], W * Q[i][2], H * Q[i][3]));
-      } else if (k === 'tops' && pre === 'a') { trioTops(ctx, A, l.slice(0, 3), W * .262, cy - H * .008, W * .53, H * .24); trioTops(ctx, A, l.slice(3), W * .738, cy - H * .008, W * .53, H * .24); }
-      else if (k === 'acc' && pre === 'a') { rowOf(ctx, A, l.slice(0, 3), W * .27, cy, W * .46, H * .15); rowOf(ctx, A, l.slice(3), W * .73, cy, W * .46, H * .13); }
+      } else if (k === 'tops' && pre === 'a') { trioTops(ctx, A, l.slice(0, 3), W * .262, cy - H * .012, W * .51, H * .222); trioTops(ctx, A, l.slice(3), W * .738, cy - H * .012, W * .51, H * .222); }
+      else if (k === 'acc' && pre === 'a') { trioAcc(ctx, A, l.slice(0, 3), W * .265, cy, W * .42, H * .205); trioAcc(ctx, A, l.slice(3), W * .735, cy, W * .4, H * .205); }
       else if (k === 'five') put(ctx, A(l[0]), W / 2, cy, W * .84, H * .205);
       else l.forEach((p, i) => put(ctx, A(p), W * (i ? .735 : .265), cy, W * .455, H * (k === 'tops' ? .222 : .2)));
     });
@@ -950,13 +953,14 @@ const PICK_DRAW = {
     const flat = p => p.flat;
     (flat(it.car) ? put : putCar)(ctx, A(it.car), W / 2, H * .262, W * .9, H * .17); vText(ctx, sl.text, W / 2, H * .404, W * .062, '#0b0b0c', { bold: 1 });
     put(ctx, A(it.top), W * .29, H * .6, W * .46, H * .285);
-    if (it.shoes.id === 'x_top_lp') put(ctx, A(it.shoes), W * .735, H * .53, H * .1, W * .4, Math.PI / 2); else put(ctx, A(it.shoes), W * .735, H * .525, W * .42, H * .1);
+    if (it.shoes.id === 'x_top_lp') put(ctx, A(it.shoes), W * .735, H * .53, H * .1, W * .4, Math.PI / 2); else put(ctx, A(it.shoes), W * .735, H * .522, W * .43, H * (/^p/.test(it.shoes.id) ? .118 : .098));
     put(ctx, A(it.scent), W * .64, H * .664, W * .17, H * .13); put(ctx, A(it.watch), W * .845, H * .664, W * .17, H * .13);
   },
   v_rot(ctx, sl, A, it) {
     vText(ctx, sl.text, W / 2, H * .44, W * .066, '#0b0b0c', { bold: 1 }); const l = list(it, 'g', 4).filter(Boolean), k = sl.kind;
     if (k === 'cities') sl.cities.forEach((c, i) => cityCard(ctx, c, W * .2, H * [.105, .25, .497, .642][i], W * .6, H * .128, sl.lang, sl.seed));
-    else if (k === 'tops') [.18, .305, .57, .68].forEach((y, i) => l[i] && put(ctx, A(l[i]), W / 2, H * y, W * .66, H * .18));
+    else if (k === 'rows') [.255, .625].forEach((y, i) => put(ctx, A(l[i]), W / 2, H * y, W * .72, H * .265));
+    else if (k === 'tops') [.178, .3, .562, .678].forEach((y, i) => l[i] && put(ctx, A(l[i]), W / 2, H * y, W * .7, H * .192));
     else if (k === 'watches') [.175, .32, .555, .7].forEach((y, i) => l[i] && (l[i].id === 'x_w_sub' ? put(ctx, A(l[i]), W / 2, H * y, W * .5, H * .13) : put(ctx, A(l[i]), W / 2, H * y, H * .13, W * .5, Math.PI / 2)));
     else [.18, .325, .55, .692].forEach((y, i) => { const p = l[i]; if (p) (p.cat === 'car' && !p.flat ? putCar : put)(ctx, A(p), W / 2, H * y, W * (k === 'cars' ? .86 : .6), H * .125); });
   },

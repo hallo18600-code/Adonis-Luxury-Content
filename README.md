@@ -68,5 +68,6 @@ Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu seh
 - `v_head` Kopf-Vergleich (Auto, Schuhe, Kleidung, Uhren, Düfte), `v_cort` Cortisol-Anzeige, `v_days` Montag–Sonntag (jeder Tag eine Farbwelt: `WORLD`, `DAY_ORDER`), `v_rot` „dream rotation.“ (Wetterkarten `CITY`, komplett gezeichnet).
 - Keine Webseiten-Folie am Ende: nur `adonisluxury.de` klein unter jeder Folie, Text immer mit „Link in Bio“.
 - Gute Seite: Kleidung aus `teile.json`, dazu neutrale Bilder aus `vorlagen/`. Nichts von Aréon, nobility boutique oder Alimoré verwenden (andere Shops).
-- `vorlagen/*.webp`: weißer Grund, keine Transparenz. Werden per „multiply“ gezeichnet (`VP()`, `flat`), deshalb nie übereinander legen.
+- `vorlagen/*.webp`: Gruppenbilder, Köpfe und Autos haben weißen Grund (`VFLAT`, werden per „multiply“ gezeichnet, nie überlappen). Einzelteile sind freigestellt und bekommen denselben Schatten wie die gelieferten Teile.
+- Nur ganze Teile verwenden: nichts, was im Screenshot angeschnitten oder von Knöpfen verdeckt ist. Oben und unten immer gleich viele Teile in gleicher Größe.
 - Unten steht immer der gezeichnete Kopf, kein Foto einer echten Person. Marken aus dem Shop (z. B. Burberry) nicht auf die schlechte Seite.
