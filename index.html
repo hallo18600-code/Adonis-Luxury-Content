@@ -189,7 +189,7 @@ summary .count { color: var(--muted); font-weight: 600; font-size: 13px; margin-
    dazu wechselnd Uhr / Parfum / Mütze. Farben, Uhr und Duft passen immer zusammen.
    Teile: teile.json (freigestellt, 4K in teile/, kleiner in teile-hd/) + eigene Uploads.
    ============================================================ */
-const BUILD = '2026-12-30 b';
+const BUILD = '2026-12-31 a';
 const $ = s => document.querySelector(s);
 const rnd = Math.random;
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -708,7 +708,7 @@ const V_DESC = {
   three: [L('Look 1, 2 oder 3?', 'look 1, 2 or 3?'), L('speichern für später', 'save for later')],
   week: [L('welcher Tag gewinnt?', 'which day wins?'), L('speichern für die Woche', 'save this for the week')],
 };
-const V_CTA = [L('alles im Shop, Link in Bio', 'shop: link in bio'), L(`${'adonis-lxry.myshopify.com'} (Link in Bio)`, `${'adonis-lxry.myshopify.com'} (link in bio)`), L('originale Vintage-Teile, Link in Bio', 'original vintage pieces, link in bio'), L('jedes Teil nur einmal, Link in Bio', 'only one of each, link in bio')];
+const V_CTA = [L('alles im Shop, Link in Bio', 'shop: link in bio'), L(`${'adonisluxury.de'} (Link in Bio)`, `${'adonisluxury.de'} (link in bio)`), L('originale Vintage-Teile, Link in Bio', 'original vintage pieces, link in bio'), L('jedes Teil nur einmal, Link in Bio', 'only one of each, link in bio')];
 // Die gezeigten Teile sind Stil-Beispiele, nicht der Bestand – deshalb neutral formuliert
 const V_HEAD = [L('mehr in dem Stil:', 'more like this:'), L('unser Shop:', 'our shop:')];
 for (const [k, v] of Object.entries({
@@ -1174,7 +1174,7 @@ function drawCaption(ctx, text, y) {
   ctx.restore();
 }
 /* ---------- Handy-Abschluss („Link In Bio!“ + 2 iPhones mit dem Shop) ---------- */
-const SHOP_URL = 'adonis-lxry.myshopify.com';
+const SHOP_URL = 'adonisluxury.de';
 function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
 const UIF = (wt, s) => `${wt} ${s}px Figtree, "Helvetica Neue", Arial, sans-serif`;
 function drawPhone(ctx, x, y, w, h, screen) {
