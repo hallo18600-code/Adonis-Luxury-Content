@@ -71,3 +71,4 @@ Jeder Post bekommt genau 5: Thema des Formats (`HASH`), dazu was wirklich zu seh
 - `vorlagen/*.webp`: Gruppenbilder, Köpfe und Autos haben weißen Grund (`VFLAT`, werden per „multiply“ gezeichnet, nie überlappen). Einzelteile sind freigestellt und bekommen denselben Schatten wie die gelieferten Teile.
 - Nur ganze Teile verwenden: nichts, was im Screenshot angeschnitten oder von Knöpfen verdeckt ist. Oben und unten immer gleich viele Teile in gleicher Größe.
 - Unten steht immer der gezeichnete Kopf, kein Foto einer echten Person. Marken aus dem Shop (z. B. Burberry) nicht auf die schlechte Seite.
+- Netzfunde vom 31.12.2026 (Skript `pick.py`, nicht im Repo): `bw_` Uhren, `bt_` Oberteile, `bs_` Schuhe seitlich, `bp_` Düfte, `bb_` Taschen, `bl_` Gürtel, `bad_car_` Autos – alle nur für die schlechte Seite. `badSet()` nimmt abwechselnd ein Gruppenbild oder je ein Teil aus drei Töpfen (`BAD_POTS`).
